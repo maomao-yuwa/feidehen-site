@@ -643,10 +643,6 @@
       display: flex; align-items: center; justify-content: center; text-align: center;
       font-size: 11px; color: var(--ink-mute); padding: 6px;
     }
-    .note-tip {
-      margin-top: 16px; padding: 12px 16px; border-radius: 12px; background: var(--off-white);
-      font-size: 12.5px; color: var(--ink-soft); border-left: 3px solid var(--red);
-    }
 
     footer { background: var(--off-white); color: var(--ink-soft); padding: 44px 0; border-top: 1px solid var(--line); }
     .footer-inner {
@@ -1120,7 +1116,7 @@
       aspect-ratio: 16 / 9;
       transform-style: preserve-3d;
       will-change: transform;
-      animation: v10Breath 7.5s ease-in-out infinite;
+      /* rock-steady centerpiece: no bobbing */
       -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 91%, transparent 100%);
       mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 91%, transparent 100%);
     }
@@ -1209,7 +1205,7 @@
       border-color: rgba(255, 255, 255, 0.11);
       filter: brightness(0.62) blur(0.6px);
     }
-    .v10-film-win:hover {
+    .v10-film-win:hover, .v10-film-win:focus-visible {
       border-color: rgba(255, 255, 255, 0.88);
       box-shadow: 0 20px 48px rgba(0, 0, 0, 0.92), 0 0 24px rgba(214, 40, 40, 0.32);
       z-index: 30 !important;
@@ -1255,10 +1251,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.45s var(--ease);
-    }
-    .v10-film-win:hover .v10-win-screen img {
-      transform: scale(1.07);
     }
     .v10-win-play {
       position: absolute;
@@ -1362,20 +1354,6 @@
       max-width: 370px;
       text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
     }
-    .v10-drag-hint {
-      margin-top: 18px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px dashed rgba(255, 255, 255, 0.22);
-      font-family: var(--mono);
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.72);
-      letter-spacing: 0.04em;
-    }
 
     /* Corner Telemetry Frame Accents */
     .v10-corner-telemetry {
@@ -1453,6 +1431,234 @@
       .v10-dock-pill { padding: 7px 12px; font-size: 11.5px; }
     }
 
+    /* ====== V10 DUAL-MODE MOBILE LANDSCAPE CSS START ====== */
+    .v10-mobile-topbar,
+    .v10-reenter-bar { display: none; }
+
+    /* Mobile Cinema Active Mode: Full-screen Landscape 3D Hero Stage even when phone OS is Portrait-Locked! */
+    body.mobile-cinema-active {
+      overflow: hidden !important;
+      height: 100vh;
+      height: 100dvh;
+      background: #000000;
+    }
+    body.mobile-cinema-active .top-header,
+    body.mobile-cinema-active #app > :not(#v10SpaceHero),
+    body.mobile-cinema-active footer,
+    body.mobile-cinema-active .v9-preview-bar {
+      display: none !important;
+    }
+
+    /* Case A: Phone viewport is Portrait (height > width) -> rotate stage +90deg clockwise to fill entire phone length! */
+    body.mobile-cinema-active.is-portrait-vp #v10SpaceHero {
+      position: fixed !important;
+      top: 50% !important;
+      left: 50% !important;
+      width: 100vh !important;
+      width: 100dvh !important;
+      height: 100vw !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      transform: translate(-50%, -50%) rotate(90deg) !important;
+      transform-origin: center center !important;
+      z-index: 220 !important;
+      touch-action: none !important;
+    }
+    body.mobile-cinema-active.is-portrait-vp .modal-mask.open {
+      position: fixed !important;
+      top: 50% !important;
+      left: 50% !important;
+      right: auto !important;
+      bottom: auto !important;
+      width: 100vh !important;
+      width: 100dvh !important;
+      height: 100vw !important;
+      transform: translate(-50%, -50%) rotate(90deg) !important;
+      transform-origin: center center !important;
+      z-index: 320 !important;
+      padding: 12px 24px !important;
+    }
+    body.mobile-cinema-active.is-portrait-vp .modal-mask.open .modal {
+      max-height: 88vw !important;
+      max-width: 86vh !important;
+    }
+
+    /* Case B: Phone viewport natively rotated to Landscape (width > height, height < 520px) */
+    body.mobile-cinema-active.is-landscape-vp #v10SpaceHero {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      z-index: 220 !important;
+      touch-action: none !important;
+    }
+
+    body.mobile-cinema-active.is-landscape-vp .v10-mobile-topbar {
+      left: max(18px, env(safe-area-inset-left));
+      right: max(18px, env(safe-area-inset-right));
+    }
+    body.is-mobile-device.is-portrait-vp:not(.mobile-cinema-active) .item-grid { grid-template-columns: minmax(0, 1fr); }
+    body.is-mobile-device.is-portrait-vp:not(.mobile-cinema-active) .modal-vert { grid-template-columns: minmax(0, 1fr); }
+
+    /* Layout refinements inside Mobile Landscape Theater Stage */
+    body.mobile-cinema-active .v10-mobile-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: absolute;
+      top: 10px;
+      left: 18px;
+      right: 18px;
+      z-index: 25;
+      pointer-events: none;
+    }
+    .v10-m-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.01em;
+    }
+    .v10-m-brand i {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #d62828;
+      color: #fff;
+      font-style: normal;
+      font-size: 11px;
+      display: inline-grid;
+      place-items: center;
+    }
+    .v10-m-exit-btn {
+      pointer-events: auto;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(214, 40, 40, 0.90);
+      color: #ffffff;
+      border-radius: 999px;
+      min-height: 38px;
+      padding: 6px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(214, 40, 40, 0.38);
+      backdrop-filter: blur(10px);
+    }
+
+
+    body.mobile-cinema-active .v10-copy-box {
+      left: 20px !important;
+      right: auto !important;
+      top: 50px !important;
+      max-width: 265px !important;
+    }
+    body.mobile-cinema-active .v10-kicker {
+      font-size: 9.5px !important;
+      padding: 3px 9px !important;
+      margin-bottom: 8px !important;
+    }
+    body.mobile-cinema-active .v10-h1 {
+      font-size: clamp(21px, 3.3vw, 27px) !important;
+      line-height: 1.18 !important;
+    }
+    body.mobile-cinema-active .v10-sub {
+      font-size: 11px !important;
+      line-height: 1.55 !important;
+      margin-top: 7px !important;
+      max-width: 235px !important;
+    }
+    body.mobile-cinema-active .v10-centerpiece {
+      justify-content: flex-end !important;
+      padding-right: 0 !important;
+    }
+    body.mobile-cinema-active .v10-art-wrap {
+      width: auto !important;
+      height: 94% !important;
+      aspect-ratio: 16 / 9 !important;
+      margin-top: 0 !important;
+    }
+    body.mobile-cinema-active .v10-film-win {
+      width: 104px !important;
+      margin-left: -52px !important;
+      margin-top: -38px !important;
+      padding: 3px 3px 4px !important;
+    }
+    body.mobile-cinema-active .v10-win-head { font-size: 7.5px !important; margin-bottom: 2px !important; }
+    body.mobile-cinema-active .v10-win-play { font-size: 8px !important; padding: 1px 5px !important; right: 4px; bottom: 4px; }
+    body.mobile-cinema-active .v10-win-title { font-size: 9.5px !important; }
+    body.mobile-cinema-active .v10-win-sub { display: none !important; }
+    body.mobile-cinema-active .v10-hud-tag { display: block !important; font-size: 7.5px !important; opacity: 0.72; }
+    body.mobile-cinema-active .v10-corner-telemetry { display: none !important; }
+    body.mobile-cinema-active .v10-bottom-dock {
+      bottom: 9px !important;
+      gap: 5px !important;
+      padding: 0 10px !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      scrollbar-width: none;
+    }
+    body.mobile-cinema-active .v10-bottom-dock::-webkit-scrollbar { display: none; }
+    body.mobile-cinema-active .v10-dock-pill {
+      padding: 5px 10px !important;
+      font-size: 10.5px !important;
+      white-space: nowrap !important;
+      flex-shrink: 0;
+    }
+
+    /* When Mobile User Exits Landscape Theater into Clean Vertical Mobile Site: */
+    body.is-mobile-device:not(.mobile-cinema-active) #v10SpaceHero {
+      display: none !important;
+    }
+    body.is-mobile-device:not(.mobile-cinema-active) #app {
+      padding-top: 56px !important;
+    }
+    body.is-mobile-device:not(.mobile-cinema-active) .v10-reenter-bar {
+      display: flex;
+      width: calc(100% - 32px);
+      border: 0;
+      text-align: left;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 12px 16px 0;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0b0c10 0%, #191c26 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(11, 12, 16, 0.16);
+      cursor: pointer;
+    }
+    .v10-reenter-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .v10-reenter-left strong {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .v10-reenter-left span {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+    .v10-reenter-pill {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #d62828;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    /* ====== V10 DUAL-MODE MOBILE LANDSCAPE CSS END ====== */
+
   </style>
 </head>
 <body>
@@ -1503,17 +1709,16 @@
             { src: 'generated_posters/real_aigc_1.jpg', cap: '《西西山山游昆明》AIGC 文旅短片' },
             { src: 'generated_posters/real_aigc_2.jpg', cap: '筷子兄弟《逍遥仙》官方第 3 版 MV AIGC 共创' },
             { src: 'generated_posters/real_aigc_3.jpg', cap: '《云南十八怪》AIGC 原创视觉短片' },
-            { src: 'generated_posters/real_aigc_4.jpg', cap: '《低头魔》AIGC 创意短片（已挂免密全片）' }
+            { src: 'generated_posters/real_aigc_4.jpg', cap: '《低头魔》AIGC 创意短片' }
           ],
           watchLinks: [
             { title: '《没用的东西》AIGC 短片（04:11）', url: 'https://mdl.ink/ITmqh0' },
             { title: '《低头魔》AIGC 创意短片（04:53）', url: 'https://mdl.ink/S77qO7' }
           ],
           accessType: 'contact',
-          accessLabel: '以上 2 部 AIGC 短片已挂免密全片直达，其余样片持续补链中',
-          accessNote: '无需登录或密码，手机、微信与电脑点开即播；支持按品牌概念片、原创剧集、文旅宣传方向定向发送完整样片。',
-          detail: '飞得很核心重点业务之一。从美术圣经、角色三视图锁脸到导演级镜头调度与后期调色，已交付《没用的东西》《低头魔》《西西山山游昆明》《逍遥仙》官方第 3 版 MV 共创、《云南十八怪》《七侠归位》《本草奇缘》等作品，并储备《未观测之人》《火调技术处》等自持原创 IP。',
-          boundary: '仅展示已公开作品剧照与脱敏能力，不露出未获授权在研甲方名。'
+          accessLabel: '联系影像合作',
+          accessNote: '品牌概念片、原创剧集与文旅宣传。',
+          detail: '飞得很核心重点业务之一。从美术圣经、角色三视图锁脸到导演级镜头调度与后期调色，已交付《没用的东西》《低头魔》《西西山山游昆明》《逍遥仙》官方第 3 版 MV 共创、《云南十八怪》《七侠归位》《本草奇缘》等作品，并储备《未观测之人》《火调技术处》等自持原创 IP。'
         },
         {
           id: 'f-traditional',
@@ -1539,10 +1744,9 @@
             { title: '《时光机》全片（04:24）', url: 'https://mdl.ink/Kg2N60' }
           ],
           accessType: 'contact',
-          accessLabel: '以上 4 部微电影已挂免密全片直达，其余短片持续补链中',
-          accessNote: '无需登录或密码，手机、微信与电脑点击上方按钮即可直接流畅播放全片。',
-          detail: '代表作包括《放生》（金鸡手机电影计划最佳实验影片荣誉）、《杀局》（全国电视金麒麟奖最佳影片/最佳摄影）、《大山小事》（公安部微电影大赛一等奖）、《针途》（云南省公安厅三微大赛一等奖）、《暖阳》《时光机》（原《为爱“碰瓷”》）、《我的宠物是大象》（剪辑作品）、《农民院士》（编剧作品）、《忘川客栈》等。',
-          boundary: '严格遵守政企与合作方公开授权范围。'
+          accessLabel: '联系影视制作合作',
+          accessNote: '宣传片、微电影与品牌影像。',
+          detail: '代表作包括《放生》（金鸡手机电影计划最佳实验影片荣誉）、《杀局》（全国电视金麒麟奖最佳影片/最佳摄影）、《大山小事》（公安部微电影大赛一等奖）、《针途》（云南省公安厅三微大赛一等奖）、《暖阳》《时光机》（原《为爱“碰瓷”》）、《我的宠物是大象》（剪辑作品）、《农民院士》（编剧作品）、《忘川客栈》等。'
         }
       ],
 
@@ -1565,8 +1769,7 @@
           accessLabel: '访问 ÆRA 官方网站（aereai.cn）',
           accessUrl: 'https://aereai.cn',
           accessNote: '已完成工信部备案（滇ICP备2026019176号-2），点击直达官网了解并预约内测。',
-          detail: '将剧本拆解、多模态 AI 生成、分镜连线、版本审片与 48 项内置多轨非线性剪辑融于同一画布；高阶会员聚焦「剪辑可视化」与「自动剪辑」。',
-          boundary: '对外展示精选实机界面与核心能力，完整工作台通过预约内测开放。'
+          detail: '将剧本拆解、多模态 AI 生成、分镜连线、版本审片与 48 项内置多轨非线性剪辑融于同一画布；高阶会员聚焦「剪辑可视化」与「自动剪辑」。'
         },
         {
           id: 'p-wangjianyun',
@@ -1592,8 +1795,7 @@
           qrImg: 'generated_posters/qr_wjy_miniapp.jpg',
           accessLabel: '微信扫一扫进入「望见云」正式小程序',
           accessNote: '扫码直达望见云小程序发现页、灵感场 40 个故事种子与瓦猫 AI 视频设计大赛报名入口。',
-          detail: '云南飞得很文化传媒有限公司旗下平台品牌，串联发现活动、灵感场 40 个故事种子、合作入驻、AI 实战培训与区域文化品牌共创赛事。',
-          boundary: '已完整替换 2026-12-07 新版前台 9 张实机画面。'
+          detail: '云南飞得很文化传媒有限公司旗下平台品牌，串联发现活动、灵感场 40 个故事种子、合作入驻、AI 实战培训与区域文化品牌共创赛事。'
         },
         {
           id: 'p-maoshi',
@@ -1613,8 +1815,7 @@
           qrImg: 'generated_posters/qr_maoshi.png',
           accessLabel: '微信扫码体验《毛事发生》小程序（体验版 v1.8.0）',
           accessNote: '微信扫描右侧小程序码即可进入体验版；正式版上架后无缝衔接。',
-          detail: '面向临时离家养宠人的昆明本地上门照护服务平台，配「经典邮局」「暖阳邮票」「蓝绿星球」三套手作绘本视觉。',
-          boundary: '以 9:16 竖屏真机框完整呈现界面，不裁切构图。'
+          detail: '面向临时离家养宠人的昆明本地上门照护服务平台，配「经典邮局」「暖阳邮票」「蓝绿星球」三套手作绘本视觉。'
         },
         {
           id: 't-skills',
@@ -1640,8 +1841,7 @@
           accessType: 'contact',
           accessLabel: '支持影视团队部署示范与望见云 AIGC 实战课带教',
           accessNote: '已用于公司日常影视生产与实战培训课程示范，欢迎预约现场演示。',
-          detail: '把二十年编剧与制片手艺沉淀为可复用的本地工作台与规则套件，与 ÆRA 可视化剪辑平台共同组成飞得很核心创作底座。',
-          boundary: '对外展示核心模块能力与方法结构，不公开内部规则源码。'
+          detail: '把二十年编剧与制片手艺沉淀为可复用的本地工作台与规则套件，与 ÆRA 可视化剪辑平台共同组成飞得很核心创作底座。'
         }
       ],
 
@@ -1651,18 +1851,17 @@
           id: 't-pigai',
           playable: true,
           name: '批改统计小助手（极简新版）',
-          short: '反重力小咖啡重做的极简手机版：离线拍照初批选择与判断，绝不上传学生信息。',
+          short: '离线拍照初批选择题与判断题。',
           mediaType: 'mini-phone-live',
           sideTitle: '极简离线批改',
-          sideNote: '小咖啡最新重做版 · 手机本地完成',
+          sideNote: '手机本地批改',
           demoUrl: 'demos/pigai/index.html',
           highlights: [
             '识别和批改都在你的手机里完成，不接外部接口，也不会收集或上传学生信息',
-            '采用小咖啡最新重做的清爽极简界面，5 步清晰完成初批与统计',
+            '五步完成初批与统计',
             '只批选择和判断，不认涂卡；识别后须对照原件校对，支持红笔批改卷导出'
           ],
-          detail: '专为一线教师打造的极简离线教学轻应用（当前直接接入小咖啡最新重做极简版）。守住学生信息不出手机的隐私底线。',
-          boundary: '左侧手机真机框内即刻可体验最新极简版完整交互界面。'
+          detail: '为一线教师设计的离线批改与统计工具。'
         },
         {
           id: 't-guaishou',
@@ -1676,10 +1875,8 @@
           highlights: [
             '把枯燥的单元字词与错题复习变成打怪闯关，孩子愿意主动多刷两关',
             '支持听写语境与手写判题交互（V9 版），单文件离线即可运行',
-            '点开左侧手机真机框即可马上开始闯关答题'
           ],
-          detail: '飞得很「学习支持轻应用」代表产品之一（配套还有《小菜刀错题整理器》），让家庭日常作业复习更轻松有趣。',
-          boundary: '当前接入 V9 完整交互版，左侧手机框内直接开玩。'
+          detail: '飞得很「学习支持轻应用」代表产品之一（配套还有《小菜刀错题整理器》），让家庭日常作业复习更轻松有趣。'
         },
         {
           id: 't-xianguo',
@@ -1692,11 +1889,10 @@
           gallery: [
             { src: 'generated_posters/xianguo_real.jpg', cap: '鲜果造物 · 竖屏短视频点单真实界面（滇橄榄气泡）' }
           ],
-          accessType: 'qr-pending',
-          accessLabel: '离线单文件点单演示（待同步入库）',
-          accessNote: '同步离线演示包后可直接在手机框刷短视频点单；商家可联系预约全栈门店演示。',
-          detail: '面向新中式茶饮、咖啡与景区轻餐饮的双端点单轻应用，支持老客配方一键抄作业与吧台语音叫单。',
-          boundary: '完整双端部署包按商业合作交付。'
+          accessType: 'contact',
+          accessLabel: '预约门店演示',
+          accessNote: '适用于茶饮、咖啡与景区轻餐饮门店。',
+          detail: '面向新中式茶饮、咖啡与景区轻餐饮的双端点单轻应用，支持老客配方一键抄作业与吧台语音叫单。'
         }
       ],
 
@@ -1726,8 +1922,7 @@
           accessType: 'contact',
           accessLabel: '支持影视团队部署示范与望见云实战课带教',
           accessNote: '已用于公司日常影视生产与实战培训课程示范，欢迎预约现场演示。',
-          detail: '把二十年编剧与制片手艺沉淀为可复用的本地工作台与规则套件，经过几十轮真实剧本回测。',
-          boundary: '对外展示核心模块能力与方法结构，不公开内部规则源码。'
+          detail: '把二十年编剧与制片手艺沉淀为可复用的本地工作台与规则套件，经过几十轮真实剧本回测。'
         }
       ],
 
@@ -1736,34 +1931,31 @@
         {
           id: 'g-chuncheng',
           playable: true,
+          mobileDirect: true,
           name: '春城搭子 / 念想春城（试玩版）',
-          short: '手绘水彩风昆明老城文旅互动游戏，点开手机框即可体验红嘴鸥小铺首段步行风景试玩切片。',
+          short: '手绘水彩风昆明老城文旅互动游戏，从红嘴鸥小铺出发。',
           mediaType: 'cover',
           cover: 'generated_posters/chuncheng_seagull.jpg',
           demoUrl: 'demos/chuncheng/index.html',
           highlights: [
-            '对外开放红嘴鸥小铺首段风景互动试玩切片，轻快上手体验昆明老城手绘氛围',
-            '保留完整多线剧情、马家大院折扇戏台与滇池支线，不剧透完整版内容',
-            '点开左侧手机真机框即可直接试玩一小段，也支持一键新窗口全屏体验'
+            '漫步手绘昆明老城，探访红嘴鸥小铺',
+            '沿街欣赏手绘街巷与春日风景',
           ],
-          detail: '将昆明实景与奇幻手绘结合的文旅互动影游。本处为轻量「试玩版」切片，带你从红嘴鸥小铺出发体验一小段老城风景与互动手感。',
-          boundary: '试玩版说明：本页仅开放首段步行风景试玩切片，完整剧情与支线按正式合作展示。'
+          detail: '将昆明实景与奇幻手绘结合的文旅互动影游。走进红嘴鸥小铺，在春日树影里逛逛。'
         },
         {
           id: 'g-zhajidian',
           playable: true,
           name: '记忆里的炸鸡店',
-          short: '手绘竖屏温情经营叙事小游戏（V73），切料、下锅、控火与语音点单，点开手机框直接开摊。',
+          short: '手绘温情经营小游戏，切料、下锅、控火，听街坊语音点单。',
           mediaType: 'cover',
           cover: 'generated_posters/poster_zhajidian.jpg',
           demoUrl: 'demos/zhajidian/index.html',
           highlights: [
             '手机竖屏手绘档口，真实可点按切料、下锅、捞起与装袋出餐',
             '自带原声配乐与顾客语音点单，感受四分钟烟火日常与温柔反转',
-            '直接在左侧手机真机框开玩，也可一键新窗口全屏试玩'
           ],
-          detail: '飞得很自研竖屏手绘经营叙事小游戏。在忙碌的炸鸡摊、照护孩子与现实账单的交错里，讲一个关于体谅与烟火气的真实故事。',
-          boundary: '首次点击游戏内按钮即可解锁配乐与语音点单音效。'
+          detail: '飞得很自研竖屏手绘经营叙事小游戏。在忙碌的炸鸡摊、照护孩子与现实账单的交错里，讲一个关于体谅与烟火气的真实故事。'
         },
         {
           id: 'g-chouqitai',
@@ -1776,10 +1968,8 @@
           highlights: [
             '三关递进挑战，包含手脚连击、夸张漫画表情与幽默收尾',
             '专为手机竖屏触控打造的轻解压互动，适合年轻品牌快闪定制',
-            '直接在左侧手机真机框内出招，完整体验三关'
           ],
-          detail: '面向年轻群体的轻量化解压连击游戏，探索快节奏受击反馈与幽默收尾，可快速定制为品牌线下扫码互动 H5。',
-          boundary: '已接入三关试玩版，无需登录，点击左侧手机框直接玩。'
+          detail: '面向年轻群体的轻量化解压连击游戏，探索快节奏受击反馈与幽默收尾，可快速定制为品牌线下扫码互动 H5。'
         },
         {
           id: 'g-wamao',
@@ -1796,9 +1986,8 @@
           ],
           accessType: 'contact',
           accessLabel: '正式版持续打磨中 · 欢迎商务与文旅定制咨询',
-          accessNote: '结合云南非遗瓦猫文化打造的在地互动小游戏，本期对外展示主视觉与手绘探索地图。',
-          detail: '以云南屋脊神兽瓦猫为起点打造的在地文化互动小游戏，带玩家沿着手绘云南地图展开夜行探索。',
-          boundary: '以 3:4 竖版画框完整展示核心手绘视觉与探索地图。'
+          accessNote: '以云南非遗瓦猫文化为灵感的互动小游戏。',
+          detail: '以云南屋脊神兽瓦猫为起点打造的在地文化互动小游戏，带玩家沿着手绘云南地图展开夜行探索。'
         }
       ],
 
@@ -1817,11 +2006,10 @@
             { src: 'assets/hub_25.jpg', cap: '瓦猫穆夏线描手机主题锁屏' },
             { src: 'assets/hub_24.jpg', cap: '望见云·创作局官方视觉头像' }
           ],
-          accessType: 'qr-pending',
-          accessLabel: '小红书搜索「望见云·创作局」（待补主页二维码）',
+          accessType: 'search',
+          accessLabel: '小红书搜索「望见云·创作局」',
           accessNote: '围绕真实传统文化题材产出瓦猫手机主题 5 件套、形制考据笔记与古画视觉奇观。',
-          detail: '「望见云」品牌旗下传统文化 AI 创作小红书账号。账号简介：「拿 AI 做点和传统文化有关的新东西。短片、游戏画面，先做给你看；怎么做的，也会录下来。」',
-          boundary: '以 3:4 竖版画框完整呈现精选视觉成品。'
+          detail: '「望见云」品牌旗下传统文化 AI 创作小红书账号。账号简介：「拿 AI 做点和传统文化有关的新东西。短片、游戏画面，先做给你看；怎么做的，也会录下来。」'
         },
         {
           id: 'a-lingganchang',
@@ -1837,11 +2025,10 @@
             { src: 'assets/hub_28.jpg', cap: '《瓦猫也想当龙子》纵向长卷漫画样张' },
             { src: 'assets/hub_26.jpg', cap: '望见云·灵感场官方视觉头像' }
           ],
-          accessType: 'qr-pending',
-          accessLabel: '小红书搜索「望见云·灵感场」（待补主页二维码）',
+          accessType: 'search',
+          accessLabel: '小红书搜索「望见云·灵感场」',
           accessNote: '已完成《瓦猫见过世面》（7 张全卷）与《瓦猫也想当龙子》（6 张全卷）两部纵向长卷漫画。',
-          detail: '通过严谨的器物形制考据与无分格纵向长卷漫画，把云南老招牌、老物件与手艺活讲出趣味与烟火气。',
-          boundary: '以 3:4 竖版画框展示长卷精选画面。'
+          detail: '通过严谨的器物形制考据与无分格纵向长卷漫画，把云南老招牌、老物件与手艺活讲出趣味与烟火气。'
         },
         {
           id: 'a-ruixiaoxi',
@@ -1855,8 +2042,7 @@
           accessType: 'contact',
           accessLabel: '公司自研数字人 IP · 筹备上线中',
           accessNote: '聚焦「AI 专属小助理」与企业管理提效硬核实操，面向企业老板与团队负责人提供可照做的工作流示范。',
-          detail: '采用电影级暗调影棚实景搭配高辨识度女导演数字人形象，针对企业真实管理与业务痛点，拆解照着点就能跑通的自动化工作流。',
-          boundary: '严格遵守短视频平台内容规范，仅展示数字人主视觉与定位介绍。'
+          detail: '采用电影级暗调影棚实景搭配高辨识度女导演数字人形象，针对企业真实管理与业务痛点，拆解照着点就能跑通的自动化工作流。'
         },
         {
           id: 'a-huazhuren',
@@ -1873,8 +2059,7 @@
           qrImg: 'generated_posters/qr_huazhuren.png',
           accessLabel: '抖音扫码直达《花主任调解现场》主页',
           accessNote: '点击左侧播放器即可直接观看《新猫到家》正片，抖音扫右侧二维码看全部期数。',
-          detail: '固定三花猫角色「花主任」坐镇猫耳拱门演播室，在主人与猫咪的喜剧交锋中自然传递养宠日常知识。',
-          boundary: '已接入 720×1280 竖屏正片与抖音主页二维码，手机与电脑均可直接观看。'
+          detail: '固定三花猫角色「花主任」坐镇猫耳拱门演播室，在主人与猫咪的喜剧交锋中自然传递养宠日常知识。'
         },
         {
           id: 'a-brand',
@@ -1893,8 +2078,7 @@
           qrImg: 'generated_posters/qr_wjy_mp.jpg',
           accessLabel: '微信扫码关注「望见云」官方公众号',
           accessNote: '已持续输出 14 篇深度原创长文，涵盖望见云线下 AI 沙龙回顾、高校交流与 AIGC 实战企划。',
-          detail: '「望见云——文化创作活动平台。办创作大赛，免费报名，来者不拒；灵感场常备故事与素材。」蓝标认证主体为云南飞得很文化传媒有限公司，持续输出原创长文与线下沙龙纪实。',
-          boundary: '已接入官方认证公众号真实二维码与推文画面。'
+          detail: '「望见云——文化创作活动平台。办创作大赛，免费报名，来者不拒；灵感场常备故事与素材。」蓝标认证主体为云南飞得很文化传媒有限公司，持续输出原创长文与线下沙龙纪实。'
         }
       ],
 
@@ -1916,8 +2100,7 @@
           qrImg: 'generated_posters/qr_business_wechat.png',
           accessLabel: '微信扫码咨询近期开班与企业内训定制',
           accessNote: '由公司核心导演、编剧与产品合伙人联合主讲，结合真实商业项目和 ÆRA / Skill 套件现场演练。',
-          detail: '覆盖 AI 视觉内容生产、个人助手搭建、本地生活轻工具实战及企业降本增效定制内训，不堆概念，结课带走能直接用的成品与工作流。',
-          boundary: '已换入高校报告厅与线下沙龙真实满座现场图。'
+          detail: '覆盖 AI 视觉内容生产、个人助手搭建、本地生活轻工具实战及企业降本增效定制内训，不堆概念，结课带走能直接用的成品与工作流。'
         },
         {
           id: 'tr-contest',
@@ -1935,9 +2118,8 @@
           accessType: 'qr',
           qrImg: 'generated_posters/qr_wjy_miniapp.jpg',
           accessLabel: '微信扫码进入望见云小程序报名参赛',
-          accessNote: '直接微信扫码进入望见云小程序查看赛程并免费报名（宣传片待补入终版）。',
-          detail: '将云南在地文化与 AI 创作赛事结合，帮文旅目的地与本土品牌收获高质量共创内容与年轻群体声量。',
-          boundary: '对外展示望见云活动界面与正式小程序报名码。'
+          accessNote: '微信扫码进入望见云小程序，查看赛程及报名。',
+          detail: '将云南在地文化与 AI 创作赛事结合，帮文旅目的地与本土品牌收获高质量共创内容与年轻群体声量。'
         }
       ]
     };
@@ -1956,8 +2138,8 @@
     const CAT_META = {
       films:     { num: '01 · 影视与 AIGC', title: '影视与 AIGC', desc: '两大主线：AIGC 影像创作，以及传统影视（8 项经核验获奖作品与代表作）。' },
       platforms: { num: '02 · 自研平台', title: '自研平台', desc: 'ÆRA（橙境）无限画布与可视化剪辑平台、剧作工作台 & Skill 套件、望见云共创平台，以及毛事发生宠物上门照护平台。' },
-      miniapps:  { num: '03 · 小程序', title: '小程序与轻应用', desc: '开箱即用的实用小程序：批改统计小助手（小咖啡极简新版，可直接试用）、怪兽课代表（作业闯关可直接玩）与鲜果造物视频点单。' },
-      games:     { num: '04 · 互动游戏', title: '互动游戏', desc: '《春城搭子 / 念想春城》（红嘴鸥小铺试玩）、《记忆里的炸鸡店》、《出气擂台》三款点开手机框直接玩，外加《瓦猫夜行》在地小游戏。' },
+      miniapps:  { num: '03 · 小程序', title: '小程序与轻应用', desc: '开箱即用的实用小程序：批改统计小助手、怪兽课代表（作业闯关可直接玩）与鲜果造物视频点单。' },
+      games:     { num: '04 · 互动游戏', title: '互动游戏', desc: '《春城搭子 / 念想春城》《记忆里的炸鸡店》《出气擂台》《瓦猫夜行》。' },
       accounts:  { num: '05 · 内容账号', title: '自营内容账号', desc: '《花主任调解现场》竖屏短视频与中高端品牌 AIGC 视觉企划公众号。' },
       training:  { num: '06 · AIGC 实战培训', title: 'AIGC 实战培训', desc: '望见云 AIGC 实战课：面向小老板、个人工作室、企业与高校的手把手实战带教，以及瓦猫主题品牌共创。' }
     };
@@ -1965,10 +2147,14 @@
     let currentRoute = 'home';
 
     function go(route) {
+      if (route !== 'home') window._mobileCinemaDismissed = true;
+      closeModal();
+      if (window._v10Stop) window._v10Stop();
       currentRoute = route;
+      syncMobileViewportClasses();
       document.querySelectorAll('.nav-bar button').forEach(b => b.classList.toggle('active', b.dataset.route === route));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
       render();
+      window.scrollTo({ top: 0, behavior: 'auto' });
       syncHeaderTheme();
     }
     document.querySelectorAll('[data-route]').forEach(el => el.addEventListener('click', () => go(el.dataset.route)));
@@ -1977,7 +2163,11 @@
       const app = document.getElementById('app');
       app.innerHTML = `
         <!-- 首屏：V10 纯黑空间三维蛛网 × 创作者与银瓷流光女机器人 × 360° 环绕真实影片悬浮视窗 -->
-        <section class="v10-space-hero" id="v10SpaceHero">
+        <section class="v10-space-hero" id="v10SpaceHero" aria-label="星轨电影展厅">
+          <div class="v10-mobile-topbar">
+            <span class="v10-m-brand"><i aria-hidden="true">飞</i>飞得很传媒</span>
+            <button id="v10ExitCinema" class="v10-m-exit-btn" type="button" onclick="exitMobileCinemaToHome()">浏览六大业务</button>
+          </div>
           <canvas class="v10-canvas" id="v10CanvasBack"></canvas>
           <div class="v10-cards-layer" id="v10CardsBack"></div>
 
@@ -1998,7 +2188,6 @@
             <div class="v10-kicker">云南飞得很文化传媒有限公司</div>
             <h1 class="v10-h1">不止于影像，<br />让想象在手里发生<span class="mf-dot"></span></h1>
             <p class="v10-sub">二十年电影导演、编剧与自研产品班底，让大银幕审美与 AI 创作自然交汇。</p>
-            <div class="v10-drag-hint">⟳ 左右拖拽 360° 旋转空间星轨 · 点击悬浮画面直看全片</div>
           </div>
 
           <div class="v10-corner-telemetry" id="v10Telemetry">
@@ -2015,6 +2204,11 @@
             <button class="v10-dock-pill" type="button" onclick="go('training')">06 AIGC 培训</button>
           </div>
         </section>
+
+        <button class="v10-reenter-bar" id="v10EnterCinema" type="button" onclick="enterMobileCinema()">
+          <span class="v10-reenter-left"><strong>打开星轨展厅</strong><span>横屏浏览八部代表作</span></span>
+          <span class="v10-reenter-pill" aria-hidden="true">进入</span>
+        </button>
 
         <!-- 极简大数字 + 滚动逐字点亮大字宣言（MachinaFusion 核心交互） -->
         <section class="mf-metrics-band">
@@ -2109,20 +2303,20 @@
           <div class="container">
             <div style="text-align:center; max-width:680px; margin:0 auto;">
               <span class="block-num">03 · 小程序</span>
-              <h2 class="block-title">点开手机就能用的轻应用。</h2>
-              <p class="block-copy" style="margin:0 auto 22px; max-width:560px;">离线批改作业、孩子打怪闯关复习、刷短视频茶饮点单——直接点下面任意一台手机，马上手上手试用。</p>
+              <h2 class="block-title">为日常而做的轻应用。</h2>
+              <p class="block-copy" style="margin:0 auto 22px; max-width:560px;">离线批改作业、闯关复习和视频点单。</p>
               <button class="btn btn-outline" type="button" onclick="go('miniapps')">查看全部小程序 →</button>
             </div>
             <div class="phone-trio">
               <div class="trio-phone-card" onclick="openModal('miniapps', 't-pigai')">
                 <div class="trio-shell"><div class="trio-iframe"><iframe data-lazy-src="demos/pigai/index.html" title="批改统计小助手" loading="lazy" tabindex="-1"></iframe></div></div>
                 <strong>批改统计小助手（极简新版）</strong>
-                <span>▶ 点开直接试用</span>
+                <span>试用</span>
               </div>
               <div class="trio-phone-card" onclick="openModal('miniapps', 't-guaishou')">
                 <div class="trio-shell"><div class="trio-iframe"><iframe data-lazy-src="demos/guaishou/index.html" title="怪兽课代表" loading="lazy" tabindex="-1"></iframe></div></div>
                 <strong>怪兽课代表（作业闯关）</strong>
-                <span>▶ 点开直接闯关</span>
+                <span>试玩</span>
               </div>
               <div class="trio-phone-card" onclick="openModal('miniapps', 't-xianguo')">
                 <div class="trio-shell"><img src="generated_posters/fast/home_xianguo_real.webp" loading="lazy" decoding="async" alt="鲜果造物视频点单" /></div>
@@ -2140,23 +2334,25 @@
               <div>
                 <span class="block-num">04 · 互动游戏</span>
                 <h2 class="block-title">把一座城和好故事，<br />做成能玩的游戏。</h2>
-                <p class="block-copy">《春城搭子》（红嘴鸥小铺步行试玩）、《记忆里的炸鸡店》、《出气擂台》三款点开手机框直接玩，外加云南文化小游戏《瓦猫夜行》。</p>
+                <p class="block-copy">从昆明老城漫游，到街坊经营与瓦猫探险。</p>
                 <div class="block-tags">
-                  <span class="b-tag">春城搭子 · 可直接玩</span>
-                  <span class="b-tag">记忆里的炸鸡店 · 可直接玩</span>
+                  <span class="b-tag">春城搭子</span>
+                  <span class="b-tag">记忆里的炸鸡店</span>
                   <span class="b-tag">出气擂台 · 瓦猫夜行</span>
                 </div>
                 <button class="btn btn-red" type="button" onclick="go('games')">进入互动游戏 (4) →</button>
               </div>
               <div class="block-visual" onclick="go('games')">
                 <div class="collage-duo">
-                  <div class="collage-main">
+                  <div class="collage-main" role="button" tabindex="0" aria-label="试玩春城搭子"
+                       onclick="event.stopPropagation(); openModal('games', 'g-chuncheng')"
+                       onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }">
                     <div class="cm-img"><img src="generated_posters/fast/home_chuncheng_seagull.webp" loading="lazy" decoding="async" alt="春城搭子 红嘴鸥小铺" /></div>
-                    <div class="cm-cap"><span>春城搭子 · 试玩版</span><em style="color:var(--red);">▶ 点开试玩</em></div>
+                    <div class="cm-cap"><span>春城搭子 · 试玩版</span><em style="color:var(--red);">试玩</em></div>
                   </div>
                   <div class="collage-sub">
                     <div class="cs-img"><img src="generated_posters/fast/home_poster_zhajidian.webp" loading="lazy" decoding="async" alt="记忆里的炸鸡店" /></div>
-                    <div class="cs-cap"><strong>记忆里的炸鸡店</strong><span>▶ 直接玩</span></div>
+                    <div class="cs-cap"><strong>记忆里的炸鸡店</strong><span>试玩</span></div>
                   </div>
                 </div>
               </div>
@@ -2244,7 +2440,7 @@
     }
 
     function renderMediaCard(item) {
-      const playTag = item.playable ? `<span class="live-pill">▶ 点开直接玩</span>` : (item.videoUrl ? `<span class="live-pill">▶ 点开看片</span>` : '');
+      const playTag = item.playable ? `<span class="live-pill">试玩</span>` : (item.videoUrl ? `<span class="live-pill">观看</span>` : '');
       if (item.mediaType === 'cover') {
         return `<div class="pin-media">${playTag}<img src="${item.cover}" alt="${item.name}" loading="lazy" /></div>`;
       }
@@ -2308,7 +2504,7 @@
                   ${renderMediaCard(item)}
                   <h3>${item.name}</h3>
                   <p>${item.short}</p>
-                  <span class="pin-link">${item.playable ? '打开手机真机框直接体验 →' : '查看详情与入口 →'}</span>
+                  <span class="pin-link">${item.playable ? '试玩 →' : '查看详情与入口 →'}</span>
                 </article>
               `).join('')}
             </div>
@@ -2448,6 +2644,10 @@
     function openModal(catKey, id) {
       const item = (ITEMS[catKey] || []).find(x => x.id === id);
       if (!item) return;
+      if (item.mobileDirect && isMobilePhoneViewport()) {
+        location.assign(item.demoUrl);
+        return;
+      }
       document.body.style.overflow = 'hidden';
       modalMask.classList.add('open');
 
@@ -2471,7 +2671,6 @@
                 <div style="flex:1;"><strong style="display:block; margin-bottom:4px;">${item.accessLabel}</strong><span style="font-size:13px; color:var(--ink-soft);">${item.accessNote}</span></div>
                 ${vRight}
               </div>
-              <div class="note-tip">${item.boundary}</div>
             </div>
           </div>
         `;
@@ -2489,7 +2688,7 @@
               </div>
               <div class="phone-tools">
                 <button class="tool-chip" type="button" onclick="document.getElementById('liveFrame').src='${item.demoUrl}'">↻ 重新开始</button>
-                <a class="tool-chip" href="${item.demoUrl}" target="_blank" rel="noopener">↗ 新窗口全屏玩</a>
+                <a class="tool-chip" href="${item.demoUrl}" target="_blank" rel="noopener">独立打开</a>
               </div>
             </div>
             <div style="padding-top:10px;">
@@ -2497,7 +2696,6 @@
               <h2 style="font-size:32px; margin:8px 0 14px;">${item.name}</h2>
               <p style="font-size:15px; color:var(--ink-soft); line-height:1.8; margin:0 0 20px;">${item.detail}</p>
               <ul class="scope-ul">${item.highlights.map(h => `<li>${h}</li>`).join('')}</ul>
-              <div class="note-tip">${item.boundary}</div>
             </div>
           </div>
         `;
@@ -2520,7 +2718,6 @@
               <div style="flex:1;"><strong style="display:block; margin-bottom:4px;">${item.accessLabel}</strong><span style="font-size:13px; color:var(--ink-soft);">${item.accessNote}</span></div>
               <button class="btn btn-black" style="padding:10px 20px; font-size:13.5px;" type="button" onclick="closeModal(); go('contact');">预约演示 →</button>
             </div>
-            <div class="note-tip">${item.boundary}</div>
           </div>
         `;
         window._skillMods = item.skillModules;
@@ -2544,7 +2741,7 @@
           </div>
           ${item.accessUrl ? `<a class="btn btn-black" style="padding:10px 20px; font-size:13.5px;" href="${item.accessUrl}" target="_blank" rel="noopener">立即直达 ↗</a>`
             : item.qrImg ? `<div class="qr-mini" style="border:1px solid var(--line); padding:4px;"><img src="${item.qrImg}" alt="扫码进入" style="width:100%; height:100%; object-fit:contain; border-radius:8px;" /></div>`
-            : item.accessType === 'qr-pending' ? `<div class="qr-mini">扫码位<br />待补正式码</div>`
+            : item.accessType === 'search' ? ''
             : `<button class="btn btn-black" style="padding:10px 20px; font-size:13.5px;" type="button" onclick="closeModal(); go('contact');">联系获取 →</button>`}
         </div>
       `;
@@ -2563,7 +2760,6 @@
               <h2 style="font-size:30px; margin:0 0 12px;">${item.name}</h2>
               <p style="font-size:15px; color:var(--ink-soft); line-height:1.8;">${item.detail}</p>
               ${accessHtml}
-              <div class="note-tip">${item.boundary}</div>
             </div>
           </div>
         `;
@@ -2582,7 +2778,6 @@
             <p style="font-size:15px; color:var(--ink-soft); line-height:1.8;">${item.detail}</p>
             ${watchLinksHtml}
             ${accessHtml}
-            <div class="note-tip">${item.boundary}</div>
           </div>
         `;
       } else {
@@ -2601,7 +2796,6 @@
             <p style="font-size:15px; color:var(--ink-soft); line-height:1.8;">${item.detail}</p>
             ${watchLinksHtml}
             ${accessHtml}
-            <div class="note-tip">${item.boundary}</div>
           </div>
         `;
       }
@@ -2637,27 +2831,75 @@
       { code: 'FILM 08', kind: 'film', title: '《杀局》', sub: '金麒麟最佳影片', badge: '荣誉详情 →', img: 'generated_posters/award_shaju.jpg', thumb: 'generated_posters/fast/thumb_award_shaju.webp', playUrl: '', modalCat: 'films', modalId: 'f-traditional', angle: 5.62, y: -0.20, r: 1.00 }
     ];
 
+
+    /* ====== V10 双端分流（电脑宽屏版 vs 手机首屏横屏巨幕 + 内页自动清爽竖屏） ====== */
+    function isMobilePhoneViewport() {
+      const shortest = Math.min(window.screen.width, window.screen.height, window.innerWidth, window.innerHeight);
+      const touch = (navigator.maxTouchPoints || 0) > 0 || matchMedia('(pointer: coarse)').matches;
+      return touch && shortest < 560;
+    }
+
+    window._mobileCinemaDismissed = false;
+
+    function syncMobileViewportClasses() {
+      const isMob = isMobilePhoneViewport();
+      document.body.classList.toggle('is-mobile-device', isMob);
+      const isPortrait = (window.innerHeight || 0) >= (window.innerWidth || 0);
+      document.body.classList.toggle('is-portrait-vp', isMob && isPortrait);
+      document.body.classList.toggle('is-landscape-vp', isMob && !isPortrait);
+      const shouldCinema = isMob && currentRoute === 'home' && !window._mobileCinemaDismissed;
+      document.body.classList.toggle('mobile-cinema-active', shouldCinema);
+      syncHeaderTheme();
+    }
+
+    function enterMobileCinema() {
+      window._mobileCinemaDismissed = false;
+      if (currentRoute !== 'home') {
+        go('home');
+      } else {
+        syncMobileViewportClasses();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        if (window._v10Resize) window._v10Resize();
+        document.getElementById('v10ExitCinema')?.focus({ preventScroll: true });
+      }
+    }
+
+    function exitMobileCinemaToHome() {
+      window._mobileCinemaDismissed = true;
+      closeModal();
+      syncMobileViewportClasses();
+      if (window._v10Resize) window._v10Resize();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      document.getElementById('v10EnterCinema')?.focus({ preventScroll: true });
+    }
+
     function openOrbitFilm(idx) {
       const f = V10_ORBIT_FILMS[idx];
       if (!f) return;
       if (!f.playUrl) {
+        if (document.body.classList.contains('mobile-cinema-active')) {
+          go(f.modalCat);
+        }
         openModal(f.modalCat, f.modalId);
         return;
       }
       const modalMask = document.getElementById('modalMask');
       const modalBox = document.getElementById('modalBox');
+      const inMobCinema = document.body.classList.contains('mobile-cinema-active');
       modalBox.innerHTML = `
         <button class="modal-close" type="button" onclick="closeModal()">×</button>
-        <div class="modal-pad">
-          <div style="background:#090b10; border-radius:18px; padding:18px; margin-bottom:20px; text-align:center;">
-            <img src="${f.img}" alt="${f.title}" style="max-height:380px; max-width:100%; border-radius:10px; object-fit:contain; display:inline-block;" />
+        <div class="modal-pad" style="${inMobCinema ? 'padding:18px 22px; display:grid; grid-template-columns:0.9fr 1.1fr; gap:18px; align-items:center;' : ''}">
+          <div style="background:#090b10; border-radius:14px; padding:12px; ${inMobCinema ? 'margin:0;' : 'margin-bottom:20px;'} text-align:center;">
+            <img src="${f.img}" alt="${f.title}" style="${inMobCinema ? 'max-height:210px;' : 'max-height:380px;'} max-width:100%; border-radius:8px; object-fit:contain; display:inline-block;" />
           </div>
-          <div style="font-family:var(--mono); font-size:11.5px; letter-spacing:0.14em; color:var(--red); margin-bottom:6px;">${f.code} · ${f.sub}</div>
-          <h2 style="font-size:28px; margin:0 0 10px;">${f.title}</h2>
-          <p style="font-size:15px; color:var(--ink-soft); line-height:1.8; margin:0 0 20px;">云南飞得很文化传媒有限公司原创代表作。本片已接入分秒帧免密高清放映通道，无需登录或输入密码，点击下方按钮即可直接全屏观看正片。</p>
-          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
-            <a class="btn btn-red" href="${f.playUrl}" target="_blank" rel="noopener">▶ 立即免密观看《${f.title.replace(/[《》]/g, '')}》全片 ↗</a>
-            <button class="btn btn-outline" type="button" onclick="openModal('${f.modalCat}', '${f.modalId}')">查看同板块全部作品 →</button>
+          <div>
+            <div style="font-family:var(--mono); font-size:11px; letter-spacing:0.14em; color:var(--red); margin-bottom:5px;">${f.code} · ${f.sub}</div>
+            <h2 style="font-size:${inMobCinema ? '22px' : '28px'}; margin:0 0 8px;">${f.title}</h2>
+            <p style="font-size:${inMobCinema ? '13px' : '15px'}; color:var(--ink-soft); line-height:1.7; margin:0 0 16px;">云南飞得很文化传媒有限公司原创代表作。</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <a class="btn btn-red" style="${inMobCinema ? 'padding:10px 18px; font-size:13px;' : ''}" href="${f.playUrl}" target="_blank" rel="noopener">▶ 免密看全片 ↗</a>
+              <button class="btn btn-outline" style="${inMobCinema ? 'padding:9px 15px; font-size:12.5px;' : ''}" type="button" onclick="closeModal(); window._mobileCinemaDismissed=true; syncMobileViewportClasses(); go('${f.modalCat}');">进入该板块(竖屏) →</button>
+            </div>
           </div>
         </div>
       `;
@@ -2679,36 +2921,45 @@
     }
 
     function initV10SpaceStage() {
-      if (window._v10Raf) {
-        cancelAnimationFrame(window._v10Raf);
-        window._v10Raf = null;
-      }
+      if (window._v10Stop) window._v10Stop();
       syncHeaderTheme();
       const stage = document.getElementById('v10SpaceHero');
       const cBack = document.getElementById('v10CanvasBack');
       const cFront = document.getElementById('v10CanvasFront');
       const lBack = document.getElementById('v10CardsBack');
       const lFront = document.getElementById('v10CardsFront');
-      const artWrap = document.getElementById('v10ArtWrap');
       const teleEl = document.getElementById('v10Telemetry');
       if (!stage || !cBack || !cFront || !lBack || !lFront) return;
 
       const ctxBack = cBack.getContext('2d');
       const ctxFront = cFront.getContext('2d');
-      let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let W = 0, H = 0;
+      let frame = 0;
+      const controller = new AbortController();
+      const signal = controller.signal;
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      function listen(target, type, handler) { target.addEventListener(type, handler, { signal }); }
 
       function resize() {
-        W = stage.clientWidth;
-        H = stage.clientHeight;
-        cBack.width = W * dpr; cBack.height = H * dpr;
-        cFront.width = W * dpr; cFront.height = H * dpr;
+        syncMobileViewportClasses();
+        W = stage.offsetWidth;
+        H = stage.offsetHeight;
+        if (!W || !H) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cBack.width = Math.max(1, W * dpr); cBack.height = Math.max(1, H * dpr);
+        cFront.width = Math.max(1, W * dpr); cFront.height = Math.max(1, H * dpr);
         ctxBack.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctxFront.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       resize();
-      window.removeEventListener('resize', window._v10Resize);
       window._v10Resize = resize;
-      window.addEventListener('resize', resize);
+      listen(window, 'resize', resize);
+      window._v10Stop = () => {
+        controller.abort();
+        cancelAnimationFrame(frame);
+        window._v10Resize = null;
+        window._v10Stop = null;
+      };
 
       // Build 3D spatial spiderweb nodes & edges (TouchDesigner topology)
       const nodes = [];
@@ -2734,6 +2985,9 @@
       const winEls = V10_ORBIT_FILMS.map((f, idx) => {
         const el = document.createElement('div');
         el.className = 'v10-film-win';
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', f.title);
+        el.tabIndex = 0;
         el.innerHTML = `
           <div class="v10-win-head">
             <span class="v10-win-dot ${f.kind === 'aigc' ? 'is-aigc' : ''}"><i></i>${f.code}</span>
@@ -2748,11 +3002,14 @@
             <span class="v10-win-sub">${f.sub}</span>
           </div>
         `;
-        el.addEventListener('mouseenter', () => { isHoverCard = true; });
-        el.addEventListener('mouseleave', () => { isHoverCard = false; });
-        el.addEventListener('click', (e) => {
+        listen(el, 'click', e => {
           e.stopPropagation();
-          if (dragMoved > 8) return;
+          if (performance.now() < suppressClickUntil && e.detail !== 0) return;
+          openOrbitFilm(idx);
+        });
+        listen(el, 'keydown', e => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
           openOrbitFilm(idx);
         });
         lFront.appendChild(el);
@@ -2763,39 +3020,45 @@
       let rotX = 0.08;
       let targetRotX = 0.08;
       let velY = 0.0024;
-      let isDragging = false;
-      let isHoverCard = false;
+      let activePointer = null;
       let lastX = 0, lastY = 0, dragMoved = 0;
-      let pointerNX = 0, pointerNY = 0;
+      let suppressClickUntil = 0;
 
-      stage.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('button')) return;
-        isDragging = true;
+      listen(stage, 'pointerdown', e => {
+        if (!e.isPrimary || e.button !== 0 || e.target.closest('button, a') || activePointer !== null) return;
+        activePointer = e.pointerId;
         dragMoved = 0;
         lastX = e.clientX;
         lastY = e.clientY;
-        stage.classList.add('is-dragging');
+        velY = 0;
       });
-      window.addEventListener('pointermove', (e) => {
-        if (W > 0 && H > 0) {
-          pointerNX = (e.clientX / W - 0.5) * 2;
-          pointerNY = (e.clientY / H - 0.5) * 2;
-        }
-        if (!isDragging) return;
-        const dx = e.clientX - lastX;
-        const dy = e.clientY - lastY;
-        dragMoved += Math.abs(dx) + Math.abs(dy);
+      listen(window, 'pointermove', e => {
+        if (e.pointerId !== activePointer) return;
+        const rotated90 = document.body.classList.contains('mobile-cinema-active') && document.body.classList.contains('is-portrait-vp');
+        const rawDX = e.clientX - lastX;
+        const rawDY = e.clientY - lastY;
+        dragMoved += Math.hypot(rawDX, rawDY);
+        if (dragMoved < 7) return;
+        if (!stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId);
+        stage.classList.add('is-dragging');
+        const dx = rotated90 ? rawDY : rawDX;
+        const dy = rotated90 ? -rawDX : rawDY;
         lastX = e.clientX;
         lastY = e.clientY;
-        rotY += dx * 0.0055;
-        velY = dx * 0.0035;
+        rotY += dx * 0.0062;
+        velY = Math.max(-0.08, Math.min(0.08, dx * 0.0038));
         targetRotX = Math.max(-0.26, Math.min(0.32, targetRotX + dy * 0.0022));
       });
-      window.addEventListener('pointerup', () => {
-        if (!isDragging) return;
-        isDragging = false;
+      function endPointer(e) {
+        if (activePointer === null || (e.type !== 'blur' && e.pointerId !== activePointer)) return;
+        if (dragMoved >= 7) suppressClickUntil = performance.now() + 300;
+        activePointer = null;
         stage.classList.remove('is-dragging');
-      });
+      }
+      listen(window, 'pointerup', endPointer);
+      listen(window, 'pointercancel', endPointer);
+      listen(window, 'blur', endPointer);
+      const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
       function project3D(x, y, z, rxRadius, ryRadius) {
         // Rotate around Y then tilt around X
@@ -2812,27 +3075,35 @@
         };
       }
 
+      let lastTelemetryAngle = '';
       function tick() {
-        if (!document.getElementById('v10SpaceHero')) return;
+        if (!stage.isConnected) return;
+        frame = requestAnimationFrame(tick);
+        if (!W || !H || !stage.offsetWidth) return;
 
-        if (!isDragging) {
-          const baseSpeed = isHoverCard ? 0.00025 : 0.0023;
-          velY += (baseSpeed - velY) * 0.04;
-          rotY += velY;
-          targetRotX += ((0.07 + pointerNY * 0.06) - targetRotX) * 0.05;
-        }
-        rotX += (targetRotX - rotX) * 0.1;
-
-        // Subtle 3D parallax tilt on the central creator & female android sculpture
-        if (artWrap) {
-          const tiltY = (pointerNX * 4.2 + Math.sin(rotY) * 2.6).toFixed(2);
-          const tiltX = (-pointerNY * 2.8).toFixed(2);
-          artWrap.style.transform = `rotateY(${tiltY}deg) rotateX(${tiltX}deg)`;
+        const isDragging = stage.classList.contains('is-dragging');
+        const hovered = finePointer.matches && !!lFront.querySelector('.v10-film-win:hover');
+        const focused = lFront.contains(document.activeElement);
+        const paused = !isDragging && (hovered || focused || modalMask.classList.contains('open') || reducedMotion.matches || activePointer !== null);
+        if (paused) {
+          velY = 0;
+          targetRotX = rotX;
+        } else {
+          if (!isDragging) {
+            velY += (0.0018 - velY) * 0.05;
+            rotY += velY;
+            targetRotX += (0.08 - targetRotX) * 0.06;
+          }
+          rotX += (targetRotX - rotX) * 0.12;
         }
 
         if (teleEl) {
           const deg = (((rotY * 180 / Math.PI) % 360) + 360) % 360;
-          teleEl.innerHTML = `ORBIT AZIMUTH · ${deg.toFixed(1).padStart(5, '0')}°<br />ACTIVE REELS · 08 VERIFIED`;
+          const label = deg.toFixed(1).padStart(5, '0');
+          if (label !== lastTelemetryAngle) {
+            lastTelemetryAngle = label;
+            teleEl.innerHTML = `ORBIT AZIMUTH · ${label}°<br />ACTIVE REELS · 08 VERIFIED`;
+          }
         }
 
         ctxBack.clearRect(0, 0, W, H);
@@ -2880,8 +3151,9 @@
         }
 
         // Project & update the 8 orbiting real film monitor windows!
-        const cardRx = Math.min(W * 0.36, 485);
-        const cardRy = Math.min(H * 0.23, 195);
+        const isMobCin = document.body.classList.contains('mobile-cinema-active');
+        const cardRx = isMobCin ? Math.min(W * 0.33, 275) : Math.min(W * 0.36, 485);
+        const cardRy = isMobCin ? Math.min(H * 0.22, 86) : Math.min(H * 0.23, 195);
         for (let i = 0; i < winEls.length; i++) {
           const item = winEls[i];
           const f = item.data;
@@ -2895,10 +3167,12 @@
           if (isBack && item.curSide !== 'back') {
             lBack.appendChild(item.el);
             item.el.classList.add('is-back');
+            item.el.tabIndex = -1;
             item.curSide = 'back';
           } else if (!isBack && item.curSide !== 'front') {
             lFront.appendChild(item.el);
             item.el.classList.remove('is-back');
+            item.el.tabIndex = 0;
             item.curSide = 'front';
           }
 
@@ -2919,10 +3193,9 @@
           item.el.style.zIndex = String(Math.round((p.z + 2) * 10));
         }
 
-        window._v10Raf = requestAnimationFrame(tick);
       }
 
-      window._v10Raf = requestAnimationFrame(tick);
+      frame = requestAnimationFrame(tick);
     }
 
     function initV9Motion() {
