@@ -775,23 +775,21 @@
     const AERA_DIR = '飞得很共享总库/10-七大业务/04-平台/AERA橙境_无限画布与影视创作平台/assets/';
 
     const ITEMS = {
-      // 01 影视与 AIGC（真实作品拼图，不放剪辑软件界面）
+      // 01 影视与 AIGC（纯净电影视觉，绝不混入游戏画面）
       films: [
         {
           id: 'f-aigc',
           name: 'AIGC',
           short: '用导演级镜头语言做 AIGC 影像创作，涵盖《七侠归位》《本草奇缘》《山山、西西游昆明》及筷子兄弟《逍遥仙》官方第 3 版 MV 共创。',
-          mediaType: 'cover',
-          cover: 'generated_posters/aigc_collage.jpg',
-          gallery: [
-            { src: 'generated_posters/aigc_collage.jpg', cap: 'AIGC 原创视觉画面精选拼图' },
-            { src: 'generated_posters/poster_cinema.jpg', cap: '飞得很影像光影概念海报' }
-          ],
+          mediaType: 'editorial',
+          edKicker: 'AIGC 影像作品',
+          edTitle: '《七侠归位》·《本草奇缘》',
+          edSub: '《山山、西西游昆明》· 筷子兄弟《逍遥仙》官方 MV 共创（待补高清剧照）',
           accessType: 'contact',
           accessLabel: '精选 AIGC 样片与资产交付册样例',
           accessNote: '支持按品牌概念片、原创剧集、文旅宣传或商业短片方向，定向发送样片与前期资产册样例。',
           detail: '飞得很核心重点业务之一。从美术圣经、角色三视图锁脸到导演级镜头调度与后期调色，已交付《七侠归位》《本草奇缘》《山山、西西游昆明》《逍遥仙》官方第 3 版 MV 共创等作品，并储备《未观测之人》《火调技术处》等自持原创 IP。',
-          boundary: '仅展示已公开作品与脱敏能力，不露出未获授权在研甲方名。'
+          boundary: '仅展示已公开作品与脱敏能力，不露出未获授权在研甲方名；待补入正式影片剧照。'
         },
         {
           id: 'f-traditional',
@@ -1187,7 +1185,14 @@
             </div>
             <div class="cinema-dual">
               <div class="cinema-frame" onclick="openModal('films', 'f-aigc')">
-                <div class="cf-img"><img src="generated_posters/aigc_collage.jpg" alt="AIGC" /></div>
+                <div class="cf-img" style="background:linear-gradient(145deg, #fff5f5 0%, #f5f2ed 100%); display:flex; flex-direction:column; justify-content:space-between; padding:28px;">
+                  <span style="font-size:12px; font-weight:700; color:var(--red); letter-spacing:0.12em;">AIGC 影视作品</span>
+                  <div>
+                    <div style="font-family:var(--serif); font-size:32px; font-weight:700; line-height:1.25; color:var(--ink);">《七侠归位》·《本草奇缘》</div>
+                    <div style="font-size:14px; color:var(--ink-soft); margin-top:8px;">《山山、西西游昆明》· 筷子兄弟《逍遥仙》官方 MV 共创</div>
+                  </div>
+                  <div style="font-size:12px; color:var(--ink-mute);">待补入 AIGC 正式影片剧照（已清零游戏画面）</div>
+                </div>
                 <div class="cf-cap"><strong>AIGC</strong><span>查看详情 →</span></div>
               </div>
               <div class="cinema-frame" onclick="openModal('films', 'f-traditional')">
