@@ -1189,26 +1189,8 @@
         }
       ],
 
-      // 07 培训课程（嵌入 108 秒瓦猫推介片 + 报告厅与沙龙满座实拍图！）
+      // 07 培训课程（高校报告厅与线下沙龙满座实拍 + 瓦猫赛事）
       training: [
-        {
-          id: 'tr-contest',
-          videoUrl: 'videos/wamao_promo_108s.mp4',
-          videoLabel: '在线视频点播 · 108 秒竖版推介片',
-          name: '瓦猫 AI 创作大赛（108 秒推介片可点播）',
-          short: '以云南非遗瓦猫为母题的 AI 创作赛事，点开即可直接观看 108 秒竖版完整推介片。',
-          mediaType: 'phone',
-          phoneScreens: [
-            'assets/hub_15.jpg',
-            'assets/hub_19.jpg'
-          ],
-          accessType: 'qr',
-          qrImg: 'generated_posters/qr_wjy_miniapp.jpg',
-          accessLabel: '微信扫码进入望见云小程序报名参赛',
-          accessNote: '看完 108 秒推介片，直接微信扫码进入望见云小程序查看赛程并免费报名。',
-          detail: '将云南在地文化与 AI 创作赛事结合，帮文旅目的地与本土品牌收获高质量共创内容与年轻群体声量。点开左侧播放器即可完整观看 108 秒竖版推介片。',
-          boundary: '已接入 108 秒竖版网页优化视频，手机与电脑均支持直接播放与全屏。'
-        },
         {
           id: 'tr-opc',
           name: '望见云 AIGC 实战培训 & OPC 孵化营',
@@ -1227,6 +1209,26 @@
           accessNote: '由公司核心导演、编剧与产品合伙人联合主讲，结合真实商业项目和 ÆRA / Skill 套件现场演练。',
           detail: '覆盖 AI 视觉内容生产、个人助手搭建、本地生活轻工具实战及企业降本增效定制内训，不堆概念，结课带走能直接用的成品与工作流。',
           boundary: '已换入高校报告厅与线下沙龙真实满座现场图。'
+        },
+        {
+          id: 'tr-contest',
+          name: '瓦猫 AI 创作大赛与品牌共创',
+          short: '以云南非遗瓦猫为母题的 AI 创作赛事，微信扫码即可进入望见云小程序查看赛程与报名。',
+          mediaType: 'phone',
+          phoneScreens: [
+            'assets/hub_15.jpg',
+            'assets/hub_19.jpg'
+          ],
+          gallery: [
+            { src: 'assets/hub_15.jpg', cap: '望见云发现页 · 瓦猫 AI 视频设计大赛' },
+            { src: 'assets/hub_19.jpg', cap: '活动详情 · 赛程与免费报名入口' }
+          ],
+          accessType: 'qr',
+          qrImg: 'generated_posters/qr_wjy_miniapp.jpg',
+          accessLabel: '微信扫码进入望见云小程序报名参赛',
+          accessNote: '直接微信扫码进入望见云小程序查看赛程并免费报名（宣传片待补入终版）。',
+          detail: '将云南在地文化与 AI 创作赛事结合，帮文旅目的地与本土品牌收获高质量共创内容与年轻群体声量。',
+          boundary: '对外展示望见云活动界面与正式小程序报名码。'
         }
       ]
     };
@@ -1419,7 +1421,7 @@
                 <div>
                   <span class="block-num">06 · AIGC 实战培训</span>
                   <h2 style="font-size:30px; margin:0 0 12px; line-height:1.2;">望见云 AIGC 实战培训与瓦猫大赛</h2>
-                  <p style="font-size:15px; color:var(--ink-soft); margin:0 0 20px; line-height:1.75;">高校报告厅与线下沙龙场场满座——小班手把手带教出商用成品；已接入 108 秒瓦猫大赛推介片可直接点播。</p>
+                  <p style="font-size:15px; color:var(--ink-soft); margin:0 0 20px; line-height:1.75;">高校报告厅与线下沙龙场场满座——小班手把手带教出商用成品，配套瓦猫 AI 创作大赛与品牌共创。</p>
                   <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:22px;">
                     <div style="background:#fff; padding:7px 7px 10px; border-radius:16px; border:1px solid var(--line); box-shadow:0 8px 20px rgba(0,0,0,0.05);">
                       <img src="generated_posters/opc_hall.jpg" alt="高校报告厅满座大场景" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:11px; display:block;" />
@@ -1432,8 +1434,8 @@
                   </div>
                 </div>
                 <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-                  <button class="btn btn-red" style="padding:10px 22px; font-size:13.5px;" type="button" onclick="event.stopPropagation(); openModal('training', 'tr-contest');">▶ 播放瓦猫 108 秒推介片</button>
-                  <button class="btn btn-outline" style="padding:10px 22px; font-size:13.5px;" type="button" onclick="event.stopPropagation(); go('training');">进入培训详情 →</button>
+                  <button class="btn btn-red" style="padding:10px 22px; font-size:13.5px;" type="button" onclick="event.stopPropagation(); go('training');">进入 AIGC 培训与赛事 →</button>
+                  <button class="btn btn-outline" style="padding:10px 22px; font-size:13.5px;" type="button" onclick="event.stopPropagation(); go('contact');">联系合作</button>
                 </div>
               </div>
             </div>
