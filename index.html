@@ -775,31 +775,40 @@
     const AERA_DIR = '飞得很共享总库/10-七大业务/04-平台/AERA橙境_无限画布与影视创作平台/assets/';
 
     const ITEMS = {
-      // 01 影视与 AIGC（纯净电影视觉，绝不混入游戏画面）
+      // 01 影视与 AIGC（100% 真实影片海报与剧照，绝无游戏画面）
       films: [
         {
           id: 'f-aigc',
           name: 'AIGC',
-          short: '用导演级镜头语言做 AIGC 影像创作，涵盖《七侠归位》《本草奇缘》《山山、西西游昆明》及筷子兄弟《逍遥仙》官方第 3 版 MV 共创。',
-          mediaType: 'editorial',
-          edKicker: 'AIGC 影像作品',
-          edTitle: '《七侠归位》·《本草奇缘》',
-          edSub: '《山山、西西游昆明》· 筷子兄弟《逍遥仙》官方 MV 共创（待补高清剧照）',
+          short: '用导演级镜头语言做 AIGC 影像创作，涵盖《西西山山游昆明》《逍遥仙》官方第 3 版 MV 共创、《云南十八怪》《低头魔》《七侠归位》《本草奇缘》等。',
+          mediaType: 'cover',
+          cover: 'generated_posters/real_aigc_wall.jpg',
+          gallery: [
+            { src: 'generated_posters/real_aigc_1.jpg', cap: '《西西山山游昆明》AIGC 文旅短片' },
+            { src: 'generated_posters/real_aigc_2.jpg', cap: '筷子兄弟《逍遥仙》官方第 3 版 MV AIGC 共创' },
+            { src: 'generated_posters/real_aigc_3.jpg', cap: '《云南十八怪》AIGC 原创视觉短片' },
+            { src: 'generated_posters/real_aigc_4.jpg', cap: '《低头魔》AIGC 创意短片' }
+          ],
           accessType: 'contact',
-          accessLabel: '精选 AIGC 样片与资产交付册样例',
-          accessNote: '支持按品牌概念片、原创剧集、文旅宣传或商业短片方向，定向发送样片与前期资产册样例。',
-          detail: '飞得很核心重点业务之一。从美术圣经、角色三视图锁脸到导演级镜头调度与后期调色，已交付《七侠归位》《本草奇缘》《山山、西西游昆明》《逍遥仙》官方第 3 版 MV 共创等作品，并储备《未观测之人》《火调技术处》等自持原创 IP。',
-          boundary: '仅展示已公开作品与脱敏能力，不露出未获授权在研甲方名；待补入正式影片剧照。'
+          accessLabel: '精选 AIGC 样片与资产交付册样例（支持嵌入完整视频播放）',
+          accessNote: '支持按品牌概念片、原创剧集、文旅宣传或商业短片方向，定向发送样片；后续也可直接上传压缩成片在网页内点播。',
+          detail: '飞得很核心重点业务之一。从美术圣经、角色三视图锁脸到导演级镜头调度与后期调色，已交付《西西山山游昆明》《逍遥仙》官方第 3 版 MV 共创、《云南十八怪》《低头魔》《七侠归位》《本草奇缘》等作品，并储备《未观测之人》《火调技术处》等自持原创 IP。',
+          boundary: '仅展示已公开作品剧照与脱敏能力，不露出未获授权在研甲方名。'
         },
         {
           id: 'f-traditional',
           name: '传统影视',
           short: '近二十年导演、编剧与制片班底，覆盖政企宣传片、品牌 TVC、微电影与院线参与履历，手握 8 项国家级与省部级荣誉。',
           mediaType: 'cover',
-          cover: 'generated_posters/poster_cinema.jpg',
-          gallery: [{ src: 'generated_posters/poster_cinema.jpg', cap: '云南飞得很 · 传统影视与获奖作品光影海报' }],
+          cover: 'generated_posters/real_film_wall.jpg',
+          gallery: [
+            { src: 'generated_posters/real_film_1.jpg', cap: '《放生》金鸡手机电影计划最佳实验影片荣誉' },
+            { src: 'generated_posters/real_film_2.jpg', cap: '参与院线电影与影视代表作海报' },
+            { src: 'generated_posters/real_film_3.jpg', cap: '《针途》系列 · 昆明公安系列电影三部曲' },
+            { src: 'generated_posters/real_film_4.jpg', cap: '《心弦》昆明税务微电影代表作' }
+          ],
           accessType: 'contact',
-          accessLabel: '按合作方向获取精选样片合集',
+          accessLabel: '按合作方向获取精选样片合集（支持上传成片直接点播）',
           accessNote: '部分政企与院线合作片源需按公开授权范围展映，欢迎商务联系获取对应品类样片链接。',
           detail: '代表作包括《放生》（金鸡手机电影计划最佳实验影片荣誉）、《杀局》（全国电视金麒麟奖最佳影片/最佳摄影）、《大山小事》（公安部微电影大赛一等奖）、《针途》（“平安昆明”三微大赛一等奖）、《暖阳》《屋顶足球》《心弦》《我的宠物是大象》《农民院士》《忘川客栈》等。',
           boundary: '严格遵守政企与合作方公开授权范围。'
@@ -1185,19 +1194,12 @@
             </div>
             <div class="cinema-dual">
               <div class="cinema-frame" onclick="openModal('films', 'f-aigc')">
-                <div class="cf-img" style="background:linear-gradient(145deg, #fff5f5 0%, #f5f2ed 100%); display:flex; flex-direction:column; justify-content:space-between; padding:28px;">
-                  <span style="font-size:12px; font-weight:700; color:var(--red); letter-spacing:0.12em;">AIGC 影视作品</span>
-                  <div>
-                    <div style="font-family:var(--serif); font-size:32px; font-weight:700; line-height:1.25; color:var(--ink);">《七侠归位》·《本草奇缘》</div>
-                    <div style="font-size:14px; color:var(--ink-soft); margin-top:8px;">《山山、西西游昆明》· 筷子兄弟《逍遥仙》官方 MV 共创</div>
-                  </div>
-                  <div style="font-size:12px; color:var(--ink-mute);">待补入 AIGC 正式影片剧照（已清零游戏画面）</div>
-                </div>
-                <div class="cf-cap"><strong>AIGC</strong><span>查看详情 →</span></div>
+                <div class="cf-img"><img src="generated_posters/real_aigc_wall.jpg" alt="AIGC 真实作品海报墙" /></div>
+                <div class="cf-cap"><strong>AIGC</strong><span>查看 4 部代表作剧照 →</span></div>
               </div>
               <div class="cinema-frame" onclick="openModal('films', 'f-traditional')">
-                <div class="cf-img"><img src="generated_posters/poster_cinema.jpg" alt="传统影视" /></div>
-                <div class="cf-cap"><strong>传统影视</strong><span>查看荣誉与作品 →</span></div>
+                <div class="cf-img"><img src="generated_posters/real_film_wall.jpg" alt="传统影视真实作品海报墙" /></div>
+                <div class="cf-cap"><strong>传统影视</strong><span>查看 8 项荣誉与海报 →</span></div>
               </div>
             </div>
           </div>
