@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>云南飞得很文化传媒有限公司｜不止于影像，让想象在手里发生</title>
   <link rel="icon" type="image/svg+xml" href="assets/hub_00.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="generated_posters/fast/hero_A_fast.webp" fetchpriority="high" />
   <style>
     :root {
       --white: #ffffff;
@@ -1945,13 +1943,13 @@
     };
 
     const AWARDS = [
-      { work: '《大山小事》', award: '公安部微电影大赛一等奖（18:11）', img: 'generated_posters/award_dashan.jpg', playUrl: 'https://mdl.ink/MIdTR4', orient: 'wide' },
+      { work: '《大山小事》', award: '公安部微电影大赛一等奖（18:11）', img: 'generated_posters/award_dashan.jpg', thumb: 'generated_posters/fast/thumb_award_dashan.webp', playUrl: 'https://mdl.ink/MIdTR4', orient: 'wide' },
       { work: '《我的宠物是大象》', award: '剪辑作品 · 院线电影项目参与', img: 'generated_posters/award_elephant.jpg', orient: 'wide' },
       { work: '《放生》', award: '金鸡手机电影计划最佳实验影片荣誉', img: 'generated_posters/award_fangsheng.jpg', orient: 'portrait' },
-      { work: '《针途》系列', award: '云南省公安厅三微大赛一等奖（29:50）', img: 'generated_posters/award_zhentu.jpg', playUrl: 'https://mdl.ink/GgVTRy', orient: 'portrait' },
-      { work: '《暖阳》', award: '省级公益与主旋律微电影获奖作品（28:51）', img: 'generated_posters/award_nuanyang.jpg', playUrl: 'https://mdl.ink/UlZN5Y', orient: 'portrait' },
-      { work: '《杀局》', award: '全国电视金麒麟奖最佳影片、最佳摄影', img: 'generated_posters/award_shaju.jpg', orient: 'portrait' },
-      { work: '《时光机》', award: '云南消防公益微电影（原名《为爱“碰瓷”》 · 04:24）', img: 'generated_posters/award_pengci.jpg', playUrl: 'https://mdl.ink/Kg2N60', orient: 'portrait', fitContain: true },
+      { work: '《针途》系列', award: '云南省公安厅三微大赛一等奖（29:50）', img: 'generated_posters/award_zhentu.jpg', thumb: 'generated_posters/fast/thumb_award_zhentu.webp', playUrl: 'https://mdl.ink/GgVTRy', orient: 'portrait' },
+      { work: '《暖阳》', award: '省级公益与主旋律微电影获奖作品（28:51）', img: 'generated_posters/award_nuanyang.jpg', thumb: 'generated_posters/fast/thumb_award_nuanyang.webp', playUrl: 'https://mdl.ink/UlZN5Y', orient: 'portrait' },
+      { work: '《杀局》', award: '全国电视金麒麟奖最佳影片、最佳摄影', img: 'generated_posters/award_shaju.jpg', thumb: 'generated_posters/fast/thumb_award_shaju.webp', orient: 'portrait' },
+      { work: '《时光机》', award: '云南消防公益微电影（原名《为爱“碰瓷”》 · 04:24）', img: 'generated_posters/award_pengci.jpg', thumb: 'generated_posters/fast/thumb_award_pengci.webp', playUrl: 'https://mdl.ink/Kg2N60', orient: 'portrait', fitContain: true },
       { work: '《农民院士》', award: '编剧作品 · 主旋律院线电影参与', img: 'generated_posters/award_yuanshi.jpg', orient: 'portrait' }
     ];
 
@@ -1985,7 +1983,7 @@
 
           <div class="v10-centerpiece">
             <div class="v10-art-wrap" id="v10ArtWrap">
-              <img class="v10-art-img" src="generated_posters/lovart_hero_A_stage.webp" alt="真实影像创作者与未来数字缪斯指尖点亮" draggable="false" />
+              <img class="v10-art-img" src="generated_posters/fast/hero_A_fast.webp" fetchpriority="high" decoding="async" alt="真实影像创作者与未来数字缪斯指尖点亮" draggable="false" />
               <div class="v10-spark" aria-hidden="true"></div>
               <div class="v10-hud-tag v10-hud-1"><b>20Y CINEMA</b> · 35MM ARCHIVE</div>
               <div class="v10-hud-tag v10-hud-2"><b>AIGC MUSE</b> · 24.00 FPS</div>
@@ -2063,11 +2061,11 @@
               </div>
               <div class="mf-reel-grid">
                 <div class="mf-reel-card" onclick="openModal('films', 'f-aigc')">
-                  <img src="generated_posters/real_aigc_wall.jpg" alt="AIGC 代表作" />
+                  <img src="generated_posters/fast/home_real_aigc_wall.webp" loading="lazy" decoding="async" alt="AIGC 代表作" />
                   <div class="mf-reel-cap"><strong>AIGC 商业与原创短片</strong><span>含 2 部免密全片 →</span></div>
                 </div>
                 <div class="mf-reel-card" onclick="openModal('films', 'f-traditional')">
-                  <img src="generated_posters/real_film_wall.jpg" alt="传统影视代表作" />
+                  <img src="generated_posters/fast/home_real_film_wall.webp" loading="lazy" decoding="async" alt="传统影视代表作" />
                   <div class="mf-reel-cap"><strong>传统影视 · 8 项荣誉</strong><span>含 4 部免密全片 →</span></div>
                 </div>
               </div>
@@ -2093,11 +2091,11 @@
               <div class="block-visual" onclick="go('platforms')">
                 <div class="collage-duo">
                   <div class="collage-main">
-                    <div class="cm-img"><img src="assets/hub_01.jpg" alt="ÆRA 可视化剪辑与无限画布平台" /></div>
+                    <div class="cm-img"><img src="generated_posters/fast/home_hub_01.webp" loading="lazy" decoding="async" alt="ÆRA 可视化剪辑与无限画布平台" /></div>
                     <div class="cm-cap"><span>ÆRA 橙境 · 无限画布与可视化剪辑</span><em>aereai.cn</em></div>
                   </div>
                   <div class="collage-sub">
-                    <div class="cs-img"><img src="generated_posters/poster_skills.jpg" alt="剧作工作台与 Skill 套件" /></div>
+                    <div class="cs-img"><img src="generated_posters/fast/home_poster_skills.webp" loading="lazy" decoding="async" alt="剧作工作台与 Skill 套件" /></div>
                     <div class="cs-cap"><strong>剧作台 &amp; Skill 套件</strong><span>查看 →</span></div>
                   </div>
                 </div>
@@ -2117,17 +2115,17 @@
             </div>
             <div class="phone-trio">
               <div class="trio-phone-card" onclick="openModal('miniapps', 't-pigai')">
-                <div class="trio-shell"><div class="trio-iframe"><iframe src="demos/pigai/index.html" title="批改统计小助手" loading="lazy" tabindex="-1"></iframe></div></div>
+                <div class="trio-shell"><div class="trio-iframe"><iframe data-lazy-src="demos/pigai/index.html" title="批改统计小助手" loading="lazy" tabindex="-1"></iframe></div></div>
                 <strong>批改统计小助手（极简新版）</strong>
                 <span>▶ 点开直接试用</span>
               </div>
               <div class="trio-phone-card" onclick="openModal('miniapps', 't-guaishou')">
-                <div class="trio-shell"><div class="trio-iframe"><iframe src="demos/guaishou/index.html" title="怪兽课代表" loading="lazy" tabindex="-1"></iframe></div></div>
+                <div class="trio-shell"><div class="trio-iframe"><iframe data-lazy-src="demos/guaishou/index.html" title="怪兽课代表" loading="lazy" tabindex="-1"></iframe></div></div>
                 <strong>怪兽课代表（作业闯关）</strong>
                 <span>▶ 点开直接闯关</span>
               </div>
               <div class="trio-phone-card" onclick="openModal('miniapps', 't-xianguo')">
-                <div class="trio-shell"><img src="generated_posters/xianguo_real.jpg" alt="鲜果造物视频点单" /></div>
+                <div class="trio-shell"><img src="generated_posters/fast/home_xianguo_real.webp" loading="lazy" decoding="async" alt="鲜果造物视频点单" /></div>
                 <strong>鲜果造物 · 视频点单</strong>
                 <span>查看实机演示 →</span>
               </div>
@@ -2153,11 +2151,11 @@
               <div class="block-visual" onclick="go('games')">
                 <div class="collage-duo">
                   <div class="collage-main">
-                    <div class="cm-img"><img src="generated_posters/chuncheng_seagull.jpg" alt="春城搭子 红嘴鸥小铺" /></div>
+                    <div class="cm-img"><img src="generated_posters/fast/home_chuncheng_seagull.webp" loading="lazy" decoding="async" alt="春城搭子 红嘴鸥小铺" /></div>
                     <div class="cm-cap"><span>春城搭子 · 试玩版</span><em style="color:var(--red);">▶ 点开试玩</em></div>
                   </div>
                   <div class="collage-sub">
-                    <div class="cs-img"><img src="generated_posters/poster_zhajidian.jpg" alt="记忆里的炸鸡店" /></div>
+                    <div class="cs-img"><img src="generated_posters/fast/home_poster_zhajidian.webp" loading="lazy" decoding="async" alt="记忆里的炸鸡店" /></div>
                     <div class="cs-cap"><strong>记忆里的炸鸡店</strong><span>▶ 直接玩</span></div>
                   </div>
                 </div>
@@ -2177,8 +2175,8 @@
                   <p style="font-size:15px; color:var(--ink-soft); margin:0 0 22px; line-height:1.75;">覆盖小红书《望见云·创作局》《望见云·灵感场》、公司数字人《瑞小熙的工作室》与宠物喜剧《花主任调解现场》。</p>
                 </div>
                 <div class="sheet-duo-stage" style="padding:0 0 22px;">
-                  <div class="hero-sheet" style="width:170px;"><img src="assets/hub_27.jpg" alt="望见云·灵感场" /></div>
-                  <div class="hero-sheet" style="width:170px;"><img src="assets/hub_25.jpg" alt="望见云·创作局" /></div>
+                  <div class="hero-sheet" style="width:170px;"><img src="generated_posters/fast/home_hub_27.webp" loading="lazy" decoding="async" alt="望见云·灵感场" /></div>
+                  <div class="hero-sheet" style="width:170px;"><img src="generated_posters/fast/home_hub_25.webp" loading="lazy" decoding="async" alt="望见云·创作局" /></div>
                 </div>
                 <div style="font-weight:700; color:var(--red);">进入全部 5 个自营账号 →</div>
               </div>
@@ -2190,11 +2188,11 @@
                   <p style="font-size:15px; color:var(--ink-soft); margin:0 0 20px; line-height:1.75;">高校报告厅与线下沙龙场场满座——小班手把手带教出商用成品，配套瓦猫 AI 创作大赛与品牌共创。</p>
                   <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:22px;">
                     <div style="background:#fff; padding:7px 7px 10px; border-radius:16px; border:1px solid var(--line); box-shadow:0 8px 20px rgba(0,0,0,0.05);">
-                      <img src="generated_posters/opc_hall.jpg" alt="高校报告厅满座大场景" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:11px; display:block;" />
+                      <img src="generated_posters/fast/home_opc_hall.webp" loading="lazy" decoding="async" alt="高校报告厅满座大场景" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:11px; display:block;" />
                       <div style="font-size:12px; font-weight:700; margin-top:7px; padding:0 3px; color:var(--ink);">高校报告厅满座现场</div>
                     </div>
                     <div style="background:#fff; padding:7px 7px 10px; border-radius:16px; border:1px solid var(--line); box-shadow:0 8px 20px rgba(0,0,0,0.05);">
-                      <img src="generated_posters/opc_salon.jpg" alt="线下AI沙龙满座现场" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:11px; display:block;" />
+                      <img src="generated_posters/fast/home_opc_salon.webp" loading="lazy" decoding="async" alt="线下AI沙龙满座现场" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:11px; display:block;" />
                       <div style="font-size:12px; font-weight:700; margin-top:7px; padding:0 3px; color:var(--ink);">线下 AI 沙龙满座现场</div>
                     </div>
                   </div>
@@ -2629,14 +2627,14 @@
 
     /* ====== V10 三维空间蛛网 + 真实获奖作品 360° 环绕悬浮交互引擎 ====== */
     const V10_ORBIT_FILMS = [
-      { code: 'FILM 01', kind: 'film', title: '《大山小事》', sub: '公安部一等奖', badge: '▶ 18:11 全片', img: 'generated_posters/award_dashan.jpg', playUrl: 'https://mdl.ink/MIdTR4', modalCat: 'films', modalId: 'f-traditional', angle: 0.15, y: 0.18, r: 1.02 },
-      { code: 'AIGC 02', kind: 'aigc', title: '《低头魔》', sub: 'AIGC创意短片', badge: '▶ 04:53 全片', img: 'generated_posters/real_aigc_4.jpg', playUrl: 'https://mdl.ink/S77qO7', modalCat: 'films', modalId: 'f-aigc', angle: 0.95, y: -0.24, r: 1.06 },
-      { code: 'FILM 03', kind: 'film', title: '《针途》系列', sub: '省公安厅一等奖', badge: '▶ 29:50 全片', img: 'generated_posters/award_zhentu.jpg', playUrl: 'https://mdl.ink/GgVTRy', modalCat: 'films', modalId: 'f-traditional', angle: 1.72, y: 0.25, r: 0.96 },
-      { code: 'AIGC 04', kind: 'aigc', title: '《没用的东西》', sub: 'AIGC原创短片', badge: '▶ 04:11 全片', img: 'generated_posters/real_aigc_wall.jpg', playUrl: 'https://mdl.ink/ITmqh0', modalCat: 'films', modalId: 'f-aigc', angle: 2.52, y: -0.14, r: 1.04 },
-      { code: 'FILM 05', kind: 'film', title: '《暖阳》', sub: '省级获奖微电影', badge: '▶ 28:51 全片', img: 'generated_posters/award_nuanyang.jpg', playUrl: 'https://mdl.ink/UlZN5Y', modalCat: 'films', modalId: 'f-traditional', angle: 3.30, y: 0.22, r: 0.98 },
-      { code: 'FILM 06', kind: 'film', title: '《时光机》', sub: '消防公益微电影', badge: '▶ 04:24 全片', img: 'generated_posters/award_pengci.jpg', playUrl: 'https://mdl.ink/Kg2N60', modalCat: 'films', modalId: 'f-traditional', angle: 4.08, y: -0.22, r: 1.05 },
-      { code: 'AIGC 07', kind: 'aigc', title: '《西西山山游昆明》', sub: 'AIGC文旅短片', badge: '查看剧照 →', img: 'generated_posters/real_aigc_1.jpg', playUrl: '', modalCat: 'films', modalId: 'f-aigc', angle: 4.86, y: 0.14, r: 0.95 },
-      { code: 'FILM 08', kind: 'film', title: '《杀局》', sub: '金麒麟最佳影片', badge: '荣誉详情 →', img: 'generated_posters/award_shaju.jpg', playUrl: '', modalCat: 'films', modalId: 'f-traditional', angle: 5.62, y: -0.20, r: 1.00 }
+      { code: 'FILM 01', kind: 'film', title: '《大山小事》', sub: '公安部一等奖', badge: '▶ 18:11 全片', img: 'generated_posters/award_dashan.jpg', thumb: 'generated_posters/fast/thumb_award_dashan.webp', playUrl: 'https://mdl.ink/MIdTR4', modalCat: 'films', modalId: 'f-traditional', angle: 0.15, y: 0.18, r: 1.02 },
+      { code: 'AIGC 02', kind: 'aigc', title: '《低头魔》', sub: 'AIGC创意短片', badge: '▶ 04:53 全片', img: 'generated_posters/real_aigc_4.jpg', thumb: 'generated_posters/fast/thumb_real_aigc_4.webp', playUrl: 'https://mdl.ink/S77qO7', modalCat: 'films', modalId: 'f-aigc', angle: 0.95, y: -0.24, r: 1.06 },
+      { code: 'FILM 03', kind: 'film', title: '《针途》系列', sub: '省公安厅一等奖', badge: '▶ 29:50 全片', img: 'generated_posters/award_zhentu.jpg', thumb: 'generated_posters/fast/thumb_award_zhentu.webp', playUrl: 'https://mdl.ink/GgVTRy', modalCat: 'films', modalId: 'f-traditional', angle: 1.72, y: 0.25, r: 0.96 },
+      { code: 'AIGC 04', kind: 'aigc', title: '《没用的东西》', sub: 'AIGC原创短片', badge: '▶ 04:11 全片', img: 'generated_posters/real_aigc_wall.jpg', thumb: 'generated_posters/fast/thumb_real_aigc_wall.webp', playUrl: 'https://mdl.ink/ITmqh0', modalCat: 'films', modalId: 'f-aigc', angle: 2.52, y: -0.14, r: 1.04 },
+      { code: 'FILM 05', kind: 'film', title: '《暖阳》', sub: '省级获奖微电影', badge: '▶ 28:51 全片', img: 'generated_posters/award_nuanyang.jpg', thumb: 'generated_posters/fast/thumb_award_nuanyang.webp', playUrl: 'https://mdl.ink/UlZN5Y', modalCat: 'films', modalId: 'f-traditional', angle: 3.30, y: 0.22, r: 0.98 },
+      { code: 'FILM 06', kind: 'film', title: '《时光机》', sub: '消防公益微电影', badge: '▶ 04:24 全片', img: 'generated_posters/award_pengci.jpg', thumb: 'generated_posters/fast/thumb_award_pengci.webp', playUrl: 'https://mdl.ink/Kg2N60', modalCat: 'films', modalId: 'f-traditional', angle: 4.08, y: -0.22, r: 1.05 },
+      { code: 'AIGC 07', kind: 'aigc', title: '《西西山山游昆明》', sub: 'AIGC文旅短片', badge: '查看剧照 →', img: 'generated_posters/real_aigc_1.jpg', thumb: 'generated_posters/fast/thumb_real_aigc_1.webp', playUrl: '', modalCat: 'films', modalId: 'f-aigc', angle: 4.86, y: 0.14, r: 0.95 },
+      { code: 'FILM 08', kind: 'film', title: '《杀局》', sub: '金麒麟最佳影片', badge: '荣誉详情 →', img: 'generated_posters/award_shaju.jpg', thumb: 'generated_posters/fast/thumb_award_shaju.webp', playUrl: '', modalCat: 'films', modalId: 'f-traditional', angle: 5.62, y: -0.20, r: 1.00 }
     ];
 
     function openOrbitFilm(idx) {
@@ -2742,7 +2740,7 @@
             <span>24FPS</span>
           </div>
           <div class="v10-win-screen">
-            <img src="${f.img}" alt="${f.title}" draggable="false" />
+            <img src="${f.thumb || f.img}" alt="${f.title}" decoding="async" draggable="false" />
             <span class="v10-win-play">${f.badge}</span>
           </div>
           <div class="v10-win-foot">
@@ -2929,6 +2927,21 @@
 
     function initV9Motion() {
       initV10SpaceStage();
+      const lazyFrames = document.querySelectorAll('iframe[data-lazy-src]');
+      if (lazyFrames.length && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              const fr = en.target;
+              if (fr.dataset.lazySrc) { fr.src = fr.dataset.lazySrc; fr.removeAttribute('data-lazy-src'); }
+              io.unobserve(fr);
+            }
+          });
+        }, { rootMargin: '500px 0px' });
+        lazyFrames.forEach(fr => io.observe(fr));
+      } else {
+        lazyFrames.forEach(fr => { fr.src = fr.dataset.lazySrc; });
+      }
       const hero = document.getElementById('mfHero');
       if (hero) {
         requestAnimationFrame(() => setTimeout(() => hero.classList.add('is-ready'), 80));
