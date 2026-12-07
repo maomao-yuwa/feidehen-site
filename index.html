@@ -786,18 +786,12 @@
         <span class="brand-name">飞得很传媒</span>
       </button>
 
-      <!-- 精简 6 大板块：01 影视与AIGC / 02 自研平台 / 03 小程序 / 04 互动游戏 / 05 内容账号 / 06 AIGC培训 -->
+      <!-- 极简顶部导航：只保留 首页 / 我们是谁 / 联系合作 -->
       <nav class="nav-bar">
         <button data-route="home" class="active" type="button">首页</button>
-        <button data-route="films" type="button">01 影视与AIGC</button>
-        <button data-route="platforms" type="button">02 自研平台</button>
-        <button data-route="miniapps" type="button">03 小程序</button>
-        <button data-route="games" type="button">04 互动游戏</button>
-        <button data-route="accounts" type="button">05 内容账号</button>
-        <button data-route="training" type="button">06 AIGC培训</button>
+        <button data-route="about" type="button">我们是谁</button>
+        <button data-route="contact" type="button">联系合作</button>
       </nav>
-
-      <button class="header-cta" data-route="contact" type="button">联系合作</button>
     </div>
   </header>
 
@@ -1479,6 +1473,40 @@
             </div>
           </div>
         </section>
+
+        <!-- 我们是谁 -->
+        <section class="sec-band surface reveal" id="about-us">
+          <div class="container">
+            <div style="background:#fff; border:1px solid var(--line); border-radius:28px; padding:44px 48px; box-shadow:0 16px 40px rgba(0,0,0,0.04);">
+              <div style="font-size:12px; font-weight:700; letter-spacing:0.14em; color:var(--red); margin-bottom:10px;">关于我们 · 我们是谁</div>
+              <h2 style="font-size:36px; margin:0 0 18px; line-height:1.25;">云南飞得很文化传媒有限公司</h2>
+              <p style="font-size:16px; color:var(--ink-soft); line-height:1.85; max-width:820px; margin:0 0 28px;">
+                我们扎根云南昆明，是一支既有近二十年传统影视导演、编剧与制片实战班底，又亲手把 AI 做成可用平台、实用小程序与互动游戏的跨界创作团队。旗下拥有 <strong style="color:var(--ink);">ÆRA（橙境）</strong> 与 <strong style="color:var(--ink);">望见云</strong> 两大平台品牌——不讲空概念，只交付看得见、点得开、用得上的成品。
+              </p>
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-bottom:30px;" class="manifesto-points">
+                <div style="background:var(--off-white); border-radius:18px; padding:22px 24px;">
+                  <div style="font-size:12px; font-weight:700; color:var(--red); margin-bottom:8px;">01 · 影视与 AIGC 班底</div>
+                  <strong style="display:block; font-family:var(--serif); font-size:19px; margin-bottom:8px; color:var(--ink);">导演级叙事与画面把控</strong>
+                  <p style="margin:0; font-size:13.5px; color:var(--ink-soft); line-height:1.7;">手握 8 项经核验的传统影视获奖与院线参与履历，并将导演级分镜、美术与后期标准带入 AIGC 商业短片和原创内容。</p>
+                </div>
+                <div style="background:var(--off-white); border-radius:18px; padding:22px 24px;">
+                  <div style="font-size:12px; font-weight:700; color:var(--red); margin-bottom:8px;">02 · 独立产品与互动研发</div>
+                  <strong style="display:block; font-family:var(--serif); font-size:19px; margin-bottom:8px; color:var(--ink);">把创意做成直接能用的工具</strong>
+                  <p style="margin:0; font-size:13.5px; color:var(--ink-soft); line-height:1.7;">自研 ÆRA 无限画布工作站、望见云共创平台，以及批改统计小助手、怪兽课代表、鲜果造物、记忆里的炸鸡店等真实落地产品。</p>
+                </div>
+                <div style="background:var(--off-white); border-radius:18px; padding:22px 24px;">
+                  <div style="font-size:12px; font-weight:700; color:var(--red); margin-bottom:8px;">03 · 在地文化与实战带教</div>
+                  <strong style="display:block; font-family:var(--serif); font-size:19px; margin-bottom:8px; color:var(--ink);">从云南出发，手把手出作品</strong>
+                  <p style="margin:0; font-size:13.5px; color:var(--ink-soft); line-height:1.7;">长期深耕瓦猫、春城等云南在地文化 IP，并在高校报告厅与线下沙龙开展小班 AIGC 实战培训，带学员做出真正可商用成品。</p>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; padding-top:22px; border-top:1px solid var(--line);">
+                <div style="font-size:14px; color:var(--ink-soft);">想聊影视、AIGC、小程序、互动游戏或实战培训合作？直接扫码找到我们。</div>
+                <button class="btn btn-red" type="button" onclick="go('contact')">扫码联系合作 →</button>
+              </div>
+            </div>
+          </div>
+        </section>
       `;
     }
 
@@ -1583,77 +1611,86 @@
       `;
     }
 
+    function renderAbout() {
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        <section class="cat-hero dark-hero reveal">
+          <div class="container">
+            <button class="btn btn-outline" style="padding:8px 18px; font-size:13px; margin-bottom:22px;" type="button" onclick="go('home')">← 返回首页</button>
+            <div style="font-size:12px; font-weight:700; letter-spacing:0.14em; color:var(--red);">关于我们 · 我们是谁</div>
+            <h1>云南飞得很文化传媒有限公司</h1>
+            <p>扎根云南昆明——既有近二十年传统影视导演、编剧与制片实战班底，又亲手把 AI 做成可用平台、实用小程序与互动游戏的跨界创作团队。</p>
+          </div>
+        </section>
+        <section class="cat-body reveal">
+          <div class="container">
+            <div style="background:var(--off-white); border:1px solid var(--line); border-radius:28px; padding:42px 44px; margin-bottom:28px;">
+              <p style="font-size:17px; color:var(--ink); line-height:1.9; margin:0 0 28px; max-width:860px;">
+                旗下拥有 <strong style="color:var(--red);">ÆRA（橙境）</strong> 与 <strong style="color:var(--red);">望见云</strong> 两大平台品牌。我们不讲空概念，从剧作、美术、镜头语言到软件产品、互动体验与一线小班带教，只交付<strong>看得见、点得开、用得上</strong>的成品。
+              </p>
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:18px;" class="manifesto-points">
+                <div style="background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px;">
+                  <div style="font-size:12px; font-weight:700; color:var(--red); margin-bottom:8px;">01 · 影视与 AIGC 班底</div>
+                  <strong style="display:block; font-family:var(--serif); font-size:20px; margin-bottom:8px; color:var(--ink);">导演级叙事与画面把控</strong>
+                  <p style="margin:0; font-size:14px; color:var(--ink-soft); line-height:1.75;">手握 8 项经核验的传统影视获奖与院线参与履历，并将导演级分镜、美术与后期标准带入 AIGC 商业短片和原创内容。</p>
+                </div>
+                <div style="background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px;">
+                  <div style="font-size:12px; font-weight:700; color:var(--red); margin-bottom:8px;">02 · 独立产品与互动研发</div>
+                  <strong style="display:block; font-family:var(--serif); font-size:20px; margin-bottom:8px; color:var(--ink);">把创意做成直接能用的工具</strong>
+                  <p style="margin:0; font-size:14px; color:var(--ink-soft); line-height:1.75;">自研 ÆRA 无限画布工作站、望见云共创平台，以及批改统计小助手、怪兽课代表、鲜果造物、记忆里的炸鸡店等真实落地产品。</p>
+                </div>
+                <div style="background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px;">
+                  <div style="font-size:12px; font-weight:700; color:var(--red); margin-bottom:8px;">03 · 在地文化与实战带教</div>
+                  <strong style="display:block; font-family:var(--serif); font-size:20px; margin-bottom:8px; color:var(--ink);">从云南出发，手把手出作品</strong>
+                  <p style="margin:0; font-size:14px; color:var(--ink-soft); line-height:1.75;">长期深耕瓦猫、春城等云南在地文化 IP，并在高校报告厅与线下沙龙开展小班 AIGC 实战培训，带学员做出真正可商用成品。</p>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; background:#fff; border:1px solid var(--line); border-radius:22px; padding:26px 32px;">
+              <div>
+                <strong style="display:block; font-size:18px; margin-bottom:4px;">想进一步了解或对接具体合作？</strong>
+                <span style="font-size:14px; color:var(--ink-soft);">直接进入联系合作页扫码添加商务微信，一对一沟通。</span>
+              </div>
+              <button class="btn btn-red" type="button" onclick="go('contact')">去联系合作 →</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
     function renderContact() {
       const app = document.getElementById('app');
       app.innerHTML = `
         <section class="cat-hero dark-hero reveal">
           <div class="container">
             <button class="btn btn-outline" style="padding:8px 18px; font-size:13px; margin-bottom:22px;" type="button" onclick="go('home')">← 返回首页</button>
-            <div style="font-family:var(--mono); font-size:12px; letter-spacing:0.16em; color:var(--red);">CONTACT &amp; DIRECT ACCESS</div>
-            <h1>联系合作与直达入口</h1>
+            <div style="font-size:12px; font-weight:700; letter-spacing:0.14em; color:var(--red);">商务合作 · 唯一总对接入口</div>
+            <h1>联系合作</h1>
             <p>云南飞得很文化传媒有限公司（云南昆明）。欢迎影视制片、AIGC 影像、小程序开发、文旅互动游戏与望见云实战培训合作。</p>
           </div>
         </section>
         <section class="cat-body reveal">
           <div class="container">
-            <div class="contact-grid">
-              <div class="contact-tile">
-                <div>
-                  <span style="font-family:var(--mono); font-size:11px; color:var(--red);">OFFICIAL PLATFORM</span>
-                  <h3 style="margin:6px 0 8px; font-size:22px;">ÆRA（橙境）工作站</h3>
-                  <p style="margin:0 0 16px; font-size:14px; color:var(--ink-soft);">无限画布与多轨剪辑平台官网（备案号：滇ICP备2026019176号-2）。</p>
-                  <a class="btn btn-black" style="padding:10px 20px; font-size:13.5px;" href="https://aereai.cn" target="_blank" rel="noopener">访问 aereai.cn ↗</a>
+            <div style="max-width:780px; margin:0 auto; background:var(--off-white); border:1px solid var(--line); border-radius:28px; padding:40px 44px; display:flex; align-items:center; justify-content:space-between; gap:36px; flex-wrap:wrap;">
+              <div style="flex:1; min-width:260px;">
+                <span style="display:inline-block; font-size:12px; font-weight:700; color:var(--red); letter-spacing:0.1em; margin-bottom:10px;">直接联系我们</span>
+                <h2 style="margin:0 0 12px; font-size:30px; line-height:1.25;">商务合作 · 微信直连</h2>
+                <p style="margin:0 0 18px; font-size:15px; color:var(--ink-soft); line-height:1.8;">
+                  使用微信扫一扫（手机端长按识别右侧二维码），即可直接添加商务对接微信「望见云」，一对一沟通需求与档期。
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+                  <span style="background:#fff; border:1px solid var(--line); padding:6px 14px; border-radius:999px; font-size:12.5px; color:var(--ink);">传统影视 &amp; 宣传片</span>
+                  <span style="background:#fff; border:1px solid var(--line); padding:6px 14px; border-radius:999px; font-size:12.5px; color:var(--ink);">AIGC 商业短片</span>
+                  <span style="background:#fff; border:1px solid var(--line); padding:6px 14px; border-radius:999px; font-size:12.5px; color:var(--ink);">小程序 / 互动游戏</span>
+                  <span style="background:#fff; border:1px solid var(--line); padding:6px 14px; border-radius:999px; font-size:12.5px; color:var(--ink);">AIGC 实战培训</span>
                 </div>
-                <div class="qr-slot"><strong style="color:var(--ink);">aereai.cn</strong><span>官网直达</span></div>
+                <div style="font-size:13px; color:var(--ink-mute);">主体：云南飞得很文化传媒有限公司 · 云南昆明</div>
               </div>
-              <div class="contact-tile">
-                <div>
-                  <span style="font-family:var(--mono); font-size:11px; color:var(--red);">EDUCATION TOOL</span>
-                  <h3 style="margin:6px 0 8px; font-size:22px;">批改统计小助手（极简新版）</h3>
-                  <p style="margin:0 0 16px; font-size:14px; color:var(--ink-soft);">小咖啡最新重做极简版，手机本地离线完成、绝不上传学生信息。</p>
-                  <button class="btn btn-red" style="padding:10px 20px; font-size:13.5px;" type="button" onclick="openModal('miniapps', 't-pigai')">手机框立即试用 ▶</button>
+              <div style="flex:0 0 auto; margin:0 auto; text-align:center;">
+                <div style="width:220px; height:220px; background:#fff; border-radius:20px; padding:12px; border:1px solid var(--line); box-shadow:0 16px 36px rgba(0,0,0,0.08);">
+                  <img src="generated_posters/qr_business_wechat.png" alt="云南飞得很商务合作微信二维码" style="width:100%; height:100%; object-fit:contain; display:block; border-radius:10px;" />
                 </div>
-                <div class="qr-slot"><strong style="color:var(--ink);">极简离线版</strong><span>本地运行</span></div>
-              </div>
-              <div class="contact-tile">
-                <div>
-                  <span style="font-family:var(--mono); font-size:11px; color:var(--red);">正式小程序</span>
-                  <h3 style="margin:6px 0 8px; font-size:22px;">望见云 · 微信小程序</h3>
-                  <p style="margin:0; font-size:14px; color:var(--ink-soft);">微信扫一扫直接进入望见云，探索瓦猫 AI 大赛、灵感场 40 个故事种子与线下活动。</p>
-                </div>
-                <div class="qr-slot" style="border:1px solid var(--line); padding:6px;">
-                  <img src="generated_posters/qr_wjy_miniapp.jpg" alt="望见云微信小程序码" style="width:100%; height:100%; object-fit:contain; border-radius:10px;" />
-                </div>
-              </div>
-              <div class="contact-tile">
-                <div>
-                  <span style="font-family:var(--mono); font-size:11px; color:var(--red);">小程序体验</span>
-                  <h3 style="margin:6px 0 8px; font-size:22px;">毛事发生 · 微信小程序</h3>
-                  <p style="margin:0; font-size:14px; color:var(--ink-soft);">昆明宠物上门照护小程序体验版 v1.8.0，微信扫码即可直接进入体验。</p>
-                </div>
-                <div class="qr-slot" style="border:1px solid var(--line); padding:6px;">
-                  <img src="generated_posters/qr_maoshi.png" alt="毛事发生体验版小程序码" style="width:100%; height:100%; object-fit:contain; border-radius:10px;" />
-                </div>
-              </div>
-              <div class="contact-tile">
-                <div>
-                  <span style="font-family:var(--mono); font-size:11px; color:var(--red);">官方公众号</span>
-                  <h3 style="margin:6px 0 8px; font-size:22px;">望见云 · 官方认证公众号</h3>
-                  <p style="margin:0; font-size:14px; color:var(--ink-soft);">微信扫码关注「望见云」公众号（关联视频号：望见云创作），持续看 AI 沙龙回顾与创作赛事。</p>
-                </div>
-                <div class="qr-slot" style="border:1px solid var(--line); padding:6px;">
-                  <img src="generated_posters/qr_wjy_mp.jpg" alt="望见云公众号二维码" style="width:100%; height:100%; object-fit:contain; border-radius:10px;" />
-                </div>
-              </div>
-              <div class="contact-tile">
-                <div>
-                  <span style="font-family:var(--mono); font-size:11px; color:var(--red);">商务对接</span>
-                  <h3 style="margin:6px 0 8px; font-size:22px;">商务合作 · 望见云微信</h3>
-                  <p style="margin:0; font-size:14px; color:var(--ink-soft);">云南飞得很文化传媒有限公司（云南昆明）。扫码直接添加商务微信，洽谈影视、AIGC、小程序、游戏与培训合作。</p>
-                </div>
-                <div class="qr-slot" style="border:1px solid var(--line); padding:6px;">
-                  <img src="generated_posters/qr_business_wechat.png" alt="商务合作微信二维码" style="width:100%; height:100%; object-fit:contain; border-radius:10px;" />
-                </div>
+                <div style="margin-top:12px; font-size:13px; font-weight:700; color:var(--ink);">微信扫码 / 长按识别添加好友</div>
               </div>
             </div>
           </div>
@@ -1663,6 +1700,7 @@
 
     function render() {
       if (currentRoute === 'home') renderHome();
+      else if (currentRoute === 'about') renderAbout();
       else if (currentRoute === 'contact') renderContact();
       else if (CAT_META[currentRoute]) renderCategory(currentRoute);
     }
