@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>云南飞得很文化传媒有限公司｜不止于影像，让想象在手里发生</title>
+  <link rel="icon" type="image/svg+xml" href="assets/hub_00.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #ffffff;
+      --off-white: #f7f7f5;
+      --ink: #111111;
+      --ink-soft: #525250;
+      --ink-mute: #888884;
+      --red: #e60023;
+      --red-dark: #bf001d;
+      --line: rgba(17, 17, 17, 0.08);
+      --line-dark: rgba(255, 255, 255, 0.14);
+      --pill: 9999px;
+      --max-w: 1220px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+      --serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
+      --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ====== 极简黑白红顶栏 ====== */
+    .top-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 13px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 0; background: transparent; color: var(--ink);
+      cursor: pointer; padding: 0; flex-shrink: 0;
+    }
+    .brand-dot {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--red); color: #fff;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 14px;
+    }
+    .brand-name { font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; }
+
+    .nav-bar {
+      display: flex; align-items: center; gap: 3px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+    .nav-bar button {
+      border: 0; background: transparent; color: var(--ink-soft);
+      padding: 8px 13px; border-radius: var(--pill);
+      font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      transition: all 0.2s var(--ease);
+    }
+    .nav-bar button:hover { background: var(--off-white); color: var(--ink); }
+    .nav-bar button.active { background: var(--ink); color: #fff; }
+
+    .header-cta {
+      border: 0; background: var(--red); color: #fff;
+      padding: 9px 18px; border-radius: var(--pill);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      white-space: nowrap; flex-shrink: 0;
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .header-cta:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+    /* ====== 按钮体系（纯黑白红） ====== */
+    .btn {
+      border: 0; border-radius: var(--pill);
+      padding: 13px 26px; font-size: 14.5px; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.24s var(--ease), background 0.22s var(--ease);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-dark); }
+    .btn-black { background: var(--ink); color: #fff; }
+    .btn-black:hover { background: #2b2b2b; }
+    .btn-white { background: #fff; color: var(--ink); }
+    .btn-outline { background: transparent; color: currentColor; box-shadow: inset 0 0 0 1.5px currentColor; }
+
+    #app { padding-top: 58px; }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 36px; }
+    .reveal { animation: fadeUp 0.55s var(--ease) both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ====== 首页首屏：极净纯白 + 无土气牌子 + 黑红交替轻柔浮动胶囊 ====== */
+    .hero-white {
+      background: var(--white);
+      padding: 108px 0 98px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-h1 {
+      max-width: 960px;
+      margin: 0 auto 24px;
+      font-size: clamp(46px, 6.6vw, 88px);
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+    .hero-h1 .art-it {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--red);
+    }
+    .hero-sub {
+      max-width: 620px;
+      margin: 0 auto 48px;
+      font-size: 17.5px;
+      color: var(--ink-soft);
+      line-height: 1.8;
+    }
+
+    /* 黑红交替、丝滑错峰上下浮动的 7 大板块入口按钮 */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .hero-jump-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .jump-pill {
+      border: 0;
+      padding: 12px 22px;
+      border-radius: var(--pill);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      animation: gentleFloat 3.6s ease-in-out infinite;
+      animation-delay: var(--d, 0s);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.2s var(--ease);
+    }
+    .jump-pill.pill-black {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1.5px solid rgba(17, 17, 17, 0.14);
+      box-shadow: 0 10px 24px rgba(17, 17, 17, 0.07);
+    }
+    .jump-pill.pill-black:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+    .jump-pill.pill-red {
+      background: var(--red);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(230, 0, 35, 0.22);
+    }
+    .jump-pill:hover {
+      animation-play-state: paused;
+      transform: translateY(-9px) scale(1.04);
+      box-shadow: 0 18px 34px rgba(17, 17, 17, 0.22);
+    }
+
+    /* ====== 六大业务海报流：明亮纯白 × 极浅暖灰交替（彻底去掉大黑块） ====== */
+    .sec-band {
+      padding: 92px 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .band-white { background: var(--white); color: var(--ink); }
+    .band-light { background: var(--off-white); color: var(--ink); }
+    .band-dark { background: var(--off-white); color: var(--ink); }
+
+    .block-grid {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .sec-band.flip .block-visual { order: -1; }
+
+    .block-num {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--red);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .block-title {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 4.4vw, 54px);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.03em;
+    }
+    .block-copy {
+      margin: 0 0 26px;
+      font-size: 16.5px;
+      line-height: 1.8;
+      opacity: 0.78;
+      max-width: 460px;
+    }
+    .block-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+    .b-tag {
+      padding: 6px 14px;
+      border-radius: var(--pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+    }
+    .band-dark .b-tag {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    /* 无边框大圆角 Pinterest 拼贴画面 */
+    .block-visual { cursor: pointer; position: relative; }
+    .poster-single {
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.12);
+      aspect-ratio: 16 / 10;
+      transition: transform 0.45s var(--ease);
+    }
+    .band-dark .poster-single { box-shadow: 0 28px 64px rgba(0, 0, 0, 0.5); }
+    .poster-single:hover { transform: scale(1.02) translateY(-4px); }
+    .poster-single img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ====== 拍立得 / 美术馆纯白装裱画框（外有纯白框、名字写在图片下方） ====== */
+    .framed-photo {
+      background: #ffffff;
+      padding: 12px 12px 18px;
+      border-radius: 26px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(17, 17, 17, 0.05);
+      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+    }
+    .framed-photo:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(230, 0, 35, 0.16);
+    }
+    .framed-photo .fp-img {
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: var(--off-white);
+    }
+    .framed-photo .fp-img img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.55s var(--ease);
+    }
+    .framed-photo:hover .fp-img img { transform: scale(1.04); }
+    .framed-photo .fp-meta {
+      padding: 14px 8px 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .framed-photo .fp-meta strong {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .framed-photo .fp-meta span {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--red);
+      white-space: nowrap;
+    }
+
+    .collage-duo { position: relative; padding: 8px 0 42px; }
+    .collage-main {
+      width: 84%;
+      background: #ffffff;
+      padding: 12px 12px 16px;
+      border-radius: 26px;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.09), 0 0 0 1px rgba(17, 17, 17, 0.05);
+      transition: transform 0.45s var(--ease);
+    }
+    .collage-duo:hover .collage-main { transform: translateY(-4px); }
+    .collage-main .cm-img { aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; }
+    .collage-main .cm-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .collage-main .cm-cap {
+      padding: 12px 6px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 14.5px; font-weight: 800; color: var(--ink);
+    }
+    .collage-main .cm-cap em { font-style: normal; font-size: 12px; color: var(--ink-mute); font-weight: 600; }
+
+    .collage-sub {
+      position: absolute; right: 0; bottom: 0; width: 46%;
+      background: #ffffff;
+      padding: 9px 9px 12px;
+      border-radius: 20px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(17, 17, 17, 0.06);
+      transition: transform 0.45s var(--ease);
+    }
+    .collage-duo:hover .collage-sub { transform: translateY(-8px) rotate(1.5deg); }
+    .collage-sub .cs-img { aspect-ratio: 16 / 10; border-radius: 13px; overflow: hidden; }
+    .collage-sub .cs-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .collage-sub .cs-cap {
+      padding: 8px 4px 0;
+      font-size: 12.5px; font-weight: 800; color: var(--ink);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .collage-sub .cs-cap span { color: var(--red); font-size: 11px; }
+
+    .phone-duo-stage {
+      display: flex; justify-content: center; align-items: center; gap: 24px; padding: 10px 0;
+    }
+    .hero-phone {
+      width: 226px; aspect-ratio: 9 / 18.8; background: #141414;
+      border-radius: 34px; padding: 8px;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.18);
+      transition: transform 0.45s var(--ease);
+    }
+    .hero-phone:nth-child(1) { transform: rotate(-3deg); }
+    .hero-phone:nth-child(2) { transform: translateY(20px) rotate(3deg); }
+    .phone-duo-stage:hover .hero-phone:nth-child(1) { transform: rotate(-1deg) translateY(-6px); }
+    .phone-duo-stage:hover .hero-phone:nth-child(2) { transform: translateY(12px) rotate(1.5deg); }
+    .hero-phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 26px; display: block; }
+
+    .sheet-duo-stage {
+      display: flex; justify-content: center; align-items: center; gap: 22px; padding: 10px 0;
+    }
+    .hero-sheet {
+      width: 250px; aspect-ratio: 3 / 4; border-radius: 24px; overflow: hidden;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.14);
+      transition: transform 0.45s var(--ease);
+    }
+    .hero-sheet:nth-child(1) { transform: rotate(-2.5deg); }
+    .hero-sheet:nth-child(2) { transform: translateY(22px) rotate(2.5deg); }
+    .sheet-duo-stage:hover .hero-sheet:nth-child(1) { transform: rotate(0deg) translateY(-6px); }
+    .sheet-duo-stage:hover .hero-sheet:nth-child(2) { transform: translateY(12px) rotate(0.5deg); }
+    .hero-sheet img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* 望见云明亮纯白宣言卡（去掉黑底） */
+    .manifesto-poster {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 44px 40px;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.06);
+    }
+    .manifesto-poster .big-quote {
+      font-family: var(--serif);
+      font-size: clamp(32px, 3.6vw, 44px);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 14px 0 20px;
+      color: var(--ink);
+    }
+    .manifesto-points {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 24px;
+    }
+    .mp-item {
+      background: var(--off-white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .mp-item strong { display: block; font-size: 15px; margin-bottom: 4px; color: var(--ink); }
+    .mp-item span { font-size: 13px; color: var(--ink-soft); }
+
+    /* ====== 二级专属类目页（统一明亮纯白红灰画廊，无黑底） ====== */
+    .cat-hero {
+      padding: 72px 0 54px;
+      background: var(--off-white);
+      border-bottom: 1px solid var(--line);
+    }
+    .cat-hero.dark-hero {
+      background: var(--off-white);
+      color: var(--ink);
+    }
+    .cat-hero h1 {
+      margin: 10px 0 14px;
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+    .cat-hero p {
+      margin: 0; font-size: 16.5px; max-width: 640px; opacity: 0.78; line-height: 1.75;
+    }
+    .cat-body { background: var(--white); padding: 64px 0 96px; }
+    .item-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .item-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .pin-item {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      padding: 12px 12px 20px;
+      border-radius: 26px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(17, 17, 17, 0.05);
+      transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease);
+    }
+    .pin-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.11), 0 0 0 1px rgba(230, 0, 35, 0.16);
+    }
+    .pin-media {
+      aspect-ratio: 16 / 10;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      background: var(--off-white);
+      margin-bottom: 16px;
+    }
+    .pin-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.55s var(--ease);
+    }
+    .pin-item:hover .pin-media img { transform: scale(1.04); }
+
+    .pin-media.contain-mode {
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+      background: var(--off-white);
+    }
+    .pin-media.contain-mode img { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    .pin-media.phone-mode {
+      display: flex; align-items: center; justify-content: center; gap: 14px; padding: 16px;
+      background: var(--off-white);
+    }
+    .small-phone {
+      height: 100%; aspect-ratio: 9 / 18.8; background: #141414; border-radius: 18px; padding: 4px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.16); overflow: hidden;
+    }
+    .small-phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+    .mini-iframe-wrap { width: 100%; height: 100%; border-radius: 14px; overflow: hidden; background: #fff; }
+    .mini-iframe-wrap iframe { width: 390px; height: 800px; border: 0; transform: scale(0.27); transform-origin: top left; pointer-events: none; }
+    .phone-note { max-width: 145px; text-align: left; }
+    .phone-note strong { display: block; font-size: 16px; margin-bottom: 4px; color: var(--ink); }
+    .phone-note span { font-size: 12px; color: var(--ink-soft); line-height: 1.45; display: block; }
+
+    .pin-media.portrait-mode {
+      display: flex; align-items: center; justify-content: center; gap: 14px; padding: 16px;
+      background: var(--off-white);
+    }
+    .small-sheet {
+      height: 100%; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    }
+    .small-sheet img { width: 100%; height: 100%; object-fit: cover; }
+
+    .pin-media.editorial-mode {
+      padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--off-white); color: var(--ink); border: 1px solid var(--line);
+    }
+    .pin-media.editorial-mode .ed-t { font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--ink); }
+
+    .live-pill {
+      position: absolute; top: 12px; left: 12px; z-index: 4;
+      background: var(--red); color: #fff;
+      padding: 5px 12px; border-radius: var(--pill);
+      font-size: 11.5px; font-weight: 700;
+      box-shadow: 0 6px 16px rgba(230, 0, 35, 0.28);
+    }
+
+    .pin-item h3 { margin: 0 8px 6px; font-size: 19px; font-weight: 800; }
+    .pin-item p { margin: 0 8px 12px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.65; }
+    .pin-link { margin: 0 8px; font-size: 13px; font-weight: 700; color: var(--red); }
+
+    /* 荣誉墙 & 联系格 */
+    .honors-wrap {
+      margin-top: 72px; padding: 44px; border-radius: 28px; background: var(--off-white);
+    }
+    .honors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+    .honor-tile { background: var(--white); border-radius: 18px; padding: 20px; border: 1px solid var(--line); }
+    .honor-tile strong { font-family: var(--serif); font-size: 20px; display: block; margin-bottom: 6px; }
+    .honor-tile span { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+
+    .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .contact-tile {
+      background: var(--off-white); border-radius: 24px; padding: 30px;
+      display: grid; grid-template-columns: 1fr 130px; gap: 20px; align-items: center;
+    }
+    .qr-slot {
+      width: 130px; height: 130px; border-radius: 16px; background: #fff;
+      border: 1.5px dashed #ccc9c0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      font-size: 11.5px; color: var(--ink-mute); padding: 10px; gap: 4px;
+    }
+
+    /* ====== 沉浸式真机试玩 & 详情弹窗 ====== */
+    .modal-mask {
+      position: fixed; inset: 0; background: rgba(17, 17, 17, 0.62);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      z-index: 200; display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-mask.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 28px; max-width: 1020px; width: 100%;
+      max-height: 92vh; overflow-y: auto; position: relative;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.3); animation: fadeUp 0.28s var(--ease);
+    }
+    .modal-close {
+      position: sticky; top: 16px; float: right; margin: 16px 16px 0 0; z-index: 20;
+      width: 40px; height: 40px; border-radius: 50%; border: 0;
+      background: var(--off-white); color: var(--ink); font-size: 22px; cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .modal-close:hover { background: var(--ink); color: #fff; }
+
+    .playable-grid {
+      display: grid; grid-template-columns: 380px 1fr; gap: 32px; padding: 28px 34px 34px; align-items: start;
+    }
+    .live-phone {
+      width: 356px; height: 690px; max-height: 76vh; margin: 0 auto;
+      background: #141414; border-radius: 40px; padding: 10px;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.26); position: relative;
+    }
+    .live-phone-notch {
+      width: 90px; height: 16px; background: #141414; border-radius: 99px;
+      position: absolute; top: 15px; left: 50%; transform: translateX(-50%); z-index: 5; pointer-events: none;
+    }
+    .live-phone iframe { width: 100%; height: 100%; border: 0; border-radius: 30px; background: #fff; }
+    .phone-tools { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+    .tool-chip {
+      border: 1px solid #deded8; background: #fff; color: var(--ink);
+      padding: 7px 14px; border-radius: var(--pill); font-size: 12.5px; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+    }
+    .tool-chip:hover { background: var(--off-white); }
+
+    .modal-pad { padding: 30px 36px 36px; }
+    .modal-vert { display: grid; grid-template-columns: 320px 1fr; gap: 32px; padding: 30px 36px 36px; align-items: start; }
+    .modal-phone-pic {
+      width: 296px; aspect-ratio: 9 / 18.5; background: #141414; border-radius: 36px; padding: 9px;
+      margin: 0 auto; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+    }
+    .modal-phone-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 27px; display: block; }
+    .modal-wide-pic { width: 100%; max-height: 430px; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; margin-bottom: 12px; background: var(--off-white); }
+    .modal-wide-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumbs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+    .thumb { width: 60px; height: 60px; border-radius: 12px; overflow: hidden; border: 2.5px solid transparent; padding: 0; cursor: pointer; }
+    .thumb.active { border-color: var(--red); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .scope-ul { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 8px; }
+    .scope-ul li { font-size: 14.5px; color: var(--ink-soft); padding-left: 18px; position: relative; }
+    .scope-ul li::before { content: "•"; position: absolute; left: 0; color: var(--red); font-weight: 800; }
+
+    .skill-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 12px; }
+    .skill-tab { border: 1px solid #d8d8d2; background: #fff; padding: 8px 15px; border-radius: var(--pill); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .skill-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .skill-box { background: var(--off-white); border-radius: 16px; padding: 18px 20px; font-size: 14px; color: var(--ink-soft); line-height: 1.75; }
+
+    .access-bar {
+      margin-top: 20px; padding: 18px 20px; border-radius: 18px; background: var(--off-white);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .qr-mini {
+      width: 84px; height: 84px; border-radius: 12px; background: #fff; border: 1.5px dashed #ccc9c0;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      font-size: 11px; color: var(--ink-mute); padding: 6px;
+    }
+    .note-tip {
+      margin-top: 16px; padding: 12px 16px; border-radius: 12px; background: var(--off-white);
+      font-size: 12.5px; color: var(--ink-soft); border-left: 3px solid var(--red);
+    }
+
+    footer { background: var(--off-white); color: var(--ink-soft); padding: 44px 0; border-top: 1px solid var(--line); }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 13px;
+    }
+    .footer-inner a { color: var(--ink); text-decoration: none; font-weight: 600; }
+    .footer-inner a:hover { color: var(--red); }
+
+    /* ====== 杂志级多变构图样式（告别千篇一律左文右图） ====== */
+    .cinema-dual {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .cinema-frame {
+      background: #ffffff;
+      padding: 12px 12px 18px;
+      border-radius: 26px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(17, 17, 17, 0.05);
+      cursor: pointer;
+      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+    }
+    .cinema-frame:hover { transform: translateY(-6px); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.12); }
+    .cinema-frame .cf-img { aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; }
+    .cinema-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s var(--ease); }
+    .cinema-frame:hover img { transform: scale(1.04); }
+    .cinema-frame .cf-cap {
+      padding: 14px 8px 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .cinema-frame .cf-cap strong { font-size: 17px; }
+    .cinema-frame .cf-cap span { font-size: 13px; color: var(--red); font-weight: 700; }
+
+    /* 三台悬浮手机微笑弧度展示台（小程序板块） */
+    .phone-trio {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 28px;
+      margin-top: 44px;
+      flex-wrap: wrap;
+    }
+    .trio-phone-card {
+      width: 220px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.35s var(--ease);
+    }
+    .trio-phone-card:nth-child(1) { transform: rotate(-3deg); }
+    .trio-phone-card:nth-child(2) { transform: translateY(-18px) scale(1.06); }
+    .trio-phone-card:nth-child(3) { transform: rotate(3deg); }
+    .trio-phone-card:hover { transform: translateY(-24px) scale(1.08) rotate(0deg) !important; z-index: 5; }
+    .trio-shell {
+      width: 100%;
+      aspect-ratio: 9 / 18.4;
+      background: #181818;
+      border-radius: 34px;
+      padding: 8px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .trio-shell img { width: 100%; height: 100%; object-fit: cover; border-radius: 26px; display: block; }
+    .trio-shell .trio-iframe { width: 100%; height: 100%; border-radius: 26px; overflow: hidden; background: #fff; }
+    .trio-shell .trio-iframe iframe { width: 390px; height: 800px; border: 0; transform: scale(0.52); transform-origin: top left; pointer-events: none; }
+    .trio-phone-card strong { display: block; font-size: 15.5px; margin-bottom: 3px; }
+    .trio-phone-card span { font-size: 12.5px; color: var(--red); font-weight: 700; }
+
+    /* 双栏杂志对页（05 账号 + 06 AIGC 实战培训） */
+    .editorial-spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+    .spread-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+      transition: transform 0.35s var(--ease);
+    }
+    .spread-card:hover { transform: translateY(-5px); }
+
+    @media (max-width: 1040px) {
+      .block-grid, .playable-grid, .modal-vert, .cinema-dual, .editorial-spread { grid-template-columns: 1fr; gap: 28px; }
+      .sec-band.flip .block-visual { order: 0; }
+      .item-grid, .honors-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .header-inner { padding: 10px 14px; gap: 8px; }
+      .brand-name { font-size: 14px; }
+      .header-cta { display: none; }
+      .container { padding: 0 18px; }
+      .hero-white { padding: 64px 0 60px; }
+      .hero-h1 { font-size: 36px; line-height: 1.16; }
+      .hero-sub { font-size: 15px; margin-bottom: 30px; }
+      .jump-pill { padding: 10px 16px; font-size: 13px; }
+      .sec-band { padding: 56px 0; }
+      .block-title { font-size: 28px; }
+      .collage-main { width: 100%; }
+      .collage-sub { position: static; width: 100%; margin-top: 14px; }
+      .collage-duo { padding-bottom: 0; }
+      .trio-phone-card { width: 82%; max-width: 260px; transform: none !important; }
+      .trio-shell .trio-iframe iframe { transform: scale(0.62); }
+      .spread-card { padding: 24px 20px; }
+      .item-grid, .item-grid.cols-2, .honors-grid, .contact-grid, .manifesto-points { grid-template-columns: 1fr; }
+      .hero-phone { width: 145px; }
+      .hero-sheet { width: 145px !important; }
+      .modal-mask { padding: 8px; }
+      .modal { border-radius: 22px; max-height: 95vh; }
+      .playable-grid, .modal-pad, .modal-vert { padding: 18px 16px 24px; gap: 18px; }
+      .live-phone { width: 100%; max-width: 100%; height: 74vh; border-radius: 22px; padding: 6px; }
+      .live-phone-notch { display: none; }
+      .live-phone iframe { border-radius: 16px; }
+      .contact-tile { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="header-inner">
+      <button class="brand" onclick="go('home')" type="button">
+        <span class="brand-dot">飞</span>
+        <span class="brand-name">飞得很传媒</span>
+      </button>
+
+      <!-- 精简 6 大板块：01 影视与AIGC / 02 自研平台 / 03 小程序 / 04 互动游戏 / 05 内容账号 / 06 AIGC培训 -->
+      <nav class="nav-bar">
+        <button data-route="home" class="active" type="button">首页</button>
+        <button data-route="films" type="button">01 影视与AIGC</button>
+        <button data-route="platforms" type="button">02 自研平台</button>
+        <button data-route="miniapps" type="button">03 小程序</button>
+        <button data-route="games" type="button">04 互动游戏</button>
+        <button data-route="accounts" type="button">05 内容账号</button>
+        <button data-route="training" type="button">06 AIGC培训</button>
+      </nav>
+
+      <button class="header-cta" data-route="contact" type="button">联系合作</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>© 2026 <strong style="color:var(--ink);">云南飞得很文化传媒有限公司</strong> · 云南昆明（旗下平台品牌：ÆRA 橙境 · 望见云）</div>
+        <div>旗下平台备案：<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">滇ICP备2026019176号-2</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-mask" id="modalMask">
+    <div class="modal" id="modalBox"></div>
+  </div>
+
+  <script>
+    const AERA_DIR = '飞得很共享总库/10-七大业务/04-平台/AERA橙境_无限画布与影视创作平台/assets/';
+
+    const ITEMS = {
+      // 01 影视与 AIGC（真实作品拼图，不放剪辑软件界面）
+      films: [
+        {
+          id: 'f-aigc',
+          name: 'AIGC',
+          short: '用导演级镜头语言做 AIGC 影像创作，涵盖《七侠归位》《本草奇缘》《山山、西西游昆明》及筷子兄弟《逍遥仙》官方第 3 版 MV 共创。',
+          mediaType: 'cover',
+          cover: 'generated_posters/aigc_collage.jpg',
+          gallery: [
+            { src: 'generated_posters/aigc_collage.jpg', cap: 'AIGC 原创视觉画面精选拼图' },
+            { src: 'generated_posters/poster_cinema.jpg', cap: '飞得很影像光影概念海报' }
+          ],
+          accessType: 'contact',
+          accessLabel: '精选 AIGC 样片与资产交付册样例',
+          accessNote: '支持按品牌概念片、原创剧集、文旅宣传或商业短片方向，定向发送样片与前期资产册样例。',
+          detail: '飞得很核心重点业务之一。从美术圣经、角色三视图锁脸到导演级镜头调度与后期调色，已交付《七侠归位》《本草奇缘》《山山、西西游昆明》《逍遥仙》官方第 3 版 MV 共创等作品，并储备《未观测之人》《火调技术处》等自持原创 IP。',
+          boundary: '仅展示已公开作品与脱敏能力，不露出未获授权在研甲方名。'
+        },
+        {
+          id: 'f-traditional',
+          name: '传统影视',
+          short: '近二十年导演、编剧与制片班底，覆盖政企宣传片、品牌 TVC、微电影与院线参与履历，手握 8 项国家级与省部级荣誉。',
+          mediaType: 'cover',
+          cover: 'generated_posters/poster_cinema.jpg',
+          gallery: [{ src: 'generated_posters/poster_cinema.jpg', cap: '云南飞得很 · 传统影视与获奖作品光影海报' }],
+          accessType: 'contact',
+          accessLabel: '按合作方向获取精选样片合集',
+          accessNote: '部分政企与院线合作片源需按公开授权范围展映，欢迎商务联系获取对应品类样片链接。',
+          detail: '代表作包括《放生》（金鸡手机电影计划最佳实验影片荣誉）、《杀局》（全国电视金麒麟奖最佳影片/最佳摄影）、《大山小事》（公安部微电影大赛一等奖）、《针途》（“平安昆明”三微大赛一等奖）、《暖阳》《屋顶足球》《心弦》《我的宠物是大象》《农民院士》《忘川客栈》等。',
+          boundary: '严格遵守政企与合作方公开授权范围。'
+        }
+      ],
+
+      // 02 自研平台（平台前置：ÆRA 橙境 / 望见云 / 毛事发生）
+      platforms: [
+        {
+          id: 'p-aera',
+          name: 'ÆRA（橙境）无限画布工作站',
+          short: '面向影视导演与 AIGC 团队的无限节点画布与 48 项内置多轨剪辑工作站（官网 aereai.cn）。',
+          mediaType: 'cover',
+          cover: 'assets/hub_01.jpg',
+          gallery: [
+            { src: 'assets/hub_01.jpg', cap: '白色画布 · 明亮浅色创作模式' },
+            { src: 'assets/hub_02.jpg', cap: '无限节点画布 · 深色全景工作流' },
+            { src: 'assets/hub_03.jpg', cap: '内置全屏横屏多轨剪辑工作台' },
+            { src: 'assets/hub_04.jpg', cap: '9:16 竖屏剧集布局与 LUT 调色' },
+            { src: 'assets/hub_05.jpg', cap: '多模态 @图N 资产引用与批注' }
+          ],
+          accessType: 'link',
+          accessLabel: '访问 ÆRA 官方网站（aereai.cn）',
+          accessUrl: 'https://aereai.cn',
+          accessNote: '已完成工信部备案（滇ICP备2026019176号-2），点击直达官网了解并预约内测。',
+          detail: '将剧本拆解、多模态 AI 生成、分镜连线、版本审片与 48 项内置多轨非线性剪辑融于同一画布；高阶会员聚焦「剪辑可视化」与「自动剪辑」。',
+          boundary: '对外展示精选实机界面与核心能力，完整工作台通过预约内测开放。'
+        },
+        {
+          id: 'p-wangjianyun',
+          name: '望见云（OPC 孵化与品牌共创平台）',
+          short: '「你的小事业，从这里启程」——带普通人用 AI 跑通小业务，并连接瓦猫大赛与本土品牌共创。',
+          mediaType: 'editorial',
+          edKicker: 'WANGJIANYUN PLATFORM',
+          edTitle: '望见云共创平台',
+          edSub: 'OPC 个人业务孵化 · 瓦猫 AI 创作大赛 · 配套微信小程序',
+          accessType: 'qr-pending',
+          accessLabel: '望见云平台与微信葵花码（待补正式码）',
+          accessNote: '以云南非遗瓦猫为文化母题的 AI 创作大赛已跑通创作者引流与品牌共创样板，小程序双版本源码已归档。',
+          detail: '云南飞得很文化传媒有限公司旗下平台品牌，串联 AI 实战培训、个人小事业孵化与区域文化品牌共创赛事。',
+          boundary: '仅呈现对外公开定位与合作方式。'
+        },
+        {
+          id: 'p-maoshi',
+          name: '毛事发生 · 宠物上门照护平台',
+          short: '昆明上门喂猫遛狗与全宠照护平台（微信小程序端 v1.8.0），用双向留痕「守护单」让入户透明可追溯。',
+          mediaType: 'phone',
+          phoneScreens: [
+            'assets/hub_06.jpg',
+            'assets/hub_07.jpg'
+          ],
+          gallery: [
+            { src: 'assets/hub_06.jpg', cap: '手作绘本风竖屏主界面' },
+            { src: 'assets/hub_07.jpg', cap: '双向留痕守护单总览' },
+            { src: 'assets/hub_08.jpg', cap: '照护工作台与隐私边界' }
+          ],
+          accessType: 'qr-pending',
+          accessLabel: '微信扫码进入毛事发生（内测版 v1.8.0）',
+          accessNote: '正式版上架后此处直接放微信葵花码，扫码即可下单体验；目前可联系开通体验版白名单。',
+          detail: '面向临时离家养宠人的昆明本地上门照护服务平台，配「经典邮局」「暖阳邮票」「蓝绿星球」三套手作绘本视觉。',
+          boundary: '以 9:16 竖屏真机框完整呈现界面，不裁切构图。'
+        },
+        {
+          id: 't-skills',
+          isSkillSuite: true,
+          name: '剧作工作台 & AI 创作 Skill 套件',
+          short: '融入 20 年一线编剧方法论的本地剧作台 V2.13.5、中文去 AI 化改写引擎与影视资产交付册。',
+          mediaType: 'cover',
+          cover: 'generated_posters/poster_skills.jpg',
+          skillModules: [
+            {
+              title: '剧本创作工作台 V2.13.5 / Skill V1.33.51',
+              desc: '覆盖点子 → 梗概审核 → 十五拍结构 → 分场与连续分集写作。内置「连续分集知情链」（跨集回查人物所知、时间、身份与待回收悬念）、「出场压力」检查门与「剧本医生诊断」，原稿只读保护、修订稿独立交付。'
+            },
+            {
+              title: '中文去 AI 化改写引擎',
+              desc: '专门治 AI 文案的翻译腔、套话与空洞排比，把生硬文本改写成自然、克制、有分寸的人话，广泛用于剧本台词润色、品牌推文与公众号长文。'
+            },
+            {
+              title: 'AI 影视资产交付册 Skill',
+              desc: '从剧本和美术圣经出发，一步步协同完成角色三视图锁脸、场景概念、关键道具审定与多轮修订，归整为标准化 AI 影视资产交付包。'
+            }
+          ],
+          accessType: 'contact',
+          accessLabel: '支持影视团队部署示范与望见云 AIGC 实战课带教',
+          accessNote: '已用于公司日常影视生产与实战培训课程示范，欢迎预约现场演示。',
+          detail: '把二十年编剧与制片手艺沉淀为可复用的本地工作台与规则套件，与 ÆRA 可视化剪辑平台共同组成飞得很核心创作底座。',
+          boundary: '对外展示核心模块能力与方法结构，不公开内部规则源码。'
+        }
+      ],
+
+      // 03 小程序与轻应用（放平台后面：批改作业、作业闯关游戏、视频点单）
+      miniapps: [
+        {
+          id: 't-pigai',
+          playable: true,
+          name: '批改统计小助手（极简新版）',
+          short: '反重力小咖啡重做的极简手机版：离线拍照初批选择与判断，绝不上传学生信息。',
+          mediaType: 'mini-phone-live',
+          sideTitle: '极简离线批改',
+          sideNote: '小咖啡最新重做版 · 手机本地完成',
+          demoUrl: 'demos/pigai/index.html',
+          highlights: [
+            '识别和批改都在你的手机里完成，不接外部接口，也不会收集或上传学生信息',
+            '采用小咖啡最新重做的清爽极简界面，5 步清晰完成初批与统计',
+            '只批选择和判断，不认涂卡；识别后须对照原件校对，支持红笔批改卷导出'
+          ],
+          detail: '专为一线教师打造的极简离线教学轻应用（当前直接接入小咖啡最新重做极简版）。守住学生信息不出手机的隐私底线。',
+          boundary: '左侧手机真机框内即刻可体验最新极简版完整交互界面。'
+        },
+        {
+          id: 't-guaishou',
+          playable: true,
+          name: '怪兽课代表（作业闯关小程序）',
+          short: '家长投喂资料、孩子闯关打怪复习作业，内置听写语境与手写判题交互，点开直接闯关。',
+          mediaType: 'mini-phone-live',
+          sideTitle: '作业打怪闯关',
+          sideNote: '听写语境 · 手写判题 · 离线可玩',
+          demoUrl: 'demos/guaishou/index.html',
+          highlights: [
+            '把枯燥的单元字词与错题复习变成打怪闯关，孩子愿意主动多刷两关',
+            '支持听写语境与手写判题交互（V9 版），单文件离线即可运行',
+            '点开左侧手机真机框即可马上开始闯关答题'
+          ],
+          detail: '飞得很「学习支持轻应用」代表产品之一（配套还有《小菜刀错题整理器》），让家庭日常作业复习更轻松有趣。',
+          boundary: '当前接入 V9 完整交互版，左侧手机框内直接开玩。'
+        },
+        {
+          id: 't-xianguo',
+          name: '鲜果造物 · 视频点单轻应用',
+          short: '顾客刷短视频点单、吧台连 58mm 热敏杯贴极速出单的茶饮双端 H5 轻应用。',
+          mediaType: 'phone',
+          phoneScreens: [
+            'assets/hub_09.jpg',
+            'assets/hub_10.jpg'
+          ],
+          gallery: [
+            { src: 'assets/hub_09.jpg', cap: '竖屏短视频沉浸点单界面' },
+            { src: 'assets/hub_10.jpg', cap: '门店痛点与 58mm 热敏出单方案' }
+          ],
+          accessType: 'qr-pending',
+          accessLabel: '离线单文件点单演示（待同步入库）',
+          accessNote: '同步离线演示包后可直接在手机框刷短视频点单；商家可联系预约全栈门店演示。',
+          detail: '面向新中式茶饮、咖啡与景区轻餐饮的双端点单轻应用，支持老客配方一键抄作业与吧台语音叫单。',
+          boundary: '完整双端部署包按商业合作交付。'
+        }
+      ],
+
+      // 04 剧作台与 Skill 套件
+      tools: [
+        {
+          id: 't-skills',
+          isSkillSuite: true,
+          name: '剧作工作台 & AI 创作 Skill 套件',
+          short: '融入 20 年一线编剧方法论的本地剧作台 V2.13.5、中文去 AI 化改写引擎与影视资产交付册。',
+          mediaType: 'cover',
+          cover: 'generated_posters/poster_skills.jpg',
+          skillModules: [
+            {
+              title: '剧本创作工作台 V2.13.5 / Skill V1.33.51',
+              desc: '覆盖点子 → 梗概审核 → 十五拍结构 → 分场与连续分集写作。内置「连续分集知情链」（跨集回查人物所知、时间、身份与待回收悬念）、「出场压力」检查门与「剧本医生诊断」，原稿只读保护、修订稿独立交付。'
+            },
+            {
+              title: '中文去 AI 化改写引擎',
+              desc: '专门治 AI 文案的翻译腔、套话与空洞排比，把生硬文本改写成自然、克制、有分寸的人话，广泛用于剧本台词润色、品牌推文与公众号长文。'
+            },
+            {
+              title: 'AI 影视资产交付册 Skill',
+              desc: '从剧本和美术圣经出发，一步步协同完成角色三视图锁脸、场景概念、关键道具审定与多轮修订，归整为标准化 AI 影视资产交付包。'
+            }
+          ],
+          accessType: 'contact',
+          accessLabel: '支持影视团队部署示范与望见云实战课带教',
+          accessNote: '已用于公司日常影视生产与实战培训课程示范，欢迎预约现场演示。',
+          detail: '把二十年编剧与制片手艺沉淀为可复用的本地工作台与规则套件，经过几十轮真实剧本回测。',
+          boundary: '对外展示核心模块能力与方法结构，不公开内部规则源码。'
+        }
+      ],
+
+      // 05 互动游戏（春城搭子换红嘴鸥小铺绝美母图+真机试玩，瓦猫夜行归入小游戏！）
+      games: [
+        {
+          id: 'g-chuncheng',
+          playable: true,
+          name: '春城搭子 / 念想春城',
+          short: '手绘水彩风昆明老城文旅互动游戏，从红嘴鸥小铺出发漫游老街与海鸥风景，点开直接试玩。',
+          mediaType: 'cover',
+          cover: 'generated_posters/chuncheng_seagull.jpg',
+          demoUrl: 'demos/chuncheng/index.html',
+          highlights: [
+            '手绘红嘴鸥小铺与昆明老城街景，点开左侧手机真机框即可开始步行风景试玩',
+            '串起红嘴鸥、马家大院巨型折扇戏台与滇池支线的在地文旅互动体验',
+            '支持一键新窗口全屏漫游，感受昆明慢生活与奇幻想象'
+          ],
+          detail: '将昆明实景与奇幻手绘结合的文旅互动影游。玩家在红嘴鸥小铺接下托付，随海鸥漫游老城街巷，体验一座城市的人情与故事。',
+          boundary: '已接入红嘴鸥小铺步行风景试玩版，点开即可直接体验。'
+        },
+        {
+          id: 'g-zhajidian',
+          playable: true,
+          name: '记忆里的炸鸡店',
+          short: '手绘竖屏温情经营叙事小游戏（V73），切料、下锅、控火与语音点单，点开手机框直接开摊。',
+          mediaType: 'cover',
+          cover: 'generated_posters/poster_zhajidian.jpg',
+          demoUrl: 'demos/zhajidian/index.html',
+          highlights: [
+            '手机竖屏手绘档口，真实可点按切料、下锅、捞起与装袋出餐',
+            '自带原声配乐与顾客语音点单，感受四分钟烟火日常与温柔反转',
+            '直接在左侧手机真机框开玩，也可一键新窗口全屏试玩'
+          ],
+          detail: '飞得很自研竖屏手绘经营叙事小游戏。在忙碌的炸鸡摊、照护孩子与现实账单的交错里，讲一个关于体谅与烟火气的真实故事。',
+          boundary: '首次点击游戏内按钮即可解锁配乐与语音点单音效。'
+        },
+        {
+          id: 'g-chouqitai',
+          playable: true,
+          name: '出气擂台',
+          short: '潮流讽刺漫画风手机解压连击互动，内置完整三关与夸张受击反馈，点开直接开打。',
+          mediaType: 'contain',
+          cover: 'demos/chouqitai/assets/hero_idle.png',
+          demoUrl: 'demos/chouqitai/出气擂台_三关试玩版_20261008.html',
+          highlights: [
+            '三关递进挑战，包含手脚连击、夸张漫画表情与幽默收尾',
+            '专为手机竖屏触控打造的轻解压互动，适合年轻品牌快闪定制',
+            '直接在左侧手机真机框内出招，完整体验三关'
+          ],
+          detail: '面向年轻群体的轻量化解压连击游戏，探索快节奏受击反馈与幽默收尾，可快速定制为品牌线下扫码互动 H5。',
+          boundary: '已接入三关试玩版，无需登录，点击左侧手机框直接玩。'
+        },
+        {
+          id: 'g-wamao',
+          name: '瓦猫夜行（云南文化互动小游戏）',
+          short: '以云南屋脊神兽瓦猫为主角的在地文化探索小游戏，手绘地图串联昆明老城夜巡与互动关卡。',
+          mediaType: 'portrait',
+          portraitSheets: [
+            'assets/hub_11.jpg',
+            'assets/hub_12.jpg'
+          ],
+          gallery: [
+            { src: 'assets/hub_11.jpg', cap: '瓦猫夜行游戏主视觉' },
+            { src: 'assets/hub_12.jpg', cap: '云南在地文化手绘探索地图' }
+          ],
+          accessType: 'qr-pending',
+          accessLabel: '瓦猫夜行试玩入口（待补入可玩试玩包或扫码入口）',
+          accessNote: '结合云南非遗瓦猫文化打造的轻互动小游戏，后续同步试玩包后即可在此直接试玩。',
+          detail: '以云南屋脊神兽瓦猫为起点打造的在地文化互动小游戏，带玩家沿着手绘云南地图展开夜行探索。',
+          boundary: '以 3:4 竖版画框完整展示核心手绘视觉与探索地图。'
+        }
+      ],
+
+      // 06 自营内容账号
+      accounts: [
+        {
+          id: 'a-huazhuren',
+          name: '花主任调解现场',
+          short: '三花猫主持挥爪让猫开口辩论的宠物日常喜剧调解竖屏短视频栏目。',
+          mediaType: 'portrait',
+          portraitSheets: [
+            'assets/hub_13.jpg',
+            'assets/hub_14.jpg'
+          ],
+          gallery: [
+            { src: 'assets/hub_13.jpg', cap: '调解演播室主视觉' },
+            { src: 'assets/hub_14.jpg', cap: '三花猫主理人花主任基准' }
+          ],
+          accessType: 'qr-pending',
+          accessLabel: '抖音 / 视频号扫码看正片（待补主页码）',
+          accessNote: '补入账号主页二维码后，扫一扫即可直达全部期数正片。',
+          detail: '固定三花猫角色「花主任」坐镇猫耳拱门演播室，在主人与猫咪的喜剧交锋中自然传递养宠日常知识。',
+          boundary: '以 3:4 竖版画框完整呈现精选视觉。'
+        },
+        {
+          id: 'a-brand',
+          name: 'AIGC 品牌企划与公众号长文',
+          short: '面向文旅、新中式与高端实体品牌的系列化 AIGC 视觉企划，及深度实战公众号长文体系。',
+          mediaType: 'editorial',
+          edKicker: 'BRAND EDITORIAL',
+          edTitle: '品牌企划与深度长文',
+          edSub: '系列化形象片 · 氛围叙事片 · 公众号精选长文',
+          accessType: 'qr-pending',
+          accessLabel: '微信扫码看精选推文（待补公众号码）',
+          accessNote: '补入官方公众号二维码与精选推文链接后，扫码即可阅读完整案例。',
+          detail: '聚焦中高端实体品牌调性升级的系列化 AIGC 视觉企划，以及围绕团队 AI 实战打造的深度长文栏目。',
+          boundary: '仅展示精选公开推文与脱敏企划样页。'
+        }
+      ],
+
+      // 07 培训课程
+      training: [
+        {
+          id: 'tr-opc',
+          name: '望见云 AI 实战培训 & OPC 孵化营',
+          short: '不讲空理论，小班准 1v1 带教——帮昆明小老板、个人工作室、毕业生与企业把 AI 真正用到业务里。',
+          mediaType: 'editorial',
+          edKicker: 'WANGJIANYUN ACADEMY',
+          edTitle: '望见云实战课',
+          edSub: '小班带教 · 做出商用成品 · 跑通个人小事业',
+          accessType: 'contact',
+          accessLabel: '咨询近期开班与企业内训定制',
+          accessNote: '由公司核心导演、编剧与产品合伙人联合主讲，结合真实商业项目和 ÆRA / Skill 套件现场演练。',
+          detail: '覆盖 AI 视觉内容生产、个人助手搭建、本地生活轻工具实战及企业降本增效定制内训，不堆概念，结课带走能直接用的成品与工作流。',
+          boundary: '对外仅展示课程方向与咨询入口，具体排期与方案按对接确认。'
+        },
+        {
+          id: 'tr-contest',
+          name: '主题赛事与文化综合定制',
+          short: '以「瓦猫 AI 创作大赛」为样板，承接品牌主题 AI 创作赛事策划、文创研发与展示推广。',
+          mediaType: 'editorial',
+          edKicker: 'BRAND CONTEST & CULTURE',
+          edTitle: '瓦猫大赛与文化定制',
+          edSub: '赛事策划 · 非遗活化 · 品牌商业共创',
+          accessType: 'contact',
+          accessLabel: '洽谈品牌赛事与文化定制合作',
+          accessNote: '可提供从主题策划、108 秒推介片制作、小程序征集到线下展映的全程交付。',
+          detail: '将云南在地文化与 AI 创作赛事结合，帮文旅目的地与本土品牌低成本收获高质量共创内容与年轻群体声量。',
+          boundary: '具体方案按项目需求定制。'
+        }
+      ]
+    };
+
+    const AWARDS = [
+      { work: '《放生》', award: '金鸡手机电影计划最佳实验影片荣誉' },
+      { work: '《杀局》', award: '全国电视金麒麟奖最佳影片、最佳摄影' },
+      { work: '《大山小事》', award: '公安部微电影大赛一等奖' },
+      { work: '《针途》', award: '“平安昆明”三微大赛一等奖' },
+      { work: '《暖阳》', award: '省级公益与主旋律微电影获奖作品' },
+      { work: '《屋顶足球》', award: '云南本土院线与影展口碑参与作品' },
+      { work: '《我的宠物是大象》', award: '院线电影项目核心主创班底参与' },
+      { work: '《农民院士》', award: '主旋律院线与纪实影像创作履历' }
+    ];
+
+    const CAT_META = {
+      films:     { num: '01 · 影视与 AIGC', title: '影视与 AIGC', desc: '两大主线：AIGC 影像创作，以及传统影视（8 项经核验获奖作品与代表作）。' },
+      platforms: { num: '02 · 自研平台', title: '自研平台', desc: 'ÆRA（橙境）无限画布与可视化剪辑平台、剧作工作台 & Skill 套件、望见云共创平台，以及毛事发生宠物上门照护平台。' },
+      miniapps:  { num: '03 · 小程序', title: '小程序与轻应用', desc: '开箱即用的实用小程序：批改统计小助手（小咖啡极简新版，可直接试用）、怪兽课代表（作业闯关可直接玩）与鲜果造物视频点单。' },
+      games:     { num: '04 · 互动游戏', title: '互动游戏', desc: '《春城搭子 / 念想春城》（红嘴鸥小铺试玩）、《记忆里的炸鸡店》、《出气擂台》三款点开手机框直接玩，外加《瓦猫夜行》在地小游戏。' },
+      accounts:  { num: '05 · 内容账号', title: '自营内容账号', desc: '《花主任调解现场》竖屏短视频与中高端品牌 AIGC 视觉企划公众号。' },
+      training:  { num: '06 · AIGC 实战培训', title: 'AIGC 实战培训', desc: '望见云 AIGC 实战课：面向小老板、个人工作室、企业与高校的手把手实战带教，以及瓦猫主题品牌共创。' }
+    };
+
+    let currentRoute = 'home';
+
+    function go(route) {
+      currentRoute = route;
+      document.querySelectorAll('.nav-bar button').forEach(b => b.classList.toggle('active', b.dataset.route === route));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+    document.querySelectorAll('[data-route]').forEach(el => el.addEventListener('click', () => go(el.dataset.route)));
+
+    function renderHome() {
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        <!-- 首屏：极净纯白、无外语、无黑块、6 颗白红交替丝滑浮动按钮 -->
+        <section class="hero-white reveal">
+          <div class="container">
+            <h1 class="hero-h1">
+              不止于<span class="art-it">影像</span>，<br />
+              让想象在<span class="art-it">手里</span>发生。
+            </h1>
+            <p class="hero-sub">
+              二十年影视导演、编剧与产品研发班底，把大银幕的审美带进 AIGC 影像、自研平台、小程序与互动游戏。点开任意板块，直接看真片、用真工具、玩真作品。
+            </p>
+            <div class="hero-jump-pills">
+              <button class="jump-pill pill-red"   style="--d:0s;" onclick="go('films')" type="button">01 影视与 AIGC</button>
+              <button class="jump-pill pill-black" style="--d:0.35s;" onclick="go('platforms')" type="button">02 自研平台</button>
+              <button class="jump-pill pill-red"   style="--d:0.7s;" onclick="go('miniapps')" type="button">03 小程序</button>
+              <button class="jump-pill pill-black" style="--d:1.05s;" onclick="go('games')" type="button">04 互动游戏</button>
+              <button class="jump-pill pill-red"   style="--d:1.4s;" onclick="go('accounts')" type="button">05 内容账号</button>
+              <button class="jump-pill pill-black" style="--d:1.75s;" onclick="go('training')" type="button">06 AIGC 培训</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 01 影视与 AIGC：居中电影双展墙（纯白/浅灰明亮底，AIGC × 传统影视） -->
+        <section class="sec-band band-light">
+          <div class="container">
+            <div style="text-align:center; max-width:720px; margin:0 auto;">
+              <span class="block-num">01 · 影视与 AIGC</span>
+              <h2 class="block-title">AIGC，与二十年传统影视。</h2>
+              <p class="block-copy" style="margin:0 auto 24px; max-width:600px;">一边是用导演审美打造的 AIGC 影像创作，一边是手握 8 项国家级与省部级荣誉的传统影视班底。</p>
+              <button class="btn btn-red" type="button" onclick="go('films')">进入影视与 AIGC →</button>
+            </div>
+            <div class="cinema-dual">
+              <div class="cinema-frame" onclick="openModal('films', 'f-aigc')">
+                <div class="cf-img"><img src="generated_posters/aigc_collage.jpg" alt="AIGC" /></div>
+                <div class="cf-cap"><strong>AIGC</strong><span>查看详情 →</span></div>
+              </div>
+              <div class="cinema-frame" onclick="openModal('films', 'f-traditional')">
+                <div class="cf-img"><img src="generated_posters/poster_cinema.jpg" alt="传统影视" /></div>
+                <div class="cf-cap"><strong>传统影视</strong><span>查看荣誉与作品 →</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 自研平台：左宣言 + 右 ÆRA 可视化剪辑平台与剧作工作台叠放（纯白底） -->
+        <section class="sec-band band-white">
+          <div class="container">
+            <div class="block-grid">
+              <div>
+                <span class="block-num">02 · 自研平台</span>
+                <h2 class="block-title">ÆRA 可视化剪辑、<br />剧作台与望见云。</h2>
+                <p class="block-copy">无限画布与多轨可视化剪辑工作站 ÆRA、20 年编剧方法论剧作工作台 &amp; Skill 套件，以及「望见云」共创平台与「毛事发生」上门照护平台。</p>
+                <div class="block-tags">
+                  <span class="b-tag">ÆRA 橙境（aereai.cn）</span>
+                  <span class="b-tag">剧作工作台 &amp; Skill 套件</span>
+                  <span class="b-tag">望见云 · 毛事发生</span>
+                </div>
+                <button class="btn btn-red" type="button" onclick="go('platforms')">探索全部平台 (4) →</button>
+              </div>
+              <div class="block-visual" onclick="go('platforms')">
+                <div class="collage-duo">
+                  <div class="collage-main">
+                    <div class="cm-img"><img src="assets/hub_01.jpg" alt="ÆRA 可视化剪辑与无限画布平台" /></div>
+                    <div class="cm-cap"><span>ÆRA 橙境 · 无限画布与可视化剪辑</span><em>aereai.cn</em></div>
+                  </div>
+                  <div class="collage-sub">
+                    <div class="cs-img"><img src="generated_posters/poster_skills.jpg" alt="剧作工作台与 Skill 套件" /></div>
+                    <div class="cs-cap"><strong>剧作台 &amp; Skill 套件</strong><span>查看 →</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 小程序：三台微笑弧度悬浮真机手机台（浅灰底，点哪台直接玩哪台！） -->
+        <section class="sec-band band-light">
+          <div class="container">
+            <div style="text-align:center; max-width:680px; margin:0 auto;">
+              <span class="block-num">03 · 小程序</span>
+              <h2 class="block-title">点开手机就能用的轻应用。</h2>
+              <p class="block-copy" style="margin:0 auto 22px; max-width:560px;">离线批改作业、孩子打怪闯关复习、刷短视频茶饮点单——直接点下面任意一台手机，马上手上手试用。</p>
+              <button class="btn btn-outline" type="button" onclick="go('miniapps')">查看全部小程序 →</button>
+            </div>
+            <div class="phone-trio">
+              <div class="trio-phone-card" onclick="openModal('miniapps', 't-pigai')">
+                <div class="trio-shell"><div class="trio-iframe"><iframe src="demos/pigai/index.html" title="批改统计小助手" loading="lazy" tabindex="-1"></iframe></div></div>
+                <strong>批改统计小助手（极简新版）</strong>
+                <span>▶ 点开直接试用</span>
+              </div>
+              <div class="trio-phone-card" onclick="openModal('miniapps', 't-guaishou')">
+                <div class="trio-shell"><div class="trio-iframe"><iframe src="demos/guaishou/index.html" title="怪兽课代表" loading="lazy" tabindex="-1"></iframe></div></div>
+                <strong>怪兽课代表（作业闯关）</strong>
+                <span>▶ 点开直接闯关</span>
+              </div>
+              <div class="trio-phone-card" onclick="openModal('miniapps', 't-xianguo')">
+                <div class="trio-shell"><img src="assets/hub_09.jpg" alt="鲜果造物视频点单" /></div>
+                <strong>鲜果造物 · 视频点单</strong>
+                <span>查看实机演示 →</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 互动游戏：红嘴鸥小铺绝美母图大画幅 + 炸鸡店叠放（纯白底） -->
+        <section class="sec-band band-white flip">
+          <div class="container">
+            <div class="block-grid">
+              <div>
+                <span class="block-num">04 · 互动游戏</span>
+                <h2 class="block-title">把一座城和好故事，<br />做成能玩的游戏。</h2>
+                <p class="block-copy">《春城搭子》（红嘴鸥小铺步行试玩）、《记忆里的炸鸡店》、《出气擂台》三款点开手机框直接玩，外加云南文化小游戏《瓦猫夜行》。</p>
+                <div class="block-tags">
+                  <span class="b-tag">春城搭子 · 可直接玩</span>
+                  <span class="b-tag">记忆里的炸鸡店 · 可直接玩</span>
+                  <span class="b-tag">出气擂台 · 瓦猫夜行</span>
+                </div>
+                <button class="btn btn-red" type="button" onclick="go('games')">进入互动游戏 (4) →</button>
+              </div>
+              <div class="block-visual" onclick="go('games')">
+                <div class="collage-duo">
+                  <div class="collage-main">
+                    <div class="cm-img"><img src="generated_posters/chuncheng_seagull.jpg" alt="春城搭子 红嘴鸥小铺" /></div>
+                    <div class="cm-cap"><span>春城搭子 · 红嘴鸥小铺</span><em style="color:var(--red);">▶ 直接玩</em></div>
+                  </div>
+                  <div class="collage-sub">
+                    <div class="cs-img"><img src="generated_posters/poster_zhajidian.jpg" alt="记忆里的炸鸡店" /></div>
+                    <div class="cs-cap"><strong>记忆里的炸鸡店</strong><span>▶ 玩</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 内容账号 + 06 AIGC 实战培训：双栏高定杂志对页（浅灰底，收尾利落） -->
+        <section class="sec-band band-light" style="border-bottom:0;">
+          <div class="container">
+            <div class="editorial-spread">
+              <div class="spread-card" onclick="go('accounts')">
+                <div>
+                  <span class="block-num">05 · 自营内容账号</span>
+                  <h2 style="font-size:32px; margin:0 0 12px; line-height:1.2;">花主任调解现场与品牌企划</h2>
+                  <p style="font-size:15px; color:var(--ink-soft); margin:0 0 24px; line-height:1.75;">三花猫主持的宠物喜剧竖屏短视频栏目，以及面向中高端实体品牌的 AIGC 视觉企划与深度公众号长文。</p>
+                </div>
+                <div class="sheet-duo-stage" style="padding:0 0 22px;">
+                  <div class="hero-sheet" style="width:175px;"><img src="assets/hub_13.jpg" alt="花主任调解现场" /></div>
+                  <div class="hero-sheet" style="width:175px;"><img src="assets/hub_14.jpg" alt="花主任主理人" /></div>
+                </div>
+                <div style="font-weight:700; color:var(--red);">进入自营内容账号 →</div>
+              </div>
+
+              <div class="spread-card" onclick="go('training')">
+                <div>
+                  <span class="block-num">06 · AIGC 实战培训</span>
+                  <h2 style="font-size:32px; margin:0 0 12px; line-height:1.2;">望见云 AIGC 实战培训</h2>
+                  <p style="font-size:15px; color:var(--ink-soft); margin:0 0 20px; line-height:1.75;">专注 AIGC 落地实战，面向昆明小老板、个人工作室、企业与高校，小班手把手带出能直接商用的作品与工作流。</p>
+                  <div class="manifesto-points" style="margin-top:0; margin-bottom:24px;">
+                    <div class="mp-item"><strong>AIGC 小班带教</strong><span>零基础也能跑通自己的工作流</span></div>
+                    <div class="mp-item"><strong>带走商用成品</strong><span>结课直接交付可用的图、片与工具</span></div>
+                    <div class="mp-item"><strong>瓦猫赛事共创</strong><span>链接云南本土文化与品牌推广</span></div>
+                    <div class="mp-item"><strong>企业高校定制</strong><span>按真实业务需求定制 AIGC 内训</span></div>
+                  </div>
+                </div>
+                <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                  <button class="btn btn-red" style="padding:10px 22px; font-size:13.5px;" type="button" onclick="event.stopPropagation(); go('training');">了解 AIGC 培训 →</button>
+                  <button class="btn btn-outline" style="padding:10px 22px; font-size:13.5px;" type="button" onclick="event.stopPropagation(); go('contact');">联系合作</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMediaCard(item) {
+      const playTag = item.playable ? `<span class="live-pill">▶ 点开直接玩</span>` : '';
+      if (item.mediaType === 'cover') {
+        return `<div class="pin-media">${playTag}<img src="${item.cover}" alt="${item.name}" loading="lazy" /></div>`;
+      }
+      if (item.mediaType === 'contain') {
+        return `<div class="pin-media contain-mode">${playTag}<img src="${item.cover}" alt="${item.name}" loading="lazy" /></div>`;
+      }
+      if (item.mediaType === 'phone') {
+        return `
+          <div class="pin-media phone-mode">
+            ${playTag}
+            ${item.phoneScreens.map(s => `<div class="small-phone"><img src="${s}" alt="${item.name}" loading="lazy" /></div>`).join('')}
+          </div>
+        `;
+      }
+      if (item.mediaType === 'mini-phone-live') {
+        return `
+          <div class="pin-media phone-mode">
+            ${playTag}
+            <div class="small-phone"><div class="mini-iframe-wrap"><iframe src="${item.demoUrl}" title="${item.name}" loading="lazy" tabindex="-1"></iframe></div></div>
+            <div class="phone-note"><strong>${item.sideTitle}</strong><span>${item.sideNote}</span></div>
+          </div>
+        `;
+      }
+      if (item.mediaType === 'portrait') {
+        return `
+          <div class="pin-media portrait-mode">
+            ${item.portraitSheets.map(s => `<div class="small-sheet"><img src="${s}" alt="${item.name}" loading="lazy" /></div>`).join('')}
+          </div>
+        `;
+      }
+      return `
+        <div class="pin-media editorial-mode">
+          <span style="font-family:var(--mono); font-size:10.5px; letter-spacing:0.14em; color:var(--red);">${item.edKicker || ''}</span>
+          <div>
+            <div class="ed-t">${item.edTitle || item.name}</div>
+            <div style="font-size:13px; color:rgba(255,255,255,0.68); margin-top:6px;">${item.edSub || ''}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCategory(catKey) {
+      const meta = CAT_META[catKey];
+      const list = ITEMS[catKey] || [];
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        <section class="cat-hero ${meta.dark ? 'dark-hero' : ''} reveal">
+          <div class="container">
+            <button class="btn btn-outline" style="padding:8px 18px; font-size:13px; margin-bottom:22px;" type="button" onclick="go('home')">← 返回首页</button>
+            <div style="font-family:var(--mono); font-size:12px; letter-spacing:0.16em; color:var(--red);">${meta.num}</div>
+            <h1>${meta.title}</h1>
+            <p>${meta.desc}</p>
+          </div>
+        </section>
+
+        <section class="cat-body reveal">
+          <div class="container">
+            <div class="item-grid ${list.length <= 2 ? 'cols-2' : ''}">
+              ${list.map(item => `
+                <article class="pin-item" onclick="openModal('${catKey}', '${item.id}')">
+                  ${renderMediaCard(item)}
+                  <h3>${item.name}</h3>
+                  <p>${item.short}</p>
+                  <span class="pin-link">${item.playable ? '打开手机真机框直接体验 →' : '查看详情与入口 →'}</span>
+                </article>
+              `).join('')}
+            </div>
+
+            ${catKey === 'films' ? `
+              <div class="honors-wrap">
+                <div style="font-family:var(--mono); font-size:11px; letter-spacing:0.16em; color:var(--red);">8 VERIFIED HONORS</div>
+                <h2 style="margin:8px 0 0; font-size:30px;">经核验的传统影视获奖与代表作品</h2>
+                <div class="honors-grid">
+                  ${AWARDS.map(a => `<div class="honor-tile"><strong>${a.work}</strong><span>${a.award}</span></div>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContact() {
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        <section class="cat-hero dark-hero reveal">
+          <div class="container">
+            <button class="btn btn-outline" style="padding:8px 18px; font-size:13px; margin-bottom:22px;" type="button" onclick="go('home')">← 返回首页</button>
+            <div style="font-family:var(--mono); font-size:12px; letter-spacing:0.16em; color:var(--red);">CONTACT &amp; DIRECT ACCESS</div>
+            <h1>联系合作与直达入口</h1>
+            <p>云南飞得很文化传媒有限公司（云南昆明）。欢迎影视制片、AIGC 影像、小程序开发、文旅互动游戏与望见云实战培训合作。</p>
+          </div>
+        </section>
+        <section class="cat-body reveal">
+          <div class="container">
+            <div class="contact-grid">
+              <div class="contact-tile">
+                <div>
+                  <span style="font-family:var(--mono); font-size:11px; color:var(--red);">OFFICIAL PLATFORM</span>
+                  <h3 style="margin:6px 0 8px; font-size:22px;">ÆRA（橙境）工作站</h3>
+                  <p style="margin:0 0 16px; font-size:14px; color:var(--ink-soft);">无限画布与多轨剪辑平台官网（备案号：滇ICP备2026019176号-2）。</p>
+                  <a class="btn btn-black" style="padding:10px 20px; font-size:13.5px;" href="https://aereai.cn" target="_blank" rel="noopener">访问 aereai.cn ↗</a>
+                </div>
+                <div class="qr-slot"><strong style="color:var(--ink);">aereai.cn</strong><span>官网直达</span></div>
+              </div>
+              <div class="contact-tile">
+                <div>
+                  <span style="font-family:var(--mono); font-size:11px; color:var(--red);">EDUCATION TOOL</span>
+                  <h3 style="margin:6px 0 8px; font-size:22px;">批改统计小助手（极简新版）</h3>
+                  <p style="margin:0 0 16px; font-size:14px; color:var(--ink-soft);">小咖啡最新重做极简版，手机本地离线完成、绝不上传学生信息。</p>
+                  <button class="btn btn-red" style="padding:10px 20px; font-size:13.5px;" type="button" onclick="openModal('miniapps', 't-pigai')">手机框立即试用 ▶</button>
+                </div>
+                <div class="qr-slot"><strong style="color:var(--ink);">极简离线版</strong><span>本地运行</span></div>
+              </div>
+              <div class="contact-tile">
+                <div>
+                  <span style="font-family:var(--mono); font-size:11px; color:var(--red);">WECHAT MINI-APPS</span>
+                  <h3 style="margin:6px 0 8px; font-size:22px;">毛事发生 &amp; 望见云小程序</h3>
+                  <p style="margin:0; font-size:14px; color:var(--ink-soft);">补入正式微信葵花码后，扫一扫即可直接进入下单或活动报名。</p>
+                </div>
+                <div class="qr-slot"><strong style="color:var(--ink);">微信葵花码位</strong><span>待替换正式码</span></div>
+              </div>
+              <div class="contact-tile">
+                <div>
+                  <span style="font-family:var(--mono); font-size:11px; color:var(--red);">BUSINESS &amp; ACCOUNTS</span>
+                  <h3 style="margin:6px 0 8px; font-size:22px;">商务合作 &amp; 自营内容号</h3>
+                  <p style="margin:0; font-size:14px; color:var(--ink-soft);">补入商务微信、官方公众号、小红书与视频号二维码，扫码直连。</p>
+                </div>
+                <div class="qr-slot"><strong style="color:var(--ink);">商务微信码位</strong><span>待替换正式码</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      if (currentRoute === 'home') renderHome();
+      else if (currentRoute === 'contact') renderContact();
+      else if (CAT_META[currentRoute]) renderCategory(currentRoute);
+    }
+
+    /* ====== 弹窗系统 ====== */
+    const modalMask = document.getElementById('modalMask');
+    const modalBox = document.getElementById('modalBox');
+    function closeModal() { modalMask.classList.remove('open'); modalBox.innerHTML = ''; document.body.style.overflow = ''; }
+    modalMask.addEventListener('click', e => { if (e.target === modalMask) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalMask.classList.contains('open')) closeModal(); });
+
+    function openModal(catKey, id) {
+      const item = (ITEMS[catKey] || []).find(x => x.id === id);
+      if (!item) return;
+      document.body.style.overflow = 'hidden';
+      modalMask.classList.add('open');
+
+      if (item.playable && item.demoUrl) {
+        modalBox.innerHTML = `
+          <button class="modal-close" type="button" onclick="closeModal()">×</button>
+          <div class="playable-grid">
+            <div>
+              <div class="live-phone">
+                <div class="live-phone-notch"></div>
+                <iframe id="liveFrame" src="${item.demoUrl}" title="${item.name}" allow="autoplay; microphone"></iframe>
+              </div>
+              <div class="phone-tools">
+                <button class="tool-chip" type="button" onclick="document.getElementById('liveFrame').src='${item.demoUrl}'">↻ 重新开始</button>
+                <a class="tool-chip" href="${item.demoUrl}" target="_blank" rel="noopener">↗ 新窗口全屏玩</a>
+              </div>
+            </div>
+            <div style="padding-top:10px;">
+              <div style="font-family:var(--mono); font-size:11px; color:var(--red); letter-spacing:0.12em;">LIVE PLAYABLE DEMO</div>
+              <h2 style="font-size:32px; margin:8px 0 14px;">${item.name}</h2>
+              <p style="font-size:15px; color:var(--ink-soft); line-height:1.8; margin:0 0 20px;">${item.detail}</p>
+              <ul class="scope-ul">${item.highlights.map(h => `<li>${h}</li>`).join('')}</ul>
+              <div class="note-tip">${item.boundary}</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (item.isSkillSuite) {
+        modalBox.innerHTML = `
+          <button class="modal-close" type="button" onclick="closeModal()">×</button>
+          <div class="modal-pad">
+            <div class="modal-wide-pic"><img src="${item.cover}" alt="${item.name}" /></div>
+            <div style="font-family:var(--mono); font-size:11px; color:var(--red); letter-spacing:0.12em;">SELF-DEVELOPED SKILL SUITE</div>
+            <h2 style="font-size:30px; margin:8px 0 12px;">${item.name}</h2>
+            <p style="font-size:15px; color:var(--ink-soft); line-height:1.8; margin:0;">${item.detail}</p>
+            <div class="skill-tabs">
+              ${item.skillModules.map((m, i) => `<button class="skill-tab ${i === 0 ? 'active' : ''}" type="button" onclick="switchSkill(${i}, this)">${m.title}</button>`).join('')}
+            </div>
+            <div class="skill-box" id="skillBoxText">${item.skillModules[0].desc}</div>
+            <div class="access-bar">
+              <div style="flex:1;"><strong style="display:block; margin-bottom:4px;">${item.accessLabel}</strong><span style="font-size:13px; color:var(--ink-soft);">${item.accessNote}</span></div>
+              <button class="btn btn-black" style="padding:10px 20px; font-size:13.5px;" type="button" onclick="closeModal(); go('contact');">预约演示 →</button>
+            </div>
+            <div class="note-tip">${item.boundary}</div>
+          </div>
+        `;
+        window._skillMods = item.skillModules;
+        return;
+      }
+
+      const accessHtml = `
+        <div class="access-bar">
+          <div style="flex:1; min-width:210px;">
+            <strong style="display:block; margin-bottom:4px;">${item.accessLabel || '联系获取完整体验'}</strong>
+            <span style="font-size:13px; color:var(--ink-soft);">${item.accessNote || ''}</span>
+          </div>
+          ${item.accessUrl ? `<a class="btn btn-black" style="padding:10px 20px; font-size:13.5px;" href="${item.accessUrl}" target="_blank" rel="noopener">立即直达 ↗</a>`
+            : item.accessType === 'qr-pending' ? `<div class="qr-mini">扫码位<br />待补正式码</div>`
+            : `<button class="btn btn-black" style="padding:10px 20px; font-size:13.5px;" type="button" onclick="closeModal(); go('contact');">联系获取 →</button>`}
+        </div>
+      `;
+
+      const isVert = item.mediaType === 'phone' || item.mediaType === 'portrait';
+      if (isVert && item.gallery && item.gallery.length) {
+        modalBox.innerHTML = `
+          <button class="modal-close" type="button" onclick="closeModal()">×</button>
+          <div class="modal-vert">
+            <div>
+              <div class="modal-phone-pic"><img id="mImg" src="${item.gallery[0].src}" alt="${item.name}" /></div>
+              <div id="mCap" style="text-align:center; font-size:12.5px; color:var(--ink-mute); margin-top:8px;">${item.gallery[0].cap}</div>
+              <div class="thumbs">${item.gallery.map((g, i) => `<button class="thumb ${i === 0 ? 'active' : ''}" type="button" onclick="swapImg('${g.src}', '${g.cap}', this)"><img src="${g.src}" alt="${g.cap}" /></button>`).join('')}</div>
+            </div>
+            <div style="padding-top:10px;">
+              <h2 style="font-size:30px; margin:0 0 12px;">${item.name}</h2>
+              <p style="font-size:15px; color:var(--ink-soft); line-height:1.8;">${item.detail}</p>
+              ${accessHtml}
+              <div class="note-tip">${item.boundary}</div>
+            </div>
+          </div>
+        `;
+      } else {
+        const hasGal = item.gallery && item.gallery.length;
+        modalBox.innerHTML = `
+          <button class="modal-close" type="button" onclick="closeModal()">×</button>
+          <div class="modal-pad">
+            ${hasGal ? `
+              <div class="modal-wide-pic"><img id="mImg" src="${item.gallery[0].src}" alt="${item.name}" /></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+                <span id="mCap" style="font-size:13px; color:var(--ink-mute);">${item.gallery[0].cap}</span>
+                <div class="thumbs" style="margin-top:0;">${item.gallery.map((g, i) => `<button class="thumb ${i === 0 ? 'active' : ''}" type="button" onclick="swapImg('${g.src}', '${g.cap}', this)"><img src="${g.src}" alt="${g.cap}" /></button>`).join('')}</div>
+              </div>
+            ` : ''}
+            <h2 style="font-size:30px; margin:0 0 12px;">${item.name}</h2>
+            <p style="font-size:15px; color:var(--ink-soft); line-height:1.8;">${item.detail}</p>
+            ${accessHtml}
+            <div class="note-tip">${item.boundary}</div>
+          </div>
+        `;
+      }
+    }
+
+    function swapImg(src, cap, btn) {
+      document.getElementById('mImg').src = src;
+      document.getElementById('mCap').textContent = cap;
+      btn.parentElement.querySelectorAll('.thumb').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function switchSkill(i, btn) {
+      const m = (window._skillMods || [])[i];
+      if (!m) return;
+      document.getElementById('skillBoxText').textContent = m.desc;
+      btn.parentElement.querySelectorAll('.skill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    renderHome();
+  </script>
+</body>
+</html>

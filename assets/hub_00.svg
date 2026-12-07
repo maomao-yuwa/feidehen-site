@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="pearl" x1="8" y1="8" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f8fcff" />
+      <stop offset=".5" stop-color="#ccebf4" />
+      <stop offset="1" stop-color="#77b5cc" />
+    </linearGradient>
+    <radialGradient id="sea" cx="0" cy="0" r="1" gradientTransform="matrix(52 55 -52 49 10 8)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1d3449" />
+      <stop offset="1" stop-color="#08121f" />
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="19" fill="url(#sea)" />
+  <rect x=".7" y=".7" width="62.6" height="62.6" rx="18.3" fill="none" stroke="#d9f1f7" stroke-opacity=".28" stroke-width="1.4" />
+  <text x="32" y="42" fill="url(#pearl)" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="600" letter-spacing="-2.1" text-anchor="middle">ÆRA</text>
+  <circle cx="49" cy="15" r="2.3" fill="#fff" fill-opacity=".9" />
+</svg>

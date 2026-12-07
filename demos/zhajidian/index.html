@@ -1,0 +1,1267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#d8d8d8">
+<title>记忆里的炸鸡店</title>
+<link rel="preload" as="image" href="images/v34-fast/摊位后景.webp">
+<link rel="preload" as="image" href="images/visual-slice-v1/characters/老板_待机_候选01.webp">
+<link rel="preload" as="image" href="images/visual-slice-v3/characters/孩子_安静表情_候选01.webp">
+
+<style>
+:root{--ink:#292929;--mid:#777;--line:#aaa;--paper:#eee;--panel:#dedede;--dark:#555;--beam:0px;--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;background:#c9c9c9;color:var(--ink);font:14px/1.3 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}button{font:inherit;color:inherit;touch-action:manipulation}
+.app{width:min(100%,480px);height:100dvh;min-height:680px;margin:auto;background:#e7e7e7;display:flex;flex-direction:column;overflow:hidden;position:relative;border-inline:1px solid #aaa}
+.hud{padding:calc(7px + env(safe-area-inset-top,0px)) 9px 7px;background:#d1d1d1;border-bottom:2px solid #999}.title{display:flex;justify-content:space-between;align-items:center;font-weight:800}.title small{font-size:10px;color:#555;font-weight:500}.clock{font-size:19px;font-variant-numeric:tabular-nums}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:5px}.stat{min-width:0;border:1px solid #aaa;background:#e6e6e6;padding:4px 5px}.stat span{display:block;color:#555;font-size:10px}.stat b{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scene{position:relative;flex:1;min-height:0;margin:6px 7px 4px;border:2px solid #888;background:#d8d8d8;overflow:hidden;display:flex;flex-direction:column}.scene-label{padding:5px 7px;background:#c8c8c8;border-bottom:1px solid #999;display:flex;justify-content:space-between;font-size:10px;font-weight:700;position:relative;z-index:4}.pressure-read{position:relative;right:auto;top:auto;z-index:4;width:auto;display:grid;grid-template-columns:auto minmax(56px,100px) minmax(0,1fr);gap:6px;align-items:center;font-size:10px;background:#eee;border:1px solid #999;padding:3px 5px;margin-top:4px}.pressure-read b{font-size:11px}.meter{height:5px;background:#bbb;margin-top:0}.meter i{display:block;height:100%;width:45%;background:#666;transition:width .2s}.reason{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:0;color:#444}.beam{position:absolute;z-index:5;top:50%;left:2%;right:2%;height:17px;display:flex;align-items:center;justify-content:center;transform:translateY(var(--beam));transition:transform .35s ease;background:repeating-linear-gradient(90deg,#555 0 34px,#444 35px 39px);border:2px solid #333;box-shadow:0 5px 0 #444,0 9px 10px #0004;color:#eee;text-align:center;font-size:9px;letter-spacing:3px;font-weight:800;pointer-events:none}.beam-title{position:relative;z-index:1}.weight-marks{position:absolute;left:10%;bottom:-21px;display:flex;align-items:flex-start;gap:3px;min-height:20px}.weight-tag{display:block;position:relative;width:14px;height:20px;border:1px solid #555;background:#eee6d5;box-shadow:0 1px 2px #0003;animation:weightDrop .28s ease-out both}.weight-tag.order{background:repeating-linear-gradient(0deg,#e8dfcc 0 4px,#a9a398 4px 5px)}.weight-tag.child{width:17px;height:12px;margin-top:3px;border-radius:8px 8px 3px 3px;background:#d8d0c2}.weight-tag.debt{background:linear-gradient(135deg,#eee6d5 0 75%,#aaa18f 76%);border-style:dashed}.weight-tag.theft{width:12px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#b9b3a7}.weight-stack{font-size:8px;line-height:15px;background:#eee6d5;border:1px solid #777;padding:0 3px}@keyframes weightDrop{from{opacity:.2;transform:translateY(-10px) rotate(-5deg)}to{opacity:1;transform:translateY(0) rotate(0)}}.actor-row{position:absolute;z-index:2;left:7%;right:7%;top:45%;height:64px;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}.actor{width:58px;text-align:center;color:#444;font-size:9px;transform:translateY(var(--body-sink,0px)) scaleY(var(--body-squash,1));transform-origin:bottom;transition:transform .35s ease}.actor-shape{height:40px;width:34px;margin:0 auto 2px;background:#aaa;border:2px solid #666;border-radius:7px 7px 1px 1px;position:relative}.actor-shape:before{content:"";position:absolute;width:19px;height:19px;border-radius:50%;background:#c9c9c9;border:2px solid #666;left:5px;top:-22px}.child .actor-shape{height:25px;width:28px;background:#bbb}.child .actor-shape:before{width:15px;height:15px;left:4px;top:-17px}.child-alert{display:none;position:absolute;top:-14px;right:-16px;background:#eee;border:1px solid #666;padding:1px 3px;font-weight:800}.child.crying .child-alert{display:block}
+.customer-area{position:relative;z-index:3;margin:6px 6px 0;padding:5px;background:#eee;border:1px solid #aaa;min-height:104px}.area-title{font-size:10px;color:#444;font-weight:800;margin-bottom:4px}.customers{display:flex;gap:5px;overflow:hidden;align-items:stretch}@keyframes customerIn{from{transform:translateY(-8px);opacity:.35}to{transform:translateY(0);opacity:1}}.customer{animation:customerIn .22s ease-out both;position:relative;flex:1;min-width:0;background:#d8d8d8;border:1px solid #888;padding:4px 4px 5px;min-height:75px;display:flex;flex-direction:column;gap:2px;text-align:left;cursor:pointer}.customer:before{content:"";width:17px;height:17px;border-radius:50%;border:1px solid #666;background:#bbb;align-self:center}.customer strong{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}.order{font-size:9px;text-align:center;min-height:18px}.pat{height:5px;background:#aaa;margin-top:auto}.pat i{display:block;height:100%;background:#555}.customer.unhappy{border:2px solid #444;background:#c7c7c7}.customer.pay{background:#bdbdbd}.customer.gone{display:none}.timer{font-size:9px;text-align:center;color:#444}.empty{font-size:10px;color:#555;padding:12px;text-align:center}
+.crew-note{position:absolute;z-index:3;top:45%;left:8px;font-size:9px;color:#555}.counter-edge{position:absolute;left:0;right:0;top:55%;height:10px;background:#8a8a8a;border-block:2px solid #666;z-index:1}.counter-label{position:absolute;left:8px;top:calc(55% + 12px);font-size:9px;color:#555;z-index:2}
+.stations{position:absolute;z-index:3;left:6px;right:6px;top:calc(55% + 30px);bottom:7px;display:grid;grid-template-columns:.9fr 1fr 1.1fr;gap:5px}.station{min-width:0;position:relative;border:2px solid #858585;background:#ededed;text-align:center;padding:6px 3px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;overflow:hidden}.station:active{background:#ccc} .station-title{font-weight:800;font-size:12px}.station-sub{font-size:9px;color:#555;min-height:10px}.food-box{width:100%;flex:1;min-height:48px;background:#d1d1d1;border:1px solid #999;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:3px;padding:4px;position:relative}.piece{width:13px;height:11px;background:#777;border:1px solid #444;border-radius:2px;animation:popIn .22s ease-out both}.piece.cutlet{width:20px;height:10px}.piece.wing{width:14px;height:10px;border-radius:9px 4px 9px 4px}@keyframes popIn{from{transform:scale(.4);opacity:.3}to{transform:scale(1);opacity:1}}.count{font-size:10px;font-weight:800}.fryer .food-box{background:#bdbdbd}.fry-stacks{width:100%;flex:1;min-height:0;display:grid;grid-template-rows:1fr .8fr;gap:3px}.fry-slot{position:relative;min-height:0;border:1px solid #999;background:#bdbdbd;display:flex;flex-direction:column}.fry-slot small{font-size:8px;background:#c8c8c8}.fry-slot .food-box{min-height:0;border:0;flex:1}.fry-slot .bubbles{left:3px;right:3px;top:17px;height:45px}.fry-state{font-size:10px;font-weight:800;min-height:12px}.bubbles{display:none;position:absolute;left:5px;right:5px;top:52px;height:68px;pointer-events:none;z-index:5}.fryer.cooking .bubbles{display:block}.bubble{position:absolute;bottom:3px;width:6px;height:6px;border:1px solid #666;border-radius:50%;animation:rise 1.1s infinite ease-out}.bubble:nth-child(1){left:17%;animation-delay:0s}.bubble:nth-child(2){left:38%;animation-delay:.35s}.bubble:nth-child(3){left:66%;animation-delay:.15s}.bubble:nth-child(4){left:82%;animation-delay:.55s}@keyframes rise{0%{transform:translateY(0) scale(.5);opacity:.2}50%{opacity:1}100%{transform:translateY(-36px) scale(1.1);opacity:0}}
+.bottom{padding:3px 7px calc(5px + var(--safe));background:#d0d0d0;border-top:2px solid #999}.selection{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:4px}.food-select,.utility{border:1px solid #777;background:#e9e9e9;min-height:44px;padding:6px 4px;font-size:11px;font-weight:700}.food-select.active{background:#aaa;border:2px solid #444}.utility-row{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.utility{min-height:44px}.utility:disabled{opacity:.45}.footrow{display:flex;justify-content:space-between;align-items:center;font-size:8px;color:#444;padding-top:3px}.toast{position:absolute;z-index:9;left:10%;right:10%;top:48%;padding:7px;background:#333;color:#fff;text-align:center;font-size:11px;opacity:0;pointer-events:none;transition:opacity .15s}.toast.show{opacity:1}.overlay{position:absolute;inset:0;z-index:20;background:#0008;display:grid;place-items:center;padding:20px}.dialog{width:100%;max-width:370px;background:#eee;border:2px solid #444;padding:18px}.dialog h1,.dialog h2{margin:0 0 8px}.dialog p{font-size:12px;line-height:1.6}.start{width:100%;min-height:42px;background:#777;color:#fff;border:2px solid #333;font-weight:800}.hidden{display:none!important}.result-stats{background:#ddd;border:1px solid #999;padding:9px;line-height:1.7;margin:10px 0}
+.flight{position:fixed;z-index:30;width:42px;height:28px;display:grid;place-items:center;border:2px solid #333;border-radius:14px;background:#f5f1e8;color:#222;font-size:12px;font-weight:900;box-shadow:0 2px 4px #0005;pointer-events:none;transition:transform .42s cubic-bezier(.2,.75,.2,1),opacity .42s ease}.flight.pop{background:#ded4b8}.flight.cutlet{background:#d9c9b5}.flight.wing{background:#e5d3b7}
+@media(max-height:740px){.app{min-height:600px}.scene{margin-top:4px}.customer-area{min-height:88px}.stations{top:calc(55% + 25px)}.station{padding-top:4px}.food-box{min-height:38px}.food-select,.utility{min-height:40px}.hud{padding-bottom:4px}}
+</style>
+<style>
+/* V8: order quantity first, and a physical canopy support that can fail. */
+.customer-area{min-height:116px;padding:6px}
+.area-title{font-size:12px;margin-bottom:6px}
+.customers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:hidden}
+.customer{min-height:84px;padding:5px 4px;gap:3px;justify-content:flex-start}
+.customer:before{width:19px;height:19px;flex:0 0 auto}
+.customer strong{font-size:11px;line-height:1.2}
+.order{display:flex;justify-content:center;align-items:center;gap:5px;min-height:34px;font-size:11px;line-height:1.15;font-weight:700}
+.toast{font-size:13px;font-weight:800;padding:10px}
+.dish-mark{position:relative;display:block;flex:0 0 20px;width:20px;height:20px;border:1px solid #444;background:#ddd}
+.dish-mark.pop{border-radius:3px;background:linear-gradient(45deg,#777 0 30%,#ddd 31% 55%,#777 56% 75%,#ddd 76%)}
+.dish-mark.cutlet{height:12px;border-radius:9px;background:#aaa}
+.dish-mark.wing{border-radius:10px 3px 10px 4px;background:#aaa;transform:rotate(-25deg)}
+.dish-copy{min-width:0;text-align:left;display:flex;flex-direction:column;gap:2px}
+.dish-name{font-size:11px;white-space:nowrap}
+.customer .dish-qty{font-size:14px;line-height:1;font-weight:900;text-align:left;white-space:nowrap}
+.customer.pay .order{font-size:10px;line-height:1.15;min-height:30px}
+.beam{height:20px;letter-spacing:1px;font-size:9px}
+.beam-title{background:#444;padding:0 6px}
+.beam-support{position:absolute;z-index:4;top:20%;height:calc(30% + var(--beam));width:6px;background:repeating-linear-gradient(0deg,#655d50 0 7px,#ddd 7px 9px);border:1px solid #514a40;transform-origin:top center;transition:height .35s ease,transform .35s ease;pointer-events:none}
+.beam-support.left{left:8%}.beam-support.right{right:8%}
+.scene.collapsing{animation:stallShake .46s linear both}
+.scene.collapsing .beam{animation:beamFall .48s cubic-bezier(.5,.02,.82,.35) forwards;transform-origin:85% 50%}
+.scene.collapsing .beam-support{animation:ropeSnap .42s ease-in forwards}
+.pressure-stage{display:block;font-size:10px;font-style:normal;font-weight:700;color:#555;white-space:nowrap}
+.meter{position:relative;height:8px}
+.meter:before,.meter:after{content:"";position:absolute;z-index:1;top:-2px;width:2px;height:12px;background:#444}
+.meter:before{left:62.5%}.meter:after{left:79.55%}
+.scene.strained .beam-support{background:repeating-linear-gradient(0deg,#655d50 0 10px,#d6d0c4 10px 11px);transform:rotate(2deg)}
+.scene.strained .beam-support.right{transform:rotate(-2deg)}
+.scene.critical .beam-support{background:repeating-linear-gradient(0deg,#51483d 0 12px,#aaa 12px 13px);transform:rotate(5deg)}
+.scene.critical .beam-support.right{transform:rotate(-5deg)}
+.scene.critical .beam{box-shadow:0 5px 0 #444,0 11px 12px #0008;border-style:dashed}
+.scene.critical .beam-title:after{content:" · 快断了"}
+.bill-notice{position:relative;z-index:6;margin:5px 6px 0;padding:4px 5px;min-height:35px;background:#e4dfd5;border:2px solid #777;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px}
+.bill-notice strong{display:block;font-size:12px}.bill-notice small{display:block;color:#555;font-size:10px}
+.bill-notice button{flex:0 0 auto;min-height:28px;padding:2px 8px;background:#eee;border:1px solid #555;font-size:11px;font-weight:800}
+.bill-notice.overdue{border-style:dashed;background:#d2cbc0}
+.bill-notice{display:block}.bill-list{display:grid;gap:4px}.bill-row{display:flex;justify-content:space-between;align-items:center;gap:5px}.ledger-read{display:flex;justify-content:space-between;gap:5px;padding:3px 1px 0;font-size:9px;color:#444;font-variant-numeric:tabular-nums}.ledger-read b{color:#222}.bill-row button{opacity:1!important}
+.fryer.needs-flip{border-color:#9a311e;background:#f1dfda;box-shadow:inset 0 0 0 2px #c8735e}.fryer.needs-flip .fry-state{font-weight:900}.bill-notice{max-height:78px;overflow-y:auto}
+.utility-row{grid-template-columns:repeat(5,minmax(0,1fr))}.utility-row .utility{min-width:0;font-size:10px;padding:5px 2px}.utility.needs-attention{border:2px solid #963e34;background:#f0d9d4;font-weight:900;animation:attentionPulse .8s ease-in-out infinite alternate}.counter-label.needs-attention{color:#913b31;font-weight:900}.child.crying .child-alert{background:#f0d9d4;color:#8c3027;border-color:#8c3027;animation:attentionPulse .8s ease-in-out infinite alternate}@keyframes attentionPulse{to{box-shadow:0 0 0 3px #be665544}}@media(max-width:350px){.utility-row .utility{font-size:9px}}
+.mess-pieces{position:absolute;z-index:2;right:8px;top:calc(55% + 13px);display:flex;gap:2px;pointer-events:none}.mess-pieces i{width:12px;height:9px;border:2px solid #777;border-radius:50%;background:#c5b6a5;transform:rotate(-12deg)}.mess-pieces i:nth-child(even){transform:rotate(14deg)}
+.weight-tag.bill{width:17px;height:17px;background:repeating-linear-gradient(0deg,#ece8df 0 4px,#aaa 4px 5px);border:2px solid #615d55}
+@keyframes beamFall{to{transform:translateY(calc(var(--beam) + 66px)) rotate(5deg)}}
+@keyframes ropeSnap{to{transform:rotate(22deg) scaleY(.45);opacity:.35}}
+@keyframes stallShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px)}45%{transform:translateX(3px)}70%{transform:translateX(-2px)}}
+@media(max-height:740px){.customer-area{min-height:106px}.customer{min-height:78px}.order{min-height:30px}}
+@media(prefers-reduced-motion:reduce){.scene.collapsing,.scene.collapsing .beam,.scene.collapsing .beam-support{animation-duration:.01ms}}
+</style>
+<style>
+/* V13 候选美术只改变显示层；食物、顾客和压力仍由 V12 游戏状态驱动。 */
+:root{--ink:#4b3f3a;--mid:#8f7769;--line:#b7a99d;--paper:#f2eadf;--panel:#e8dcd0;--dark:#6e5a4f}
+html,body{background:#d7c8bc;color:var(--ink)}.app{background:#eee5da;border-color:#b5a396}
+.hud{background:#eaded2;border-color:#b6a49a}.stat{background:#f6eee6;border-color:#c7b8ac}.stat span,.reason,.footrow{color:#66574f}
+.scene{border:2px solid #947b6b;background:linear-gradient(#f1e6dc1a,#eee2d645),url("images/visual-slice-v1/background/摊位后景_低饱和_候选01.webp") center 49%/cover no-repeat}
+.scene-label{background:#f3e9e0dc;border-color:#b9a89b}.customer-area{background:#f6eee8e8;border-color:#aa9586;box-shadow:0 2px 8px #614b3c25}.customer{background:#f9f2e9e8;border:1px solid #b4a091;border-radius:9px}.customer.unhappy{background:#e7d4cf;border:2px solid #9a6359}.customer.pay{background:#ece4cf}
+.customer:before{display:none}.customer-avatar{display:block;align-self:center;flex:0 0 34px;width:34px;height:34px;background-image:url("images/v34-fast/顾客头像图集.webp");background-size:200% 200%;background-repeat:no-repeat}.customer-avatar.ordinary{background-position:0 0}.customer-avatar.hurried{background-position:100% 0}.customer-avatar.choosy{background-position:0 100%}.customer-avatar.hungry{background-position:100% 100%}.customer-avatar.thief{background-position:0 0;filter:grayscale(.7)}
+.actor-row{top:31%;height:125px;left:7%;right:7%}.actor{width:80px;font-size:10px;font-weight:800;color:#493e39;filter:drop-shadow(0 2px 2px #513b2a45)}.actor-art{display:block;object-fit:contain;object-position:center bottom;margin:auto}.actor.boss .actor-art{width:78px;height:112px}.actor.child{width:72px}.actor.child .actor-art{width:57px;height:68px;position:relative;z-index:2}.cradle{height:22px;width:67px;margin:-12px auto 1px;border:3px solid #89705f;border-radius:4px 4px 20px 20px;background:#ddc5ad;position:relative;z-index:3}.actor.child .child-alert{z-index:4;top:2px;right:1px;border-radius:8px;padding:1px 4px}.actor.boss.working .actor-art{animation:ownerWork .45s ease-in-out infinite alternate}.actor.boss.soothe .actor-art{animation:none;transform:translateX(14px) rotate(-4deg)}.actor.child.crying .actor-art{animation:childNeed .5s ease-in-out infinite alternate}.actor.child.being-soothed .actor-art{animation:none;transform:translateX(-7px) rotate(-5deg)}@keyframes ownerWork{to{transform:translateY(2px) rotate(2deg)}}@keyframes childNeed{to{transform:rotate(5deg) translateY(-2px)}}
+.counter-edge{background:#9a795f;border-color:#705946}.counter-label{background:#f8ecdbcb;border-radius:4px;padding:1px 3px}.mess-pieces i{border-color:#8d6e58;background:#e5c9aa}.station{border-color:#a38670;border-radius:10px;background:#f4e9dcf2;box-shadow:0 2px 5px #563c2e2b}.station:active{background:#ead5c4}.station-title{font-size:13px}.food-box{background:#e9d9c5;border:1px solid #b79b84;border-radius:8px}.fryer .food-box{background:#b19a7f}.fry-slot{background:#c5ad91;border-color:#a38870}.fry-slot small{background:#d9c5ad}.fryer.needs-flip{background:#f2d9ce;border-color:#ab685a}
+.food-box .piece{flex:0 0 27px;width:27px;height:22px;border:0;border-radius:0;background-image:url("images/v34-fast/炸鸡图集.webp");background-size:300% 100%;background-repeat:no-repeat;background-color:transparent;box-shadow:none}.food-box .piece.pop{background-position:0 0}.food-box .piece.cutlet{background-position:50% 0}.food-box .piece.wing{background-position:100% 0}.raw-box .piece{filter:saturate(.4) brightness(1.27)}.fryer .food-box .piece{filter:saturate(.8)}
+.dish-mark{flex:0 0 25px;width:25px;height:25px;border:0!important;border-radius:0!important;background-image:url("images/v34-fast/炸鸡图集.webp")!important;background-size:300% 100%!important;background-repeat:no-repeat!important;transform:none!important}.dish-mark.pop{background-position:0 0!important}.dish-mark.cutlet{background-position:50% 0!important}.dish-mark.wing{background-position:100% 0!important}
+.beam{background:repeating-linear-gradient(90deg,#7c6658 0 34px,#6d574c 35px 39px);border-color:#493a32;box-shadow:0 5px 0 #634e43,0 8px 10px #402c273e}.beam-title{background:#695448}.beam-support{background:repeating-linear-gradient(0deg,#8d7666 0 7px,#ead6c0 7px 9px);border-color:#665347}.weight-tag.bill,.weight-tag.order{border-color:#746354}
+.bottom{background:#e5d7c8;border-color:#b6a08e}.food-select,.utility,.bill-notice button{background:#f7eee3;border:1px solid #9d8574;border-radius:7px}.food-select.active{background:#d7c1aa;border:2px solid #785f50}.bill-notice{background:#f5e9d5eb;border-color:#9f7867;border-radius:8px}.pressure-read{background:#f5e9de;border-color:#b6a192}.meter{background:#cbb7ab}.meter i{background:#9c776d}.utility.needs-attention{background:#f0d5ce;border-color:#a6675a}
+@media(prefers-reduced-motion:reduce){.actor.boss.working .actor-art,.actor.child.crying .actor-art{animation:none}}
+</style>
+<style>
+/* V14：让竖屏摊位成为主画面；操作靠近场景里的物件，文字只保留必要状态。 */
+:root{--ink:#493c34;--line:#9e8069;--safe:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;min-height:0;overflow:hidden;background:#2f2926;color:var(--ink)}
+.app.v14{width:min(100%,480px);height:100dvh;min-height:0;border:0;background:#ded0c1;box-shadow:0 0 40px #0003}
+.v14 .hud{position:relative;z-index:8;flex:none;padding:calc(5px + env(safe-area-inset-top,0px)) 12px 6px;background:#f1e6d8f0;border:0;border-bottom:1px solid #886a56;box-shadow:0 2px 8px #4a332522}
+.v14 .title{height:24px}.v14 .brand{font-size:15px;font-weight:900}.v14 .title small{font-size:9px;color:#856e5d;margin-left:5px}.v14 .clock{font-size:19px;color:#543e31}
+.v14 .topline{position:relative;right:auto;top:auto;display:flex;gap:11px;align-items:center;margin:2px 0 0;font-size:10px;color:#725c4c}.v14 .cash-chip{font-weight:900;font-size:12px;color:#5a4436}.v14 .cash-chip i{font-style:normal}.v14 .mini-ledger{white-space:nowrap}.v14 .restart-icon{position:static;right:auto;top:auto;flex:none;margin-left:auto;width:24px;height:24px;border:0;border-radius:50%;background:#e3d1bd;color:#614b3b;font-size:19px;font-weight:900}
+.v14 .pressure-read{position:relative;inset:auto;width:auto;margin-top:3px;display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center;padding:0;border:0;background:transparent;font-size:10px}.v14 .pressure-read b{font-size:10px;display:flex;align-items:center;gap:3px;white-space:nowrap}.v14 .pressure-icon{color:#95685a}.v14 .pressure-stage{font-size:9px;color:#927767;font-style:normal;font-weight:600}.v14 .meter{height:4px;border-radius:6px;background:#dac9bc}.v14 .meter i{border-radius:6px;background:#a65e50}.v14 .meter:before,.v14 .meter:after{display:none}.v14 .reason{grid-column:1/-1;display:block;margin:0;max-width:100%;font-size:8px;color:#8d7565}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.v14 .scene{flex:1;min-height:0;margin:0;border:0;border-radius:0;background:#b49c87 url("images/visual-slice-v1/background/摊位后景_低饱和_候选01.webp") center center/cover no-repeat;isolation:isolate}
+.v14 .scene:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#ead9c844 0%,transparent 36%,#573b2920 73%,#3d281e22 100%);pointer-events:none}
+.v14 .scene-label{position:absolute;z-index:8;top:7px;left:10px;right:10px;display:flex;justify-content:space-between;padding:5px 8px;border:0;border-radius:20px;background:#f7eee1c9;color:#604a39;font-size:9px;backdrop-filter:blur(4px)}
+.v14 .beam{top:23%;left:0;right:0;height:11px;border:1px solid #604b3b;background:repeating-linear-gradient(90deg,#8a674d 0 38px,#6c503f 39px 42px);box-shadow:0 3px 4px #31201566;color:transparent;letter-spacing:0}.v14 .beam-title{font-size:0;background:transparent;padding:0}.v14 .weight-marks{bottom:-15px;left:10%;gap:3px}.v14 .weight-tag{width:10px;height:13px;border-color:#8a6b57;background:#f0e0cc}.v14 .weight-tag.child{width:12px;height:9px}.v14 .weight-tag.debt{width:11px;height:12px}.v14 .weight-stack{font-size:7px;line-height:12px;padding:0 2px}
+.v14 .beam-support{top:23%;height:calc(27% + var(--beam));width:4px;opacity:.86}.v14 .beam-support.left{left:7%}.v14 .beam-support.right{right:7%}
+.v14 .customer-area{position:absolute;z-index:7;top:40px;left:8px;right:8px;min-height:0;margin:0;padding:0;background:transparent;border:0;box-shadow:none}.v14 .area-title{display:none}.v14 .customers{display:flex;gap:5px;overflow:hidden;align-items:flex-start}.v14 .customer{flex:1;min-width:0;min-height:54px;height:67px;padding:3px 4px;border:1px solid #b69b84;border-radius:13px;background:#fbf3e8df;box-shadow:0 2px 6px #60442f22;display:grid;grid-template-columns:30px 1fr;grid-template-rows:25px 20px 7px;column-gap:3px;row-gap:0;align-items:center;text-align:left}.v14 .customer-avatar{grid-column:1;grid-row:1/3;width:28px;height:28px;flex-basis:28px;border-radius:50%;background-size:200% 200%;border:1px solid #b29781}.v14 .customer strong{grid-column:2;grid-row:1;font-size:8px;text-align:left;color:#574437}.v14 .customer .order{grid-column:2;grid-row:2;display:flex;justify-content:flex-start;align-items:center;gap:2px;min-height:18px;padding:0}.v14 .dish-mark{width:19px;height:19px;flex-basis:19px}.v14 .dish-copy{display:none}.v14 .customer .dish-qty{font-size:12px;color:#4d392d}.v14 .customer .pat{grid-column:1/3;grid-row:3;height:4px;width:100%;margin:0;background:#e3d6c9}.v14 .customer .pat i{background:#a96957}.v14 .customer .timer{display:none}.v14 .customer.pay{background:#e9ddc5ef}.v14 .customer.pay .order{grid-column:1/3;grid-row:2;font-size:8px;min-height:20px}.v14 .customer.pay strong{grid-column:1/3}.v14 .empty{background:#fff4e4cc;border-radius:14px;padding:8px;font-size:9px}
+.v14 .actor-row{z-index:2;top:27%;left:10%;right:10%;height:130px;align-items:flex-end;pointer-events:none}.v14 .actor{color:#4c392e;font-size:8px;width:73px}.v14 .actor.child{pointer-events:auto;border:0;padding:0;background:transparent;font:inherit;cursor:pointer}.v14 .actor.child.crying{filter:drop-shadow(0 0 8px #efb96b)}.v14 .actor.child.crying .cradle{animation:attentionPulse .7s ease-in-out infinite alternate}.v14 .actor.boss .actor-art{width:76px;height:112px}.v14 .actor.child .actor-art{width:49px;height:60px}.v14 .cradle{width:60px;height:18px;margin-top:-10px;border-width:2px;background:#e0c9b2cc}.v14 .crew-note{z-index:5;top:calc(27% + 123px);left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:12px;background:#f6ebd9ad;font-size:8px;white-space:nowrap;color:#654d3b}.v14 .crew-note .crew-dot{padding:0 3px;color:#a5876d}
+.v14 .counter-edge{top:59%;height:5px;background:#74583f;border:0;box-shadow:0 2px 3px #30201444}.v14 .counter-label{top:calc(59% + 7px);left:8px;padding:2px 6px;border-radius:9px;background:#f6ebd3c9;font-size:8px;color:#70543e}.v14 .counter-label.needs-attention{background:#f6d8cacc}.v14 .mess-pieces{top:calc(59% + 4px);right:8px}.v14 .mess-pieces i{width:9px;height:7px;border-width:1px}
+.v14 .stations{z-index:6;position:absolute;left:2%;right:2%;top:auto;bottom:calc(27% + 10px);height:24%;grid-template-columns:.95fr 1.1fr .95fr;gap:0;align-items:end}
+.v14 .station{overflow:visible;min-width:0;padding:0 2px 4px;gap:1px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#563e2d;text-shadow:0 1px 2px #fff8;justify-content:flex-end}
+.v14 .station:active{background:transparent;transform:translateY(2px)}.v14 .station-title{font-size:9px;line-height:1.1}.v14 .station-sub{font-size:8px;line-height:1;min-height:9px;color:#755840}.v14 .count{font-size:9px;color:#4f392b}.v14 .station .food-box{width:auto;min-height:0;flex:none;border:0;border-radius:0;background:transparent;padding:0;gap:0;box-shadow:none}.v14 .station .piece{width:22px;height:17px;flex:0 0 22px;background-size:300% 100%;filter:drop-shadow(0 1px 1px #5d382a77)}.v14 .station .piece.cutlet{width:27px;height:14px;flex-basis:27px}.v14 .station .piece.wing{width:23px;height:17px;flex-basis:23px}.v14 .prop-art{width:min(100%,112px);height:74px;display:block;position:relative;margin:0 auto -2px;filter:drop-shadow(0 4px 3px #39271955)}.v14 .prop-art svg{width:100%;height:100%;overflow:visible;fill:#c8aa86;stroke:#6c4c37;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.v14 .board-art svg{fill:#d9bc99}.v14 .tray-art svg{fill:#e4d3b7}.v14 .pot-art{width:min(100%,132px);height:96px;margin-bottom:-9px}.v14 .pot-art svg{fill:#918171;stroke:#493a31;stroke-width:4}.v14 .pot-art .pot-rim{fill:#8b7b6c}.v14 .pot-art .oil-wave{fill:#e3ae62;stroke:#bc7848;stroke-width:2;opacity:0;transition:opacity .25s}.v14 .fryer.oiled .pot-art .oil-wave{opacity:.9}.v14 .fryer.oil-stale .pot-art .oil-wave{fill:#bd8e62;stroke:#9c6747}.v14 .object-food{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);z-index:2}.v14 .pot-art .oil-drop{fill:#f0c17b;stroke:#a46f45;opacity:0}.v14 .fryer.pouring .pot-art .oil-drop{opacity:1;animation:pourDrop .48s ease-in infinite}.v14 .fryer.cooking .pot-art svg{animation:potSizzle .28s ease-in-out infinite alternate}.v14 .fryer.needs-flip .pot-art{filter:drop-shadow(0 0 8px #e58c55aa)}.v14 .fryer.ready .pot-art{filter:drop-shadow(0 0 7px #f4dcaa)}.v14 .fryer.loading .pot-art{animation:potLoad .38s ease-out 2}.v14 .prep-prop.cutting .board-art svg{animation:boardChop .22s ease-in-out 8}.v14 .prep-prop.cutting .board-art svg path:last-child{transform-origin:center;animation:knifeChop .22s ease-in-out 8}.v14 .tray-prop.plating .tray-art{animation:traySet .3s ease-in-out 3}
+.v14 .fry-stacks{display:none}.v14 .fry-slot{display:none}.v14 .fry-food,.v14 .cooked-food,.v14 .tray-food,.v14 .raw-box{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:2}.v14 .fryer .fry-food{top:55%}.v14 .fryer .cooked-food{display:flex;top:80%;bottom:auto;left:50%;transform:translate(-50%,-50%)}.v14 .fryer .fry-state{position:absolute;z-index:4;top:3px;left:50%;transform:translateX(-50%);width:max-content;max-width:98%;padding:3px 7px;border-radius:11px;background:#fff1dbdf;font-size:8px;min-height:0;text-shadow:none}.v14 .fryer .count{position:absolute;z-index:4;bottom:3px;left:50%;transform:translateX(-50%);padding:2px 6px;border-radius:10px;background:#fff1dbdb;white-space:nowrap}
+.v14 .fryer .bubbles{left:15%;right:15%;top:24px;height:55px;z-index:3}.v14 .fryer .bubble{border-color:#fff4d8;background:#fff4d855}.v14 .fryer.cooking .bubble{width:7px;height:7px}.v14 .fryer.needs-flip .fry-state{background:#f6cf9beF;color:#71432a;animation:attentionPulse .5s ease-in-out infinite alternate}
+.v14 .tray-prop .tray-art{height:71px}.v14 .tray-prop .tray-food{top:52%}.v14 .prep-prop .raw-box{top:48%}.v14 .bill-notice{position:absolute;z-index:9;top:112px;right:8px;left:auto;width:min(76%,300px);max-height:96px;overflow:auto;margin:0;padding:4px 6px;background:#fff0d9ed;border:1px solid #a77b5b;border-radius:12px;box-shadow:0 3px 8px #4f332844}.v14 .bill-list{display:grid;gap:2px}.v14 .bill-row{font-size:9px}.v14 .bill-row strong{font-size:10px}.v14 .bill-row small{font-size:8px}.v14 .bill-row button{min-height:25px;padding:1px 6px;border-radius:10px;font-size:9px}
+.v14 .bottom{position:absolute;z-index:10;left:0;right:0;bottom:0;padding:5px 9px calc(5px + var(--safe));border:0;background:linear-gradient(0deg,#f1e4d6f5 0%,#efe1d2df 82%,#e9d7c500 100%)}
+.v14 .selection{display:flex;justify-content:center;gap:12px;margin:0 0 3px}.v14 .food-select{position:relative;width:44px;height:44px;min-height:44px;padding:3px;border:1px solid #a48a73;border-radius:50%;background:#fff4e4e8;box-shadow:0 2px 4px #50382633}.v14 .food-select.active{border:2px solid #895943;background:#f4d6ad;transform:translateY(-2px)}.v14 button:focus-visible{outline:3px solid #6f8c78;outline-offset:2px}.v14 .food-select small{display:none;position:absolute;right:-3px;bottom:-3px;min-width:15px;height:15px;padding:1px 2px;border-radius:9px;background:#fff7eb;color:#5f4432;font-size:8px;font-weight:900}.v14 .food-select.active small{display:grid;place-items:center}.v14 .food-glyph{display:block;width:27px;height:23px;background-image:url("images/v34-fast/炸鸡图集.webp");background-size:300% 100%;background-repeat:no-repeat}.v14 .food-glyph.pop{background-position:0 0}.v14 .food-glyph.cutlet{background-position:50% 0}.v14 .food-glyph.wing{background-position:100% 0}
+.oil-flight{position:fixed;z-index:40;width:9px;height:13px;border-radius:60% 40% 55% 45%;background:#e6af56;border:1px solid #a7733d;pointer-events:none;transition:transform .42s cubic-bezier(.2,.75,.2,1),opacity .42s ease}.v14 .utility-row{display:flex;justify-content:center;gap:7px}.v14 .utility{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:44px;height:44px;min-height:44px;padding:3px;border:1px solid #ad927c;border-radius:50%;background:#fff4e6ef;box-shadow:0 2px 4px #5138262b;color:#634b38}.v14 .utility svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.v14 .utility small{position:absolute;top:-5px;right:-5px;min-width:18px;padding:1px 2px;border-radius:8px;background:#f2e3d1;color:#70533d;font-size:7px;line-height:1.15}.v14 .utility.needs-attention{border:2px solid #a14d3f;background:#f8d4c5;animation:attentionPulse .7s ease-in-out infinite alternate}.v14 .oil-tool.pouring svg{transform:rotate(-22deg) translateY(-2px)}.v14 .oil-tool svg{transition:transform .2s ease}.v14 .utility:active{transform:scale(.94)}.v14 .footrow{padding:2px 4px 0;font-size:8px;color:#765f4d}.v14 .hint-icons{opacity:.35}
+.v14 .toast{z-index:15;top:46%;left:10%;right:10%;width:auto;padding:8px 10px;border:1px solid #714d36;border-radius:18px;background:#523c30eF;box-shadow:0 3px 12px #35211644;font-size:11px;color:#fff4e6}
+.v14 .dialog{border:1px solid #8b705a;border-radius:18px;background:#f7ecde;padding:18px;box-shadow:0 8px 30px #39271955}.v14 .dialog h1,.v14 .dialog h2{font-size:21px;color:#604936}.v14 .dialog p{font-size:12px;color:#6f5b49}.v14 .start{border:0;border-radius:14px;background:#986c50;box-shadow:0 3px 0 #684732}
+@keyframes boardChop{50%{transform:translateY(2px) rotate(-.8deg)}}@keyframes knifeChop{50%{transform:translateY(5px) rotate(-8deg)}}@keyframes traySet{50%{transform:translateY(-3px) rotate(-2deg)}}@keyframes potLoad{50%{transform:translateY(-3px) rotate(1deg)}}@keyframes pourDrop{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(28px);opacity:0}}@keyframes potSizzle{to{transform:translateY(1px) rotate(.6deg)}}
+@media(max-width:360px){.v14 .food-select{width:42px;height:42px;min-height:42px}.v14 .utility{width:42px;height:42px;min-height:42px}.v14 .customer{grid-template-columns:24px 1fr;padding:2px;column-gap:2px}.v14 .customer-avatar{width:23px;height:23px;flex-basis:23px}.v14 .customer strong{font-size:7px}.v14 .station-title{font-size:8px}.v14 .prop-art{height:65px}.v14 .pot-art{height:86px}.v14 .utility-row{gap:5px}.v14 .utility{width:36px;height:36px;min-height:36px}.v14 .utility svg{width:21px;height:21px}}
+@media(max-height:700px){.v14 .food-select{height:42px;min-height:42px}.v14 .stations{height:22%;bottom:calc(27% + 6px)}.v14 .prop-art{height:60px}.v14 .pot-art{height:78px}.v14 .actor-row{top:25%;height:112px}.v14 .actor.boss .actor-art{height:96px}.v14 .actor.child .actor-art{height:52px}.v14 .crew-note{top:calc(25% + 104px)}.v14 .customer-area{top:35px}.v14 .bottom{padding-top:3px}.v14 .food-select{height:30px;min-height:30px}.v14 .utility{height:35px;min-height:35px}}
+@media(prefers-reduced-motion:reduce){.v14 *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* V15：整屏统一成温暖摊位；用可读的动作插画替换抽象线稿控件。 */
+html,body{background:#725a49}
+.app.v15{background:#4b392e url("images/visual-slice-v1/background/摊位后景_低饱和_候选01.webp") center center/cover no-repeat;box-shadow:0 0 36px #24170f55}
+.v15 .hud{background:linear-gradient(180deg,#f5ead8f2,#f2e4d1df);box-shadow:0 3px 12px #422c1d22}
+.v15 .scene{background:transparent}
+.v15 .scene:after{background:linear-gradient(180deg,#f7e9d21c 0%,transparent 34%,#482f2010 65%,#3d281e20 100%)}
+.v15 .scene-label{background:#f8eddbd9;box-shadow:0 2px 6px #543b2924;color:#654c3b}
+.v15 .pressure-read{padding:2px 7px;border-radius:12px;background:#f8eddbcf}
+.v15 .customer{height:76px;min-height:76px;padding:5px 6px;border-color:#b18f73;border-radius:13px;background:#fff2dff0;box-shadow:0 3px 9px #4730202a;grid-template-columns:30px 1fr;grid-template-rows:25px 25px 6px;column-gap:5px}
+.v15 .customer-avatar{width:28px;height:28px;flex-basis:28px;border-color:#c5a88d}
+.v15 .customer strong{font-size:9px;line-height:1.1;color:#553e30}
+.v15 .customer .order{grid-column:2;grid-row:2;display:flex;align-items:center;justify-content:flex-start;gap:5px;min-height:22px;overflow:hidden}
+.v15 .dish-mark{width:25px;height:25px;flex-basis:25px;border:0;border-radius:50%;background-image:url("images/v34-fast/炸鸡图集.webp");background-size:300% 100%;background-repeat:no-repeat;box-shadow:0 1px 3px #4a2c1940}
+.v15 .dish-mark.pop{background-position:0 0}.v15 .dish-mark.cutlet{background-position:50% 0}.v15 .dish-mark.wing{background-position:100% 0}
+.v15 .dish-copy{display:flex;min-width:0;gap:3px;align-items:baseline;flex-wrap:wrap}
+.v15 .dish-name{font-size:8px;color:#654b39;white-space:nowrap}.v15 .customer .dish-qty{font-size:11px;color:#4d392d}
+.v15 .customer .pat{grid-column:1/3;grid-row:3;height:4px;background:#ead8c2}
+.v15 .customer.pay .order{grid-column:1/3;grid-row:2;font-size:8px;line-height:1.15;min-height:22px;color:#604a37}
+.v15 .actor-row{top:26%;height:126px}
+.v15 .crew-note{background:#fff0d5cf;border:1px solid #b18c6c44}
+.v15 .stations{left:1.5%;right:1.5%;height:31%;bottom:calc(25% + 9px);gap:3px;align-items:end}
+.v15 .station{height:100%;justify-content:flex-end;gap:2px;padding:2px 3px 5px;border:0;border-radius:16px 16px 12px 12px;background:linear-gradient(180deg,#fff5e300 0%,#faecd4bb 68%,#f4e0c9e8 100%);text-shadow:none;box-shadow:0 2px 8px #4a2c1920}
+.v15 .station:active{background:#f7dfc4;transform:translateY(2px)}
+.v15 .prop-art,.v15 .pot-art,.v15 .tray-prop .tray-art{position:relative;display:grid;place-items:center;width:100%;height:92px;flex:none;margin:0 auto 1px;overflow:hidden;border-radius:13px;background:#faebd8cc;filter:drop-shadow(0 3px 2px #49301e33)}
+.v15 .pot-art{height:96px;margin:0 auto 1px}.v15 .prop-art svg{display:none}
+.v15 .prop-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.v15 .fryer .prop-image{object-fit:cover;object-position:center 55%}
+.v15 .station-title{padding:2px 7px;border-radius:10px;background:#f8ead3ef;color:#57402f;font-size:9px;line-height:1.2}
+.v15 .station-sub{min-height:9px;color:#755840;font-size:8px}.v15 .count{padding:1px 5px;border-radius:8px;background:#fff0d4d9;font-size:8px;color:#4f392b}
+.v15 .station .food-box{z-index:3}.v15 .station .piece{filter:drop-shadow(0 1px 1px #5d382a77)}
+.v15 .fryer .fry-state{top:2px;max-width:96%;padding:3px 5px;border-radius:9px;background:#fff2dcf2;font-size:8px;color:#563b29}
+.v15 .fryer .count{bottom:2px}.v15 .fryer.needs-flip .fry-state{background:#f7cf99;color:#6b4026}
+.v15 .bottom{background:linear-gradient(0deg,#f3e3d1f7 0%,#f3e3d1ed 78%,#f3e3d100 100%);padding:5px 8px calc(5px + var(--safe))}
+.v15 .selection{gap:6px;margin:0 auto 5px;max-width:310px}
+.v15 .food-select{flex:1;width:auto;height:37px;min-height:37px;display:flex;align-items:center;justify-content:center;gap:5px;padding:2px 5px;border:0;border-radius:13px;background:#fff5e8d9;box-shadow:0 1px 4px #543b2922}
+.v15 .food-select.active{border:1px solid #9b7254;background:#f2d5b0;transform:translateY(-1px)}
+.v15 .food-glyph{width:31px;height:26px;flex:none}.v15 .food-select .food-name{display:inline;font-size:9px;color:#684e3a;white-space:nowrap}
+.v15 .food-select small{right:1px;bottom:1px;min-width:12px;height:12px;font-size:7px}
+.v15 .utility-row{display:flex;justify-content:space-between;gap:3px;max-width:400px;margin:auto}
+.v15 .utility{flex:1;min-width:0;height:62px;min-height:62px;display:grid;grid-template-rows:43px 13px;place-items:center;gap:1px;padding:1px;border:0;border-radius:11px;background:#fff3e2b0;box-shadow:none;color:#5d4736}
+.v15 .utility:active{transform:scale(.96)}
+.v15 .utility-image{display:block;width:100%;height:43px;object-fit:contain;border-radius:9px;background:#f2e1cbd9}
+.v15 .utility-image.square-art{width:43px;height:43px;background:transparent}
+.v15 .utility small{position:static;min-width:0;padding:0;border-radius:0;background:transparent;color:#5d4736;font-size:8px;line-height:1.1;font-weight:700}
+.v15 .utility.needs-attention{border:1px solid #b5624f;background:#f4d4b9;animation:attentionPulse .7s ease-in-out infinite alternate}
+.v15 .footrow{padding:2px 4px 0;font-size:8px;color:#765f4d}.v15 .hint-icons{display:none}
+.v15 .bill-notice{background:#fff0d9f2;border:1px solid #ae876a;border-radius:12px;box-shadow:0 3px 8px #4f332833}
+.v15 .dialog{border:1px solid #8b705a;border-radius:20px;background:#f8ecdcf5;padding:18px;box-shadow:0 8px 30px #39271955}
+.v15 .dialog h1,.v15 .dialog h2{font-size:23px;color:#604936}.v15 .dialog p{font-size:12px;color:#6f5b49}
+.v15 .start{border:0;border-radius:14px;background:#986c50;box-shadow:0 3px 0 #684732}
+@media(max-width:360px){.v15 .customer{grid-template-columns:25px 1fr;padding:4px 3px;column-gap:3px}.v15 .customer-avatar{width:24px;height:24px;flex-basis:24px}.v15 .customer strong,.v15 .dish-name{font-size:8px}.v15 .customer .dish-qty{font-size:10px}.v15 .station-title{font-size:8px;padding-inline:5px}.v15 .prop-art,.v15 .pot-art,.v15 .tray-prop .tray-art{height:78px}.v15 .stations{height:29%}.v15 .utility{height:58px;min-height:58px}.v15 .utility-image{height:40px}.v15 .food-select{gap:2px;padding-inline:2px}.v15 .food-glyph{width:27px}}
+@media(max-height:700px){.v15 .actor-row{top:23%;height:105px}.v15 .actor.boss .actor-art{height:96px}.v15 .actor.child .actor-art{height:52px}.v15 .stations{height:28%;bottom:calc(25% + 7px)}.v15 .prop-art,.v15 .pot-art,.v15 .tray-prop .tray-art{height:78px}.v15 .utility{height:54px;min-height:54px}.v15 .utility-image{height:36px}}
+
+/* V16：角色连续性锁定后的图像操作层；动作插画可辨，触控落点仍沿用原操作区。 */
+.app.v16{background-image:url("images/visual-slice-v1/background/摊位后景_低饱和_候选01.webp");background-position:center;background-size:cover}
+.v16 .hud{background:linear-gradient(180deg,#f7eddfec,#f1e2d2d9);border:0;box-shadow:0 2px 9px #563b2820}
+.v16 .customer{background:#fff2dfc7;border:0;box-shadow:none;border-radius:18px}
+.v16 .customer.unhappy{background:#f0d9ccdf;border:0;box-shadow:inset 0 0 0 1px #a86c5a66}
+.v16 .station{background:transparent;border:0;border-radius:0;box-shadow:none;padding-inline:1px}
+.v16 .station:active{background:transparent;transform:translateY(2px)}
+.v16 .prop-art,.v16 .pot-art,.v16 .tray-prop .tray-art{height:108px;background:transparent;border-radius:0;box-shadow:none;filter:drop-shadow(0 3px 2px #593b2630);overflow:visible}
+.v16 .pot-art{height:112px}
+.v16 .prop-image{width:100%;height:100%;object-fit:contain;object-position:center}
+.v16 .fryer .prop-image{object-fit:contain;object-position:center}
+.v16 .station-title{background:#fff2dfbd;border-radius:11px;font-size:9px}
+.v16 .station-sub{background:#fff2df99;border-radius:8px;padding-inline:4px}
+.v16 .fryer .fry-state{background:#fff2dfdb}
+.v16 .selection{gap:5px}
+.v16 .food-select{height:44px;min-height:44px;border-radius:14px;background:#fff5e8cc;box-shadow:none}
+.v16 .food-select.active{background:#f2d5b0;border-color:#895943}
+.v16 .utility-row{gap:0;max-width:420px}
+.v16 .utility{height:68px;min-height:68px;grid-template-rows:51px 13px;gap:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.v16 .utility-image,.v16 .utility-image.square-art{width:56px;height:50px;max-width:100%;object-fit:contain;border-radius:0;background:transparent;padding:0;filter:drop-shadow(0 2px 2px #51372130)}
+.v16 .utility small{padding:1px 5px;border-radius:8px;background:#fff0dfbf;font-size:8px}
+.v16 .utility.needs-attention{border:0;border-radius:14px;background:#f4d4b977;animation:attentionPulse .7s ease-in-out infinite alternate}
+.v16 .bill-notice{background:#fff0d9ed;border:1px solid #ae876a;border-radius:14px;box-shadow:0 3px 8px #4f332833}
+@media(max-width:360px){.v16 .prop-art,.v16 .pot-art,.v16 .tray-prop .tray-art{height:90px}.v16 .pot-art{height:94px}.v16 .utility-image,.v16 .utility-image.square-art{width:48px;height:45px}.v16 .utility{height:62px;min-height:62px;grid-template-rows:45px 13px}}
+@media(max-height:700px){.v16 .prop-art,.v16 .pot-art,.v16 .tray-prop .tray-art{height:86px}.v16 .pot-art{height:90px}.v16 .utility{height:60px;min-height:60px;grid-template-rows:43px 13px}.v16 .utility-image,.v16 .utility-image.square-art{height:43px}}
+</style>
+
+<style>
+/* V18：把操作反馈放回具体器具表面；人物与食物各自占位。 */
+:root{--ink:#51483f;--beam:0px}
+html,body{background:#dfe8df;color:#51483f}
+.app.v18{background:#f4f0e5 url("images/v34-fast/摊位后景.webp") center/cover no-repeat;border:0;box-shadow:0 0 30px #65745d33}
+.v18 .hud{background:linear-gradient(180deg,#fff9edee,#f5f0e3dd);border:0;box-shadow:0 2px 12px #66745a20;color:#51483f}
+.v18 .topline{color:#51483f}.v18 .cash-chip,.v18 .mini-ledger{background:#fffaf0d9;border:1px solid #c9d1bd;border-radius:12px;padding:3px 8px}
+.v18 .pressure-read{display:flex;gap:8px;align-items:center;padding:4px 9px;border:1px solid #d7c9a8;border-radius:15px;background:#fff8e8e8;color:#665941}.v18 .pressure-read b{display:flex;align-items:center;gap:5px}.v18 .pressure-read .meter{width:72px;height:8px;border-radius:8px;background:#eadfca;overflow:hidden}.v18 .pressure-read .meter i{background:#d88e71;border-radius:8px}.v18 .pressure-read .reason{font-size:9px;color:#847763}.v18 .pressure-stage{color:#765c44}
+.v18 .scene{border:0;background:linear-gradient(180deg,#fff8e72a,transparent 60%);margin:4px 5px;overflow:hidden}.v18 .scene:after{background:linear-gradient(180deg,#fff9ed30 0%,transparent 50%,#dce6cf33 100%)}.v18 .scene-label{background:#fff9edcf;border:0;border-radius:15px;color:#6b634f;padding:4px 10px}
+.v18 .customer{background:#fffaf0e8;border:1px solid #e1d3bd;border-radius:16px;box-shadow:0 3px 10px #65745a20}.v18 .customer.unhappy{background:#fff0e5;border-color:#d69a83}.v18 .customer.pay{background:#eef4e2}.v18 .customer strong{color:#5c5548}.v18 .customer .pat{background:#e9e1ce;border-radius:9px}.v18 .customer .pat i{background:#d99a77;border-radius:9px}
+.v18 .actor-row{z-index:2}.v18 .actor{filter:drop-shadow(0 2px 2px #4f45342b)}.v18 .counter-edge{top:59%;height:8px;background:#c99e72;border:0;box-shadow:0 3px 0 #f4dfbd}.v18 .counter-label{background:#fff9ebdc;border-radius:12px;padding:3px 8px;color:#776b55}.v18 .mess-pieces{display:none}
+.v18 .beam{top:23%;height:19px;transform:translateY(var(--beam));border:2px solid #947558;border-radius:9px;background:linear-gradient(#d4b28b,#bc936b);box-shadow:0 5px 0 #977b61,0 8px 9px #56453135;color:#fff8ed;font-size:10px;letter-spacing:0;text-shadow:0 1px #72543b}.v18 .beam-title{font-size:9px;background:transparent;padding:0 7px}.v18 .beam-support{top:23%;height:calc(36% + var(--beam));width:7px;background:repeating-linear-gradient(0deg,#b28f6b 0 9px,#e4cfad 9px 12px);border:1px solid #967754;opacity:1}.v18 .beam-support.left{left:7%}.v18 .beam-support.right{right:7%}.v18 .weight-marks{bottom:-26px;left:7%;gap:4px;min-height:25px}.v18 .weight-tag{width:auto;height:22px;padding:2px 6px;border:1px solid #c28f71;border-radius:7px;background:#fae4d7;color:#705546;font-size:8px;font-weight:800;white-space:nowrap;box-shadow:0 2px 3px #72543b25}.v18 .weight-tag.child{width:auto;height:22px;margin:0;border-radius:7px;background:#e7ead4}.v18 .weight-tag.debt,.v18 .weight-tag.bill{width:auto;height:22px;background:#f5dfbc;border-style:solid}.v18 .weight-tag.theft{width:auto;clip-path:none;background:#eed6d0}.v18 .weight-stack{line-height:20px;border-radius:7px;background:#fff8e8;color:#6e5d49}
+.v18 .stations{z-index:6;left:2%;right:2%;bottom:calc(27% + 10px);height:25%;grid-template-columns:.95fr 1.1fr .95fr;gap:0;align-items:end}.v18 .station{position:relative;overflow:visible;justify-content:flex-end;gap:1px;padding:0 2px 4px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#5c5142;text-shadow:0 1px 2px #fff9}.v18 .station:active{background:transparent;transform:translateY(2px)}
+.v18 .prop-art,.v18 .pot-art,.v18 .tray-prop .tray-art{position:relative;display:block;width:min(100%,120px);height:76px;flex:none;margin:0 auto -2px;overflow:visible;background:transparent;filter:drop-shadow(0 3px 3px #5b483225)}.v18 .pot-art{width:min(100%,138px);height:90px;margin-bottom:-9px}.v18 .prop-image{display:none}.v18 .prop-art svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:#e8c994;stroke:#89694e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.v18 .board-art svg{fill:#d9b987}.v18 .tray-art svg{fill:#f6e9d2}.v18 .pot-art svg{fill:#b8b4a5;stroke:#706b5e;stroke-width:4}.v18 .pot-art .pot-rim{fill:#a5a395}.v18 .pot-art .oil-wave{fill:#e7ae59;stroke:#c9813c;stroke-width:2;opacity:0;transition:opacity .25s;transform-origin:center}.v18 .fryer.oiled .pot-art .oil-wave{opacity:.96;animation:oilRipple 1.2s ease-in-out infinite alternate}.v18 .fryer.oil-stale .pot-art .oil-wave{fill:#b99a66;stroke:#937246}.v18 .pot-art .oil-drop{fill:#f0b94f;stroke:#bb8038;opacity:0}.v18 .fryer.pouring .pot-art .oil-drop{opacity:1;animation:pourDrop .48s ease-in infinite}
+.v18 .board-art .raw-box,.v18 .tray-art .tray-food{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:3;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:1px;width:65%;height:42%;padding:2px;pointer-events:none}.v18 .fryer .fry-food{position:absolute;z-index:3;left:50%;top:58%;transform:translate(-50%,-50%);display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px;width:54%;height:35%;padding:2px;pointer-events:none}.v18 .fryer .cooked-food{display:none}.v18 .station .piece{width:23px;height:17px;flex:0 0 23px;border:0;border-radius:0;background-image:url("images/v34-fast/炸鸡图集.webp");background-size:300% 100%;background-repeat:no-repeat;filter:drop-shadow(0 2px 1px #5b44335c)}.v18 .station .piece.pop{background-position:0 0}.v18 .station .piece.cutlet{width:26px;flex-basis:26px;height:14px;background-position:50% 0}.v18 .station .piece.wing{width:23px;height:17px;background-position:100% 0}.v18 .prep-prop .piece{filter:saturate(.55) brightness(1.1) drop-shadow(0 1px 1px #604b3755)}.v18 .fryer .piece{filter:saturate(.8) sepia(.15) drop-shadow(0 2px 1px #604b3755)}.v18 .fryer.ready .piece{filter:saturate(1.2) sepia(.28) drop-shadow(0 2px 1px #604b3755)}.v18 .tray-prop .piece{filter:saturate(1.15) sepia(.2) drop-shadow(0 2px 1px #604b3755)}
+.v18 .fryer .bubbles{left:27%;right:27%;top:35px;height:40px;z-index:4;overflow:hidden;border-radius:50%;pointer-events:none}.v18 .fryer .bubble{width:7px;height:7px;border:2px solid #fff1b4;background:#ffefb766;box-shadow:0 0 4px #fff4c8;bottom:2px;animation:riseInOil .9s infinite ease-out}.v18 .fryer .bubble:nth-child(1){left:15%}.v18 .fryer .bubble:nth-child(2){left:37%}.v18 .fryer .bubble:nth-child(3){left:62%}.v18 .fryer .bubble:nth-child(4){left:81%}.v18 .fryer.cooking .pot-art svg{animation:potSizzle .22s ease-in-out infinite alternate}.v18 .fryer.loading .fry-food{animation:foodDrop .35s ease-in 2}.v18 .fryer.flipping .fry-food .piece{animation:chickenFlip .38s ease-in-out 2}.v18 .prep-prop.cutting .board-art svg{animation:boardChop .22s ease-in-out 8}.v18 .tray-prop.plating .tray-art{animation:traySet .3s ease-in-out 3}.v18 .fryer.needs-flip .fry-state{background:#f5d28c;color:#6a482c}.v18 .fryer.ready .fry-state{background:#eef0d5;color:#52613e}
+.v18 .station-title{padding:2px 8px;border-radius:12px;background:#fff9e7e8;color:#65533e;font-size:9px}.v18 .station-sub{min-height:9px;color:#7b6b51;font-size:8px}.v18 .count{padding:2px 7px;border-radius:10px;background:#fff9e4e8;color:#5e513d;font-size:8px}.v18 .fryer .fry-state{position:absolute;z-index:5;top:0;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;padding:3px 7px;border-radius:10px;background:#fff9e8e8;font-size:8px;color:#5e513d;min-height:0}.v18 .fryer .count{position:absolute;z-index:5;bottom:2px;left:50%;transform:translateX(-50%);white-space:nowrap}.v18 .station .food-box{background:transparent;border:0;box-shadow:none}
+.v18 .dish-copy{display:flex;min-width:0;gap:2px;align-items:flex-start;flex-direction:column}.v18 .dish-name{font-size:8px;color:#66543f;white-space:normal;line-height:1.05}.v18 .customer .dish-qty{font-size:10px;color:#4d493f}.v18 .customer .order{gap:3px}.v18 .dish-mark{width:22px;height:22px;flex-basis:22px}.v18 .customer{grid-template-columns:25px 1fr;grid-template-rows:22px 26px 6px;column-gap:3px}.v18 .customer .order{overflow:visible;white-space:normal}.v18 .selection{gap:5px}.v18 .food-select{background:#fff9ebdc;color:#65523d}.v18 .food-select .food-name{font-size:8px;white-space:normal;text-align:center;line-height:1.05}.v18 .food-select.active{background:#f0dfbd;border-color:#aa8762}.v18 .utility{color:#65523d}.v18 .utility small{color:#65523d}.v18 .bottom{background:linear-gradient(0deg,#f7f1e4f7 0%,#f3ecdcf0 78%,#efe5d100 100%)}.v18 .bill-notice{background:#fff8e9f2;border-color:#c6ae87}.v18 .dialog{background:#fff9eb;border-color:#d5c6a8}.v18 .dialog h1,.v18 .dialog h2{color:#65523d}.v18 .start{background:#91a47d;box-shadow:0 3px 0 #6c805e}
+.v18 .customer-area .area-title{color:#77684f}.v18 .toast{background:#6f8065ee;border-color:#607454}.v18 .crew-note{color:#665d4d;background:#fff9e8cf;border-color:#d6c9ae}
+@keyframes oilRipple{to{transform:translateY(1px) scaleY(.95)}}@keyframes riseInOil{0%{transform:translateY(0) scale(.45);opacity:.15}55%{opacity:1}100%{transform:translateY(-25px) scale(1.1);opacity:0}}@keyframes foodDrop{50%{transform:translate(-50%,-44%) rotate(8deg)}}@keyframes chickenFlip{50%{transform:translateY(-9px) rotate(180deg)}}
+@media(max-width:360px){.v18 .prop-art,.v18 .tray-prop .tray-art{height:64px}.v18 .pot-art{height:78px}.v18 .stations{height:23%;bottom:calc(27% + 7px)}.v18 .station .piece{width:18px;height:14px;flex-basis:18px}.v18 .station .piece.cutlet{width:22px;flex-basis:22px}.v18 .beam{font-size:8px}.v18 .weight-tag{height:19px;padding:1px 4px;font-size:7px}}
+@media(max-height:700px){.v18 .prop-art,.v18 .tray-prop .tray-art{height:62px}.v18 .pot-art{height:74px}.v18 .stations{height:22%;bottom:calc(27% + 7px)}}
+@media(prefers-reduced-motion:reduce){.v18 *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+
+<style>
+/* V19：器具改用同一套手绘资产；扩大角色与顾客的可读面积。 */
+.app.v19{background-image:url("images/v34-fast/摊位后景.webp");background-position:center center;background-size:cover}
+.v19 .scene{background:transparent}.v19 .scene:after{background:linear-gradient(180deg,#fff9ed12,transparent 50%,#dbe3d025)}
+.v19 .beam{top:26%;border-color:#9b7858;background:linear-gradient(#d9b88e,#c29a70);box-shadow:0 4px 0 #967956,0 7px 10px #64533b38}.v19 .beam-support{top:26%;height:calc(34% + var(--beam));background:repeating-linear-gradient(0deg,#b9956c 0 10px,#e4cfad 10px 13px);border-color:#967754}
+.v19 .customer-area{top:39px;left:5px;right:5px}.v19 .customers{gap:5px}.v19 .customer{height:88px;min-height:88px;grid-template-columns:39px 1fr;grid-template-rows:29px 38px 7px;column-gap:3px;padding:4px 5px;border-radius:15px}.v19 .customer-avatar{width:39px;height:39px;flex-basis:39px;grid-row:1/3;align-self:center}.v19 .customer strong{font-size:9px}.v19 .customer .order{grid-row:2;gap:3px;align-items:center}.v19 .dish-mark{width:27px;height:27px;flex-basis:27px}.v19 .dish-name{font-size:8px;line-height:1.1}.v19 .customer .dish-qty{font-size:11px}.v19 .customer .pat{grid-row:3;height:5px}
+.v19 .actor-row{top:34%;height:140px;left:5%;right:5%}.v19 .actor{width:104px;font-size:10px}.v19 .actor.boss .actor-art{width:98px;height:146px}.v19 .actor.child{width:95px}.v19 .actor.child .actor-art{width:82px;height:96px}.v19 .cradle{width:82px;height:22px;margin-top:-14px}.v19 .crew-note{top:calc(34% + 132px);font-size:9px}
+.v19 .stations{height:29%;bottom:calc(27% + 8px);grid-template-columns:1fr 1.15fr 1fr;gap:2px}.v19 .prop-art,.v19 .pot-art,.v19 .tray-prop .tray-art{width:min(100%,145px);height:94px;margin-bottom:-3px;filter:drop-shadow(0 4px 4px #53432d35)}.v19 .pot-art{width:min(100%,164px);height:103px;margin-bottom:-11px}.v19 .tray-prop .tray-art{height:91px}
+.v19 .prop-art svg,.v19 .prop-image{display:none!important}.v19 .prop-sprite{position:absolute;inset:0;display:block;width:100%;height:100%;background-image:url("images/visual-slice-v2/props/摊位器具三件套_空器具_V1.webp");background-repeat:no-repeat;background-size:300% 100%;filter:drop-shadow(0 2px 2px #604a3150)}.v19 .prop-board{background-position:0 50%}.v19 .prop-pan{background-position:50% 50%}.v19 .prop-tray{background-position:100% 50%}
+.v19 .board-art .raw-box{position:absolute;z-index:3;left:40%;top:53%;transform:translate(-50%,-50%);display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:1px;width:43%;height:38%;pointer-events:none}.v19 .fryer .fry-food{position:absolute;z-index:3;left:50%;top:55%;transform:translate(-50%,-50%);display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px;width:47%;height:33%;pointer-events:none}.v19 .tray-art .tray-food{position:absolute;z-index:3;left:50%;top:49%;transform:translate(-50%,-50%);display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:1px;width:60%;height:39%;pointer-events:none}.v19 .fryer .cooked-food{display:none}.v19 .station .piece{width:23px;height:17px;flex:0 0 23px;border:0;border-radius:0;background-image:url("images/v34-fast/炸鸡图集.webp");background-size:300% 100%;background-repeat:no-repeat;filter:drop-shadow(0 2px 1px #513e2b5c)}.v19 .station .piece.pop{background-position:0 0}.v19 .station .piece.cutlet{width:26px;flex-basis:26px;height:14px;background-position:50% 0}.v19 .station .piece.wing{background-position:100% 0}.v19 .prep-prop .piece{filter:saturate(.55) brightness(1.08) drop-shadow(0 1px 1px #604b3755)}.v19 .fryer .piece,.v19 .tray-prop .piece{filter:saturate(1.13) sepia(.18) drop-shadow(0 2px 1px #604b3755)}
+.v19 .pan-shine{position:absolute;z-index:2;left:25%;right:25%;top:43%;height:4px;border-radius:50%;background:#fff2bf88;filter:blur(2px);opacity:0;transition:opacity .25s,transform .35s}.v19 .fryer.oiled .pan-shine{opacity:.7}.v19 .fryer.cooking .pan-shine{animation:oilShimmer .42s ease-in-out infinite alternate}.v19 .fryer.oil-stale .pan-shine{opacity:.2}.v19 .fryer .bubbles{z-index:4;left:28%;right:28%;top:35%;height:34%;overflow:hidden;border-radius:45%;pointer-events:none}.v19 .fryer .bubble{border:2px solid #ffe9a0;background:#fff0b966;box-shadow:0 0 4px #fff0b8;width:7px;height:7px}.v19 .fryer.cooking .bubble{animation:riseInOil .9s infinite ease-out}.v19 .fryer.cooking .bubble:nth-child(1){left:15%}.v19 .fryer.cooking .bubble:nth-child(2){left:38%}.v19 .fryer.cooking .bubble:nth-child(3){left:62%}.v19 .fryer.cooking .bubble:nth-child(4){left:82%}.v19 .fryer.loading .fry-food{animation:foodDrop .35s ease-in 2}.v19 .fryer.flipping .fry-food .piece{animation:chickenFlip .38s ease-in-out 2}.v19 .prep-prop.cutting .board-art{animation:boardChop .22s ease-in-out 8}.v19 .tray-prop.plating .tray-art{animation:traySet .3s ease-in-out 3}
+.v19 .station-title{font-size:10px;padding:3px 9px}.v19 .station-sub{font-size:9px}.v19 .count{font-size:9px;padding:2px 8px}.v19 .fryer .fry-state{top:-3px;padding:4px 8px;font-size:9px}.v19 .fryer .count{bottom:1px}.v19 .dish-copy{display:flex;flex-direction:column;gap:2px}.v19 .dish-name{font-size:8px;white-space:normal}.v19 .customer .order{overflow:visible;white-space:normal}
+.v19 .food-select .food-name{font-size:8px;line-height:1.05;white-space:normal;text-align:center}.v19 .food-select{background:#fff9ebec}.v19 .food-select.active{background:#f0dfbd;border-color:#aa8762}.v19 .station-title,.v19 .station-sub,.v19 .count{text-shadow:none}
+@media(max-width:360px){.v19 .customer{height:83px;min-height:83px;grid-template-columns:34px 1fr;grid-template-rows:27px 35px 6px;padding:3px}.v19 .customer-avatar{width:34px;height:34px;flex-basis:34px}.v19 .dish-mark{width:23px;height:23px;flex-basis:23px}.v19 .actor-row{top:35%;height:118px}.v19 .actor.boss .actor-art{width:83px;height:123px}.v19 .actor.child .actor-art{width:70px;height:83px}.v19 .actor{width:88px}.v19 .actor.child{width:82px}.v19 .crew-note{top:calc(35% + 108px)}.v19 .stations{height:25%;bottom:calc(27% + 6px)}.v19 .prop-art,.v19 .tray-prop .tray-art{height:76px}.v19 .pot-art{height:85px}.v19 .station .piece{width:18px;height:14px;flex-basis:18px}.v19 .station .piece.cutlet{width:22px;flex-basis:22px}}
+@media(max-height:700px){.v19 .actor-row{top:33%;height:122px}.v19 .actor.boss .actor-art{height:124px;width:86px}.v19 .actor.child .actor-art{height:82px;width:70px}.v19 .stations{height:26%;bottom:calc(27% + 6px)}.v19 .prop-art,.v19 .tray-prop .tray-art{height:76px}.v19 .pot-art{height:86px}}
+@keyframes oilShimmer{to{transform:translateY(2px) scaleX(.92);opacity:.35}}
+</style>
+
+<style>
+/* V20：空间关系重排——客人在前景，老板大幅立于柜台之后，孩子坐在一旁的安全高椅。 */
+.v20.scene,.v20 .scene{overflow:hidden}
+.v20 .customer-area{display:block;top:31px;left:5px;right:5px;z-index:8;min-height:0;padding:0;background:transparent;border:0;box-shadow:none}.v20 .area-title{display:block;margin:0 0 3px 3px;padding:2px 8px;width:max-content;border-radius:9px;background:#fff9ebdf;color:#726349;font-size:10px;font-weight:800}.v20 .customers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow:visible}.v20 .customer{height:96px;min-height:96px;grid-template-columns:48px minmax(0,1fr);grid-template-rows:31px 41px 7px;column-gap:4px;padding:4px 5px;border-radius:14px;background:#fff9edee;border:1px solid #d1bd9d;box-shadow:0 3px 10px #5c4a3030;overflow:visible}.v20 .customer-avatar{grid-column:1;grid-row:1/3;align-self:center;width:48px;height:48px;flex-basis:48px;border-radius:50%;box-shadow:0 2px 4px #5d493330}.v20 .customer strong{grid-column:2;grid-row:1;align-self:end;font-size:10px;text-align:left;color:#5d4b38}.v20 .customer .order{grid-column:2;grid-row:2;display:flex;justify-content:flex-start;align-items:center;gap:4px;min-height:0;overflow:visible}.v20 .customer .dish-mark{width:28px;height:28px;flex-basis:28px}.v20 .customer .dish-copy{display:flex;flex-direction:column;gap:2px}.v20 .customer .dish-name{font-size:8px;line-height:1.05;white-space:normal}.v20 .customer .dish-qty{font-size:11px;line-height:1.1}.v20 .customer .pat{grid-column:1/3;grid-row:3;height:6px;margin:0;background:#e7dbc5;border-radius:9px}.v20 .customer .pat i{background:#d69a72;border-radius:9px}.v20 .customer .timer{display:block;position:absolute;right:4px;bottom:-14px;font-size:8px;color:#fff9ed;text-shadow:0 1px 3px #4a3927}
+.v20 .beam{top:25%;z-index:4}.v20 .beam-support{top:25%;z-index:2;height:calc(34% + var(--beam))}
+.v20 .actor-row{display:block;top:31%;height:260px;left:0;right:0;z-index:2;pointer-events:none}.v20 .actor{position:absolute;bottom:0;transform:translateY(var(--body-sink,0px)) scaleY(var(--body-squash,1));transform-origin:bottom center}.v20 .actor.boss{left:calc(50% - 110px);width:220px;height:270px;font-size:0}.v20 .actor.boss .actor-art{width:220px;height:270px;object-fit:cover;object-position:center 3%;filter:drop-shadow(0 2px 2px #4a392640)}.v20 .actor.boss.working .actor-art{animation:bossWork .38s ease-in-out infinite alternate}.v20 .actor.boss.soothe .actor-art{transform:translateX(12px) rotate(-2deg)}.v20 .actor.child{left:calc(50% + 86px);bottom:53px;width:112px;height:155px;pointer-events:auto;border:0;padding:0;background:transparent;font-size:10px;font-weight:800;color:#66523c;filter:drop-shadow(0 2px 3px #59462d45);z-index:3}.v20 .actor.child .actor-art{position:relative;z-index:2;width:108px;height:128px;object-fit:contain;object-position:center bottom}.v20 .actor.child:not(.crying):not(.being-soothed) .actor-art{animation:babyBreath 2.4s ease-in-out infinite alternate}.v20 .actor.child .cradle{position:relative;z-index:3;height:38px;width:112px;margin:-42px auto 0;border:4px solid #a47a52;border-radius:20px 20px 8px 8px;background:linear-gradient(180deg,#e9d5ae,#c9a578);box-shadow:0 4px 0 #936e49}.v20 .actor.child .cradle:before,.v20 .actor.child .cradle:after{content:"";position:absolute;bottom:-14px;width:7px;height:15px;background:#9b7653;border-radius:0 0 3px 3px}.v20 .actor.child .cradle:before{left:12px}.v20 .actor.child .cradle:after{right:12px}.v20 .actor.child .child-alert{top:21px;right:6px;z-index:5;font-size:14px;border-radius:50%;padding:3px 7px}
+.v20 .counter-edge{top:58%;height:70px;z-index:3;background:linear-gradient(180deg,#e3c598 0 8px,#c89e6b 9px 16px,#b78756 17px 100%);border:0;border-top:4px solid #f2dcb4;box-shadow:0 6px 0 #8f6945,0 9px 14px #49351e40;pointer-events:none}.v20 .counter-label{top:calc(58% + 73px);z-index:4;background:#fff8e7e8;border-radius:10px;padding:3px 8px;font-size:9px}.v20 .mess-pieces{display:none}.v20 .crew-note{top:calc(31% + 190px);z-index:5;font-size:9px}
+.v20 .stations{z-index:7;height:28%;bottom:calc(27% + 7px)}.v20 .station{filter:drop-shadow(0 2px 2px #49351d22)}.v20 .prop-art,.v20 .tray-prop .tray-art{height:85px}.v20 .pot-art{height:92px}.v20 .station-title,.v20 .station-sub,.v20 .count{position:relative;z-index:8}
+.v20.intro-open .overlay{inset:auto 0 16%;height:auto;min-height:0;background:transparent;padding:0 12px;pointer-events:none}.v20.intro-open .dialog{pointer-events:auto;width:min(86%,350px);padding:13px 16px;box-shadow:0 5px 18px #58483130}.v20.intro-open .dialog p{margin:5px 0 10px}.v20.intro-open .dialog h1{font-size:18px;margin-bottom:4px}.v20.intro-open .start{min-height:36px}.v20.result-open .overlay{inset:0;background:#3a3024a8;padding:20px}.v20 .customer.wait .customer-avatar{animation:customerWait 2s ease-in-out infinite alternate}.v20 .customer.wait:nth-child(2) .customer-avatar{animation-delay:.35s}.v20 .customer.wait:nth-child(3) .customer-avatar{animation-delay:.7s}
+@keyframes bossWork{to{transform:translateY(3px) rotate(-1.1deg)}}@keyframes babyBreath{to{transform:translateY(2px) rotate(1deg)}}@keyframes customerWait{to{transform:translateY(-2px) rotate(1deg)}}
+@media(max-width:360px){.v20 .customer-area{top:29px}.v20 .customer{height:90px;min-height:90px;grid-template-columns:39px minmax(0,1fr);grid-template-rows:29px 39px 6px;padding:3px 4px}.v20 .customer-avatar{width:39px;height:39px;flex-basis:39px}.v20 .customer .dish-mark{width:23px;height:23px;flex-basis:23px}.v20 .customer .dish-name{font-size:7px}.v20 .customer .dish-qty{font-size:10px}.v20 .actor-row{top:31%;height:236px}.v20 .actor.boss{left:calc(50% - 97px);width:194px;height:238px}.v20 .actor.boss .actor-art{width:194px;height:238px}.v20 .actor.child{left:calc(50% + 65px);bottom:49px;width:88px;height:132px}.v20 .actor.child .actor-art{width:86px;height:102px}.v20 .actor.child .cradle{width:90px;height:32px;margin-top:-34px}.v20 .crew-note{top:calc(31% + 174px)}.v20 .counter-edge{top:58%;height:60px}.v20 .stations{height:25%;bottom:calc(27% + 6px)}.v20 .prop-art,.v20 .tray-prop .tray-art{height:70px}.v20 .pot-art{height:78px}}
+@media(max-height:700px){.v20 .actor-row{top:30%;height:228px}.v20 .actor.boss{height:234px}.v20 .actor.boss .actor-art{height:234px}.v20 .actor.child{bottom:45px}.v20 .stations{height:25%}.v20 .counter-edge{height:60px}}
+</style>
+
+<style>
+/* V21：移除已弃用炸锅图片节点的脚本引用，恢复开摊渲染与顾客队列。 */
+.app.v21 .customer-avatar{display:block;visibility:visible;opacity:1}.app.v21 .customer-area{visibility:visible;opacity:1}.app.v21 .station{pointer-events:auto}.app.v21 .customer{pointer-events:auto}
+</style>
+
+<style>
+/* V22：说明文字进入各自操作台的固定信息区；情绪与下一步提示由游戏状态驱动。 */
+.v22 .stations{height:29%;bottom:calc(27% + 7px)}
+.v22 .station{position:relative;overflow:visible;min-width:0;height:100%;padding:0 2px;justify-content:flex-end}
+.v22 .station .prop-art,.v22 .station .pot-art,.v22 .station.tray-prop .tray-art{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);height:calc(100% - 48px);min-height:0;width:min(100%,145px);margin:0;z-index:1}
+.v22 .station.fryer .pot-art{width:min(100%,164px)}
+.v22 .station-info{position:absolute;left:1px;right:1px;bottom:0;z-index:9;height:47px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:14px 20px 11px;align-items:center;gap:0 2px;padding:1px 4px;border:1px solid #d0b591;border-radius:9px;background:#fff8e9f2;box-shadow:0 2px 5px #5a45322a;color:#584533;text-shadow:none}
+.v22 .station-info .station-title,.v22 .station-info .station-sub,.v22 .station-info .count,.v22 .station-info .fry-state{position:static;z-index:auto;transform:none;display:block;min-width:0;max-width:100%;width:auto;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;line-height:1.15;white-space:normal;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.v22 .station-info .station-title{grid-column:1;grid-row:1;font-size:10px;font-weight:900}
+.v22 .station-info .count{grid-column:2;grid-row:1;font-size:8px;white-space:nowrap;text-align:right}
+.v22 .station-info .station-sub{grid-column:1/3;grid-row:2;font-size:8px;line-height:1.1;min-height:0;white-space:normal;overflow:visible}
+.v22 .station-info .fry-state{grid-column:1/3;grid-row:3;font-size:8px;font-weight:800;min-height:0;white-space:nowrap}
+.v22 .station-info .station-sub:last-child{grid-row:2/4;align-self:center}
+.v22 .station-info .station-sub:not(:last-child){align-self:center}
+.v22 .station.guided .station-info{border:2px solid #bc7653;background:#fff0d7;box-shadow:0 0 0 3px #f0c49688,0 2px 7px #6d49394a}
+.v22 .station.guided .prop-art{filter:drop-shadow(0 0 7px #efbd72) drop-shadow(0 4px 4px #53432d35)}
+.v22 .actor.child.guided .actor-art{filter:drop-shadow(0 0 10px #f8c77e)}
+.v22[data-cue="oil"] .oil-tool,.v22[data-cue="clean"] [data-action="clean"],.v22[data-cue="loan"] [data-action="loan"],.v22[data-cue="bill"] #quickBill{border:2px solid #bc7653;background:#fff0d7;box-shadow:0 0 0 3px #f0c49688}
+.v22[data-cue="customer"] .customer.pay{border:2px solid #bc7653;box-shadow:0 0 0 3px #f0c49688}
+.v22 .bottom{display:flex;flex-direction:column;gap:3px}
+.v22 .footrow{order:-1;display:block;margin:0 0 1px;padding:5px 9px;border:1px solid #d6b690;border-radius:10px;background:#fff6df;color:#62452f;font-size:10px;line-height:1.2;font-weight:850;min-height:24px}
+.v22 .selection{order:0;margin-bottom:0}.v22 .utility-row{order:1}
+.v22 .footrow .hint-icons{display:none}
+.v22 .actor.boss.working .actor-art{animation:none}
+.v22 .actor.child.crying .actor-art{animation:childNeed .7s ease-in-out infinite alternate}
+@media(max-width:360px){.v22 .stations{height:27%}.v22 .station .prop-art,.v22 .station .pot-art,.v22 .station.tray-prop .tray-art{bottom:46px;height:calc(100% - 46px)}.v22 .station-info{height:45px;padding:1px 3px}.v22 .station-info .station-title{font-size:9px}.v22 .station-info .station-sub,.v22 .station-info .fry-state{font-size:7px}.v22 .station-info .count{font-size:7px}}
+@media(max-height:700px){.v22 .stations{height:27%}.v22 .station-info{height:43px}.v22 .station .prop-art,.v22 .station .pot-art,.v22 .station.tray-prop .tray-art{bottom:44px;height:calc(100% - 44px)}}
+</style>
+
+<style>
+/* V23：三工位只呈现名称、库存和短动作；完整动态信息在全宽说明区显示。 */
+.v23 .stations{height:29%;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.v23 .station{min-width:0;min-height:86px}
+.v23 .station .prop-art,.v23 .station .pot-art,.v23 .station.tray-prop .tray-art{bottom:40px;height:calc(100% - 40px);min-height:44px;width:100%;max-width:145px}
+.v23 .station.fryer .pot-art{max-width:164px}
+.v23 .station-info{height:39px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:17px 19px;padding:1px 5px;border-radius:9px}
+.v23 .station-info .station-title{grid-column:1;grid-row:1;font-size:11px;line-height:1.15;white-space:nowrap}
+.v23 .station-info .count{grid-column:2;grid-row:1;font-size:9px;line-height:1.15;white-space:nowrap}
+.v23 .station-info .station-sub,.v23 .station-info .fry-state{display:none}
+.v23 .station-info .station-step{grid-column:1/3;grid-row:2;display:block;align-self:center;font-size:10px;font-weight:900;line-height:1.15;text-align:center;white-space:nowrap;color:#7b4e36}
+.v23 .station.guided .station-step{color:#9d402e}
+.v23 .station-detail{order:-1;display:block;min-height:23px;padding:4px 8px;border-radius:8px;background:#f5e9d6;color:#64503b;font-size:10px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+.v23 .footrow{font-size:11px;min-height:26px}
+.v23 .selection{margin:0}
+@media(max-width:360px){.v23 .stations{height:27%;gap:2px}.v23 .station-info{height:38px;padding:1px 3px}.v23 .station .prop-art,.v23 .station .pot-art,.v23 .station.tray-prop .tray-art{bottom:39px;height:calc(100% - 39px);min-height:40px}.v23 .station-info .station-title{font-size:10px}.v23 .station-info .count{font-size:8px}.v23 .station-info .station-step{font-size:9px}.v23 .station-detail{font-size:10px}}
+@media(max-height:700px){.v23 .stations{height:26%}.v23 .station-info{height:36px}.v23 .station .prop-art,.v23 .station .pot-art,.v23 .station.tray-prop .tray-art{bottom:37px;height:calc(100% - 37px);min-height:36px}.v23 .station-detail{min-height:20px;padding:2px 6px}}
+</style>
+
+<style>
+/* V24：小屏操作键恒在可见底部；刀独立落向砧板；食物可见地流向锅、陈列盘和顾客。 */
+.v24.app{height:100dvh;min-height:0;max-height:100dvh;overflow:hidden}
+.v24 .scene{min-height:0;overflow:hidden}
+.v24 .bottom{position:absolute;left:0;right:0;bottom:0;z-index:15;display:flex;flex-direction:column;gap:2px;padding:4px 5px calc(8px + var(--safe));background:linear-gradient(0deg,#f5eadbf9 0%,#f4e8d9fa 88%,#f4e8d9ec 100%);box-shadow:0 -3px 12px #59493328}
+.v24 .footrow{order:0;min-height:22px;padding:3px 7px;font-size:10px}
+.v24 .station-detail{order:1;min-height:19px;padding:2px 6px;font-size:9px;line-height:1.2}
+.v24 .selection{order:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;width:100%;max-width:none;margin:0}
+.v24 .food-select{width:100%;height:36px;min-height:36px;padding:2px 4px}
+.v24 .food-glyph{width:28px;height:24px}
+.v24 .utility-row{order:3;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;width:100%;max-width:none;margin:0}
+.v24 .utility{width:100%;min-width:0;height:56px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:1px;border:1px solid #d4bfa4;border-radius:9px;background:#fff6e9e9;box-shadow:0 1px 3px #4d37261c}
+.v24 .utility-image,.v24 .utility-image.square-art{display:block;width:100%;height:34px;max-width:54px;object-fit:contain;padding:0;background:transparent;flex:none}
+.v24 .utility small{position:static;display:block;min-width:0;padding:0 2px;border:0;border-radius:0;background:transparent;color:#624a36;font-size:10px;line-height:15px;font-weight:900;white-space:nowrap}
+.v24 .utility.needs-attention{background:#f7dbca;border:2px solid #a75b49}
+.v24 .stations{bottom:155px;height:25%;min-height:91px}
+.v24 .prop-board{background-image:url('images/visual-slice-v4/props/案板_空板_候选01.webp');background-size:contain;background-position:center;background-repeat:no-repeat}
+.v24 .board-art .raw-box{left:50%;top:60%;width:51%;height:31%;z-index:3}
+.v24 .prep-knife{position:absolute;z-index:5;left:13%;top:15%;width:74%;height:auto;max-height:45%;object-fit:contain;object-position:center;transform-origin:18% 38%;transform:translateY(-5px) rotate(-6deg);pointer-events:none;filter:drop-shadow(0 2px 2px #5a3d2855)}
+.v24 .prep-prop.cutting .board-art{animation:none}
+.v24 .prep-prop.cutting .prep-knife{animation:knifeCutV24 .32s ease-in-out 6}
+@keyframes knifeCutV24{0%,100%{transform:translateY(-5px) rotate(-7deg)}48%{transform:translateY(12px) rotate(7deg)}}
+.serve-flight{position:fixed;z-index:50;width:72px;height:45px;pointer-events:none;filter:drop-shadow(0 3px 3px #53382266)}
+.serve-flight.with-plate{background-image:url('images/visual-slice-v2/props/摊位器具三件套_空器具_V1.webp');background-size:300% 100%;background-position:100% 50%;background-repeat:no-repeat}
+.serve-piece{position:absolute;width:28px;height:22px;background-image:url('images/v34-fast/炸鸡图集.webp');background-size:300% 100%;background-repeat:no-repeat;filter:drop-shadow(0 2px 2px #513d2a66)}
+.serve-piece.pop{background-position:0 0}.serve-piece.cutlet{background-position:50% 0}.serve-piece.wing{background-position:100% 0}
+@media(max-width:360px){.v24 .bottom{padding-inline:3px}.v24 .food-select{height:33px;min-height:33px}.v24 .utility{height:51px;min-height:51px}.v24 .utility-image,.v24 .utility-image.square-art{height:30px}.v24 .utility small{font-size:9px}.v24 .stations{bottom:146px;height:24%}.v24 .station-detail{font-size:8px}}
+@media(max-height:700px){.v24 .bottom{padding-top:2px;gap:1px}.v24 .food-select{height:33px;min-height:33px}.v24 .utility{height:51px;min-height:51px}.v24 .utility-image,.v24 .utility-image.square-art{height:30px}.v24 .stations{bottom:145px;height:24%}.v24 .station-detail{min-height:17px;padding-block:1px}}
+</style>
+
+<style>
+/* V25：收住案板边界，独立完整炸锅；照护时立刻安静，糊锅有明显视觉反馈。 */
+.v25 .prep-prop .board-art{width:90%;max-width:124px;left:48%;overflow:visible}
+.v25 .prop-board{background-size:86% auto;background-position:45% 53%}
+.v25 .prep-prop .prep-knife{left:18%;width:68%;top:16%}
+.v25 .prop-pan{background-image:url('images/visual-slice-v5/props/炸锅_锅柄一体_候选01.webp');background-size:contain;background-position:center;background-repeat:no-repeat}
+.v25 .fryer .pot-art{width:100%;max-width:158px;overflow:visible}
+.v25 .fryer .fry-food{left:45%;top:57%}.v25 .fryer .bubbles{left:19%;right:29%;top:40%;height:31%}
+.v25 .actor.child.being-soothed .actor-art{animation:none!important;filter:none}
+.v25 .fryer.burnt .prop-pan{filter:brightness(.75) saturate(.62)}
+.v25 .fryer.burnt .fry-food .piece{filter:brightness(.45) saturate(.65) drop-shadow(0 2px 1px #31251a77)}
+.v25 .fryer.burnt .station-info{background:#e9d2c1;border:2px solid #9c5742}
+.v25 .fryer.burnt .station-step{color:#973f2b}
+.v25 .fryer.needs-flip .station-info{border:2px solid #b4523e;box-shadow:0 0 0 3px #e99d766b}
+</style>
+
+<style>
+/* V26：开屏先进入人物处境；结束页用具体经历收束，不给人格分数。 */
+.v26 .prop-tray{background-image:url('images/visual-slice-v6/props/陈列盘_独立完整_候选01.webp');background-size:contain;background-position:center;background-repeat:no-repeat}
+.serve-flight.with-plate{background-image:url('images/visual-slice-v6/props/陈列盘_独立完整_候选01.webp');background-size:contain;background-position:center;background-repeat:no-repeat}
+.v26.intro-open .overlay{inset:0;z-index:30;display:flex;padding:0;background:#f3eadf;pointer-events:auto;overflow:hidden}
+.v26.intro-open #intro{width:100%;max-width:none;height:100%;max-height:100%;display:flex;flex-direction:column;padding:0;border:0;border-radius:0;background:#f8f1e7;box-shadow:none;pointer-events:auto;overflow:hidden}
+.v26 .intro-art{position:relative;flex:0 0 43%;min-height:175px;max-height:47%;overflow:hidden;background:linear-gradient(180deg,#fff9e711,#f5e5d052),url('images/v34-fast/摊位后景.webp') center 42%/cover no-repeat}
+.v26 .intro-light{position:absolute;top:13px;left:14px;z-index:3;padding:4px 10px;border-radius:14px;background:#fff8e8dd;color:#725d47;font-size:10px;font-weight:800}
+.v26 .intro-boss{position:absolute;z-index:2;left:18%;bottom:-36%;width:58%;height:112%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 4px 4px #5039203d)}
+.v26 .intro-child{position:absolute;z-index:4;right:7%;bottom:12%;width:25%;height:44%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 3px #50392040)}
+.v26 .intro-counter{position:absolute;z-index:3;left:-3%;right:-3%;bottom:-2px;height:18%;background:linear-gradient(#f4dbb2,#d5af7c 55%,#b98959);border-top:5px solid #ffedc7;box-shadow:0 -3px 8px #4c39242b}
+.v26 .intro-copy{flex:1;min-height:0;display:flex;flex-direction:column;padding:17px 22px calc(14px + var(--safe));overflow-y:auto;color:#574536}
+.v26 .intro-eyebrow,.v26 .end-eyebrow{font-size:11px;font-weight:850;letter-spacing:1px;color:#997359}
+.v26 .intro-copy h1{font-size:31px;line-height:1.1;margin:6px 0 15px;color:#563f34;letter-spacing:2px}
+.v26 .intro-story{font-size:15px;line-height:1.7;margin:0;color:#594b3c}
+.v26 .intro-invite{margin:12px 0 15px;font-size:14px;font-weight:850;color:#805c47}
+.v26 .intro-copy .start{margin-top:auto;min-height:48px;border:0;border-radius:14px;background:#9bac89;color:#fff;font-size:15px;box-shadow:0 3px 0 #71835d}
+.v26 .intro-help{margin-top:12px;font-size:11px;color:#7b6b59}.v26 .intro-help summary{cursor:pointer;text-align:center;list-style:none;text-decoration:underline;text-underline-offset:3px}.v26 .intro-help p{font-size:11px;line-height:1.5;margin:8px 0 0}
+.v26.result-open .overlay{inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:10px;background:#362f2ab3;overflow:hidden}
+.v26.result-open #result{width:100%;max-width:430px;max-height:calc(100dvh - 20px);padding:0;border:0;border-radius:17px;background:#fbf3e8;box-shadow:0 9px 30px #231b1666;overflow-y:auto}
+.v26 .end-art{height:118px;position:relative;overflow:hidden;background:linear-gradient(90deg,#f4e7d0ba,#f5ecdc70),url('images/v34-fast/摊位后景.webp') center 37%/cover no-repeat}
+.v26 .end-art span{position:absolute;left:17px;top:13px;padding:3px 9px;border-radius:12px;background:#fff9e9d8;color:#81684f;font-size:10px;font-weight:800}
+.v26 .end-art img{position:absolute;right:12%;bottom:-94px;width:140px;height:205px;object-fit:contain;filter:drop-shadow(0 2px 3px #4f3e2d4d)}
+.v26 .end-copy{padding:17px 20px calc(18px + var(--safe));color:#544639}
+.v26 .end-copy h2{font-size:23px;line-height:1.25;margin:5px 0 10px;color:#564033}
+.v26 .end-setup,.v26 .end-moment{font-size:12px;line-height:1.65;margin:0 0 9px}
+.v26 .end-moment{color:#77614d}
+.v26 .end-message{margin:14px 0 11px;padding:12px 13px;border-left:3px solid #adbd98;border-radius:0 9px 9px 0;background:#f2efdf;font-size:13px;line-height:1.7;color:#5a5040}
+.v26 .end-message strong{font-weight:900;color:#68785c}
+.v26 .end-question{font-size:11px;color:#8b7562;margin:0 0 13px}
+.v26 .end-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:10px}.v26 .end-facts span{display:flex;flex-direction:column;align-items:center;padding:7px 2px;border-radius:9px;background:#f4e6d3;color:#846b55;font-size:9px}.v26 .end-facts b{font-size:13px;color:#5f4c3a}
+.v26 .end-ledger{font-size:11px;color:#796653;margin-bottom:13px}.v26 .end-ledger summary{cursor:pointer;padding:5px 0;text-decoration:underline;text-underline-offset:2px}.v26 .end-ledger .result-stats{margin:5px 0;padding:8px;border:0;border-radius:8px;background:#f6ecdc;font-size:11px;line-height:1.6}
+.v26 .end-copy .start{min-height:44px;border:0;border-radius:12px;background:#9bac89;color:#fff;box-shadow:0 3px 0 #71835d}
+@media(max-height:650px){.v26 .intro-art{flex-basis:36%;min-height:155px}.v26 .intro-copy{padding-top:11px}.v26 .intro-copy h1{font-size:28px;margin-bottom:9px}.v26 .intro-story{font-size:13px}.v26 .intro-invite{margin:9px 0}.v26 .end-art{height:85px}.v26 .end-copy{padding-top:11px}}
+</style>
+
+<style>
+/* V27：真正的开机页与声音开关，进场先由玩家点亮。 */
+.boot-screen{position:fixed;inset:0;z-index:100;display:flex;justify-content:center;background:#36302d;overflow:hidden}
+.boot-screen.hidden{display:none}
+.boot-frame{width:min(100vw,430px);height:100dvh;min-height:100%;display:flex;flex-direction:column;overflow:hidden;background:#f7efdf;color:#574233;box-shadow:0 0 32px #1e1816a0}
+.boot-picture{position:relative;flex:1;min-height:0;overflow:hidden;background:linear-gradient(180deg,#52465a12 15%,#b47c5b4a 70%,#dbb47e 100%),url('images/v34-fast/摊位后景.webp') center 48%/cover no-repeat}
+.boot-picture:after{content:'';position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(180deg,#f5e0b100,#f5e0b1 90%)}
+.boot-lamp{position:absolute;top:9%;left:44%;width:21%;height:15%;border-radius:50%;background:#ffe7a889;filter:blur(22px)}
+.boot-person{position:absolute;left:10%;bottom:-23%;width:77%;height:89%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 7px 8px #523b3166)}
+.boot-baby{position:absolute;right:3%;bottom:10%;width:33%;height:31%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 4px #523b3155)}
+.boot-content{position:relative;z-index:2;flex:0 0 auto;padding:21px 24px calc(24px + env(safe-area-inset-bottom));text-align:center;background:#f7efdf}
+.boot-kicker{font-size:11px;font-weight:800;letter-spacing:2px;color:#9a826b}.boot-content h1{font-size:31px;letter-spacing:3px;line-height:1.2;margin:7px 0 10px;color:#684d3d}
+.boot-content p{font-size:13px;line-height:1.7;margin:0 0 17px;color:#736052}
+.boot-enter{display:block;width:100%;min-height:50px;border:0;border-radius:13px;background:#98ab83;color:white;font-size:15px;font-weight:900;box-shadow:0 3px 0 #71845d}
+.boot-silent{display:block;margin:12px auto 5px;border:0;background:transparent;color:#7d705f;text-decoration:underline;text-underline-offset:3px;font-size:12px}
+.boot-content small{font-size:10px;color:#9a8b77}
+.v27 .audio-switch{position:absolute;z-index:41;top:8px;right:8px;min-height:30px;padding:2px 8px;border:1px solid #d8c3a6;border-radius:16px;background:#fff7e9ed;color:#705844;font-size:10px;font-weight:900;box-shadow:0 2px 5px #48342525}
+.v27 .audio-switch:active,.boot-enter:active{transform:translateY(2px)}
+.v27 .end-message{animation:endTextV27 .8s ease both}.v27 .end-moment{animation:endTextV27 .6s .15s ease both}
+.v27 .end-replay{display:block;margin:0 0 13px;padding:4px 0;border:0;background:none;color:#6b8060;text-decoration:underline;text-underline-offset:3px;font-size:11px;font-weight:800}
+@keyframes endTextV27{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-height:650px){.boot-picture{min-height:150px}.boot-content{padding-top:13px;padding-bottom:calc(13px + env(safe-area-inset-bottom))}.boot-content h1{font-size:25px}.boot-content p{margin-bottom:10px}.boot-enter{min-height:43px}}
+</style>
+
+<style>
+/* V29：结束画面先留情绪，再让数字退到可展开的角落。 */
+.v29.result-open .overlay{inset:0;padding:0;background:#3d342d;align-items:stretch;justify-content:center}
+.v29.result-open #result{display:flex;flex-direction:column;width:100%;max-width:430px;height:100dvh;max-height:100dvh;border:0;border-radius:0;background:#f8f0e4;box-shadow:none;overflow-y:auto}
+.v29 .end-art{position:relative;flex:0 0 42%;height:auto;min-height:245px;overflow:hidden;background:linear-gradient(180deg,#5e4d5a2e,#d5a78331 65%,#e0b990 100%),url('images/v34-fast/摊位后景.webp') center 42%/cover no-repeat}
+.v29 .end-art:before{content:'';position:absolute;top:13%;left:35%;width:31%;height:26%;border-radius:50%;background:#ffdfa994;filter:blur(32px)}
+.v29 #result.early .end-art{filter:saturate(.82)}
+.v29 .end-art .end-light{position:absolute;z-index:6;left:19px;top:16px;padding:4px 10px;border-radius:12px;background:#fff9e6d8;color:#785f4c;font-size:10px;font-weight:900}
+.v29 .end-art img{position:absolute;z-index:2;object-fit:contain;filter:drop-shadow(0 5px 5px #4631254c)}
+.v29 .end-art .end-boss{left:10%;right:auto;bottom:-35%;width:67%;height:125%}
+.v29 .end-art .end-child{left:auto;right:4%;bottom:10%;width:28%;height:43%;z-index:4}
+.v29 .end-counter{position:absolute;z-index:5;left:-4%;right:-4%;bottom:0;height:16%;border-top:5px solid #f4d9b1;background:linear-gradient(#d9b483,#ab7e55);box-shadow:0 -3px 8px #47311d2e}
+.v29 .end-copy{flex:1;padding:21px 26px calc(24px + env(safe-area-inset-bottom));color:#57483c}
+.v29 .end-eyebrow{font-size:10px;letter-spacing:2px;color:#998372}
+.v29 .end-copy h2{font-size:24px;line-height:1.25;margin:7px 0 17px;color:#674f40}
+.v29 .end-opening{font-size:15px;line-height:1.75;margin:0;color:#645244;animation:endTextV27 .7s .35s both}
+.v29 .end-turn{font-size:13px;line-height:1.6;margin:16px 0 3px;color:#806b59;animation:endTextV27 .7s 1.0s both}
+.v29 .end-quote{font-size:24px;font-weight:900;letter-spacing:1px;line-height:1.45;margin:2px 0 9px;color:#8b6854;animation:endTextV27 .9s 1.5s both}
+.v29 .end-tail{font-size:12px;line-height:1.7;margin:0 0 15px;color:#8c7764;animation:endTextV27 .8s 2.1s both}
+.v29 .end-replay{margin:0 0 10px;font-size:11px;color:#687c64}
+.v29 .end-ledger{margin:0 0 14px;border-top:1px solid #dbc7ad;color:#7b6857}
+.v29 .end-ledger summary{padding:10px 0 5px;font-size:11px;text-decoration:none;list-style:none}
+.v29 .end-ledger summary:after{content:'  ⌄';font-size:12px}
+.v29 .end-ledger[open] summary:after{content:'  ⌃'}
+.v29 .end-ledger .end-question{font-size:11px;line-height:1.5;margin:8px 0 11px}
+.v29 .end-facts{margin:8px 0}
+.v29 .end-copy .start{width:100%;min-height:42px;margin-top:2px;border:1px solid #c7d2b9;border-radius:11px;background:#eaf0df;color:#607154;box-shadow:none;font-size:12px}
+.boot-screen .boot-content h1{font-size:33px}
+.v29.intro-open .intro-copy h1{font-size:28px;letter-spacing:0}
+@media(max-height:700px){.v29 .end-art{flex-basis:35%;min-height:200px}.v29 .end-copy{padding-top:14px}.v29 .end-copy h2{margin-bottom:10px}.v29 .end-quote{font-size:21px}.v29 .end-turn{margin-top:10px}}
+</style>
+
+<style>
+/* V30：三张轻动画片尾画面直接嵌在可玩的游戏结尾。 */
+.v30.result-open .overlay{inset:0;padding:0;background:#1d2234;align-items:stretch;justify-content:center}
+.v30.result-open #result{width:100%;max-width:430px;height:100dvh;max-height:100dvh;padding:0;border:0;border-radius:0;background:#182036;overflow:hidden}
+.v30 .end-film{position:relative;width:100%;height:100%;min-height:0;overflow:hidden;background:#273349;color:#fff9ee}
+.v30 .film-shot{position:absolute;inset:0;opacity:0;overflow:hidden;background:#293348}
+.v30 .film-shot:after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#1b1b27b3)}
+.v30 .film-shot img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.v30 .film-playing .shot-one{animation:filmShotOne 28s linear both}
+.v30 .film-playing .shot-two{animation:filmShotTwo 28s linear both}
+.v30 .film-playing .shot-three{animation:filmShotThree 28s linear both}
+.v30 .film-playing .film-shot img{animation:filmSlowMove 9s ease-out both}
+.v30 .film-playing .shot-two img{animation-delay:9s}
+.v30 .film-playing .shot-three img{animation-delay:19s}
+.v30 .film-done .film-shot{animation:none;opacity:0}
+.v30 .film-done .shot-three{opacity:1}
+.v30 .film-done .film-shot img{animation:none}
+.v30 .film-caption{position:absolute;z-index:2;left:8%;right:8%;bottom:14%;margin:0;font-size:clamp(19px,5.4vw,24px);line-height:1.65;letter-spacing:.03em;text-shadow:0 2px 8px #202331af;opacity:0}
+.v30 .film-playing .shot-one .film-caption{animation:filmCaptionOne 28s linear both}
+.v30 .film-playing .shot-two .film-caption{animation:filmCaptionTwo 28s linear both}
+.v30 .film-playing .shot-three .film-caption{animation:filmCaptionThree 28s linear both}
+.v30 .shot-three .film-caption{top:13%;bottom:auto;text-align:center}
+.v30 .shot-three .film-caption span,.v30 .shot-three .film-caption strong{display:block}
+.v30 .shot-three .film-caption strong{margin-top:9px;font-size:clamp(17px,4.8vw,22px);font-weight:700}
+.v30 .film-done .shot-three .film-caption{animation:none;opacity:1}
+.v30 .film-skip{position:absolute;z-index:8;top:calc(15px + env(safe-area-inset-top));right:16px;padding:7px 11px;border:1px solid #fff6;border-radius:14px;background:#24304077;color:#fff;font-size:11px}
+.v30 .film-done .film-skip{display:none}
+.v30 .film-controls{position:absolute;z-index:7;left:0;right:0;bottom:0;padding:22px 20px calc(19px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#202338ce 24%,#242533f2);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .8s,transform .8s;max-height:43%;overflow:auto}
+.v30 .film-done .film-controls{opacity:1;pointer-events:auto;transform:none}
+.v30 .film-mark{display:block;font-size:10px;letter-spacing:1px;color:#efe2caab;margin-bottom:7px}
+.v30 .film-replay{margin:0 0 8px;padding:4px 0;border:0;background:none;color:#f6ebd3;font-size:12px}
+.v30 .film-controls .end-ledger{border-top:1px solid #ffffff4a;color:#f6ebdc;margin-bottom:9px}
+.v30 .film-controls .end-ledger summary{color:#f6ebdc}
+.v30 .film-controls .result-stats{color:#f6ebdc}
+.v30 .film-controls .start{width:100%;min-height:42px;margin:0;border:1px solid #efdabe9c;border-radius:12px;background:#f8ebdbe6;color:#604b3c;font-size:13px;box-shadow:none}
+@keyframes filmShotOne{0%,29%{opacity:1}36%,100%{opacity:0}}
+@keyframes filmShotTwo{0%,29%{opacity:0}36%,65%{opacity:1}72%,100%{opacity:0}}
+@keyframes filmShotThree{0%,65%{opacity:0}73%,100%{opacity:1}}
+@keyframes filmSlowMove{from{transform:scale(1.055)}to{transform:scale(1)}}
+@keyframes filmCaptionOne{0%,17%{opacity:0}20%,29%{opacity:1}34%,100%{opacity:0}}
+@keyframes filmCaptionTwo{0%,42%{opacity:0}46%,65%{opacity:1}71%,100%{opacity:0}}
+@keyframes filmCaptionThree{0%,75%{opacity:0}80%,100%{opacity:1}}
+@media(max-height:650px){.v30 .film-caption{bottom:11%;font-size:17px}.v30 .shot-three .film-caption{top:10%;font-size:19px}}
+@media(prefers-reduced-motion:reduce){.v30 .film-playing .film-shot img{animation:none}}
+</style>
+
+<style>
+/* V31: concise entrance and more legible end captions. */
+.v31.intro-open .intro-copy h1{font-size:25px;line-height:1.35}
+.v31 .film-caption{font-size:clamp(19px,5.2vw,23px);letter-spacing:0}
+.v31 .film-skip{background:#1c263ba8}
+</style>
+<style>
+.v32 .hud .brand{font-size:clamp(11px,3.2vw,14px);letter-spacing:0}
+.v32.intro-open .intro-eyebrow{font-size:clamp(12px,3.5vw,15px);letter-spacing:0;color:#715945}
+.v32.intro-open .intro-copy h1{font-size:clamp(25px,7vw,31px);line-height:1.24;margin-top:13px}
+.v32 .shot-two .film-caption{font-size:clamp(18px,5vw,23px)}
+</style>
+<style>
+/* V33: the impact, bill, and final images are separate beats. */
+.v33.result-open #result{background:#263044}
+.v33 .end-sequence{position:relative;width:100%;height:100%;overflow:hidden}
+.v33 .end-ledger-screen{position:absolute;inset:0;z-index:5;display:grid;align-items:center;padding:22px 16px calc(22px + env(safe-area-inset-bottom));background:radial-gradient(circle at 52% 8%,#708073 0,#333b46 42%,#252b39 85%);opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+.v33 .ledger-stage .end-ledger-screen{opacity:1;pointer-events:auto}
+.v33 .ledger-paper{width:100%;max-width:390px;max-height:100%;margin:auto;padding:22px 21px 18px;overflow:auto;border-radius:12px;background:#fff8e9;color:#53483f;box-shadow:0 18px 35px #11182575,0 0 0 1px #f3e6cc}
+.v33 .ledger-kicker{margin:0 0 8px;color:#8a7662;font-size:14px;letter-spacing:1px}
+.v33 .ledger-paper h2{margin:0 0 8px;font-size:clamp(24px,7vw,31px);line-height:1.3;color:#503d36}
+.v33 .ledger-question{margin:0 0 17px;font-size:clamp(18px,5.1vw,22px);font-weight:750;line-height:1.5;color:#614b40}
+.v33 .ledger-lines{border-top:1px dashed #baaa91}
+.v33 .ledger-line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #e2d5bf;font-size:clamp(15px,4.3vw,18px);opacity:0;transform:translateY(10px)}
+.v33 .ledger-stage .ledger-line{animation:ledgerReveal .65s ease forwards;animation-delay:calc(.45s + var(--row)*.48s)}
+.v33 .ledger-line strong{font-size:clamp(17px,4.7vw,21px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.v33 .ledger-total{margin-top:4px;padding:13px 0;border-top:2px solid #ab9378;color:#623f38;font-weight:800}
+.v33 .ledger-total strong{font-size:clamp(23px,6vw,28px)}
+.v33 .ledger-small{font-size:14px;color:#746456}.v33 .ledger-small strong{font-size:16px}
+.v33 .ledger-continue{display:block;width:100%;min-height:49px;margin-top:17px;border:0;border-radius:12px;background:#8d9f7b;color:white;font-size:16px;font-weight:800;opacity:0}
+.v33 .ledger-stage .ledger-continue{animation:ledgerReveal .6s 4.8s ease forwards}
+.v33 .film-caption{left:7%;right:7%;bottom:18%;font-size:clamp(25px,6.8vw,31px);font-weight:700;line-height:1.55;letter-spacing:0;text-shadow:0 3px 8px #191921,0 1px 2px #191921}
+.v33 .shot-three .film-caption{top:13%;bottom:auto;padding:10px 4px;font-size:clamp(24px,6.5vw,30px)}
+.v33 .shot-three .film-caption strong{font-size:clamp(25px,6.7vw,31px);line-height:1.5}
+.v33 .film-shot:after{background:linear-gradient(transparent 34%,#101a28ca 100%)}
+.v33 .shot-three:after{background:linear-gradient(#111b2b99,transparent 52%,#121927aa)}
+.v33 .film-sound{display:none;position:absolute;z-index:8;top:calc(15px + env(safe-area-inset-top));left:16px;padding:9px 12px;border:1px solid #fff7;border-radius:15px;background:#273647d9;color:white;font-size:13px}
+.v33 .film-sound.needs-sound{display:block}
+.v33 .film-controls .end-ledger summary,.v33 .film-replay{font-size:16px}
+.v33 .film-controls .result-stats{font-size:15px;line-height:1.7}
+.v33 .film-controls .start{font-size:16px;min-height:48px}
+.v33 .customer strong{font-size:11px}
+.v33 .customer .dish-name{font-size:10px;line-height:1.15}
+.v33 .customer .dish-qty{font-size:13px}
+.v33 .station-title{font-size:11px}
+.v33 .station-step{font-size:11px}
+.v33 .utility small{font-size:11px}
+.v33 .station-detail{font-size:12px}
+.boot-screen .boot-content p{font-size:16px;line-height:1.6}
+@keyframes ledgerReveal{to{opacity:1;transform:none}}
+@media(max-height:700px){.v33 .ledger-paper{padding:15px 18px}.v33 .ledger-line{padding:5px 0}.v33 .ledger-question{margin-bottom:10px}.v33 .film-caption{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.v33 .ledger-stage .ledger-line,.v33 .ledger-stage .ledger-continue{animation-duration:.01ms;animation-delay:0s}.v33 .end-ledger-screen{transition:none}}
+</style>
+<style>
+/* V34: the opening paints first; the game scene is revealed on entrance. */
+body:not(.boot-ready) #appRoot{display:none}
+.v34 .film-caption,.v34 .shot-three .film-caption,.v34 .shot-three .film-caption strong{
+  color:#fff;font-size:clamp(28px,7.8vw,35px);line-height:1.43;font-weight:850;
+  -webkit-text-stroke:.8px #17202a;
+  text-shadow:-2px -2px 0 #17202a,2px -2px 0 #17202a,-2px 2px 0 #17202a,2px 2px 0 #17202a,0 5px 12px #0b101bcc;
+}
+.v34 .film-caption{left:5%;right:5%;bottom:15%;padding:10px 13px;border-radius:13px;background:#141e2bbd}
+.v34 .shot-three .film-caption{top:10%;bottom:auto;background:#141e2bc7}
+.v34 .shot-three .film-caption strong{margin-top:3px}
+.v34 .film-playing .shot-one{animation:v34ShotOne 18s linear both}
+.v34 .film-playing .shot-two{animation:v34ShotTwo 18s linear both}
+.v34 .film-playing .shot-three{animation:v34ShotThree 18s linear both}
+.v34 .film-playing .shot-one .film-caption{animation:v34CaptionOne 18s linear both}
+.v34 .film-playing .shot-two .film-caption{animation:v34CaptionTwo 18s linear both}
+.v34 .film-playing .shot-three .film-caption{animation:v34CaptionThree 18s linear both}
+.v34 .film-playing .film-shot img{animation:filmSlowMove 6s ease-out both}
+.v34 .film-playing .shot-two img{animation-delay:6s}
+.v34 .film-playing .shot-three img{animation-delay:12s}
+@keyframes v34ShotOne{0%,32%{opacity:1}36%,100%{opacity:0}}
+@keyframes v34ShotTwo{0%,32%{opacity:0}36%,65%{opacity:1}70%,100%{opacity:0}}
+@keyframes v34ShotThree{0%,65%{opacity:0}70%,100%{opacity:1}}
+@keyframes v34CaptionOne{0%,30%{opacity:1}35%,100%{opacity:0}}
+@keyframes v34CaptionTwo{0%,34%{opacity:0}37%,65%{opacity:1}69%,100%{opacity:0}}
+@keyframes v34CaptionThree{0%,68%{opacity:0}71%,100%{opacity:1}}
+@media(max-width:360px){.v34 .film-caption,.v34 .shot-three .film-caption,.v34 .shot-three .film-caption strong{font-size:27px}}
+</style>
+<style>
+/* V35: one fixed caption surface stays readable over every image. */
+.v35 .film-shot .film-caption{display:none!important}
+.v35 .film-text{
+  position:absolute;z-index:6;top:calc(6% + env(safe-area-inset-top));left:4%;right:4%;
+  max-height:64%;overflow:auto;padding:16px 18px 10px;border:1px solid #ffffff5c;
+  border-radius:16px;background:#111b2ae8;box-shadow:0 12px 28px #0c111f99,inset 0 1px #ffffff23;
+  color:#fff!important;text-align:center;
+  font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;
+  font-size:clamp(24px,6.4vw,28px);font-weight:700;line-height:1.48;letter-spacing:.015em;
+  -webkit-text-stroke:.55px #1d2937;
+  text-shadow:-1px -1px 0 #1d2937,1px -1px 0 #1d2937,-1px 1px 0 #1d2937,1px 1px 0 #1d2937,0 4px 8px #050a14;
+}
+.v35 .ledger-stage .film-text{visibility:hidden}
+.v35 .film-line{margin:0 0 12px;padding:0;color:#fff!important;font:inherit;animation:v35LineIn .22s ease-out both}
+.v35 .film-line:last-child{margin-bottom:0}
+.v35 .film-playing .shot-one{animation:v35ShotOne 24s linear both}
+.v35 .film-playing .shot-two{animation:v35ShotTwo 24s linear both}
+.v35 .film-playing .shot-three{animation:v35ShotThree 24s linear both}
+.v35 .film-playing .film-shot img{animation:filmSlowMove 8s ease-out both}
+.v35 .film-playing .shot-two img{animation-delay:8s}
+.v35 .film-playing .shot-three img{animation-delay:16s}
+@keyframes v35ShotOne{0%,31%{opacity:1}35%,100%{opacity:0}}
+@keyframes v35ShotTwo{0%,31%{opacity:0}35%,65%{opacity:1}69%,100%{opacity:0}}
+@keyframes v35ShotThree{0%,65%{opacity:0}69%,100%{opacity:1}}
+@keyframes v35LineIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-height:650px){.v35 .film-text{top:calc(4% + env(safe-area-inset-top));max-height:66%;padding:11px 14px;font-size:24px}.v35 .film-line{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.v35 .film-line{animation:none}}
+</style>
+<style>
+/* V36: the food pictures are the controls; station captions are no longer buttons. */
+.v36 .station-step,.v36 .station-sub,.v36 .station-detail,.v36 .footrow{display:none!important}
+.v36 .station-info{height:25px!important;display:flex!important;align-items:center;justify-content:space-between;padding:2px 5px!important;overflow:hidden}
+.v36 .station-info .station-title,.v36 .station-info .count{font-size:10px!important;line-height:1.1;white-space:nowrap}
+.v36 .station .prop-art,.v36 .station .pot-art,.v36 .station .tray-art{bottom:26px!important;height:calc(100% - 27px)!important}
+.v36 .prep-prop .raw-box{pointer-events:none;filter:drop-shadow(0 2px 3px #734d3799)}
+.v36 .prep-prop:not(.cutting) .raw-box:not(:empty){animation:v36FoodPulse 1.2s ease-in-out infinite alternate}
+.v36 .food-select{cursor:pointer}
+.v36 .bottom .footrow{display:flex!important;order:0;align-items:center;gap:6px;min-height:31px;padding:5px 7px;margin-bottom:3px;border:1px solid #d9b995;border-radius:9px;background:#fff7e7f2;box-shadow:0 2px 5px #4b35201f;color:#654832;font-size:11px;line-height:1.2}
+.v36 .bottom #busyText{flex:1;min-width:0;font-weight:800;white-space:normal;overflow-wrap:anywhere}
+.v36 .bottom .counter-label{position:static;z-index:auto;flex:none;max-width:30%;padding:2px 5px;border-radius:8px;background:#f5e2cb;color:#795c47;font-size:9px;line-height:1.2;white-space:normal;text-align:center}
+@keyframes v36FoodPulse{to{filter:drop-shadow(0 0 8px #ffe3a5)}}
+@media(prefers-reduced-motion:reduce){.v36 .prep-prop .raw-box{animation:none!important}}
+</style>
+<style>
+/* 唯一改动：把「空着手 · 安静 / 在哭 · 要抱抱」这行状态字从柜台边缘往上挪，别被操作台压住 */
+.app .crew-note{top:auto!important;bottom:calc(52% + 15px)!important;z-index:8!important}
+</style>
+<style>
+/* V37：四格操作图（一张看完，不翻页） */
+.howto4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0 8px}
+.howto4 span{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 3px;border:1px solid #c8ab8a;border-radius:9px;background:#fff8ecf2;font-size:10px;color:#5c4633;text-align:center;line-height:1.25}
+.howto4 b{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#a9784f;color:#fff;font-size:10px}
+</style>
+<style>
+/* V38：去掉备菜/切菜 —— 案板隐藏，工位只留炸锅和陈列盘 */
+.app .station.prep-prop{display:none!important}
+.app .stations{grid-template-columns:1.05fr 1fr!important}
+</style>
+<style>
+/* V40：人物上方那行改为“下一步该做什么”，放大、加厚 */
+.app .crew-note{font-size:11px!important;font-weight:800!important;padding:4px 11px!important;
+  background:#fff4dcf2!important;border:1px solid #d9c2a0!important;color:#4c3625!important;
+  max-width:92%!important;overflow:hidden;text-overflow:ellipsis}
+.app .crew-note .crew-dot{padding:0 4px!important}
+</style>
+<style>
+/* V43：四条竖条（收入 / 支出 / 满意 / 压力）+ 房梁磁贴全部撤掉 */
+.app .weight-marks{display:none!important}
+.app .beam-title{font-size:0!important;letter-spacing:0!important}
+.app .beam-title:after{content:'生活的重担';font-size:10px;letter-spacing:.28em;color:#7d5a3c}
+.app .vbars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-items:end;margin:6px 2px 2px}
+.app .vbar{display:flex;flex-direction:column;align-items:center;gap:2px}
+.app .vbar .vtrack{position:relative;width:9px;height:38px;border-radius:5px;background:#e6d6c2;overflow:hidden}
+.app .vbar .vtrack i{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:5px;transition:height .35s ease}
+.app .vbar.v-in .vtrack i{background:linear-gradient(#7fb87a,#4f8f52)}
+.app .vbar.v-out .vtrack i{background:linear-gradient(#e6b46a,#c98b32)}
+.app .vbar.v-ok .vtrack i{background:linear-gradient(#7fb2d8,#3f7fae)}
+.app .vbar.v-stress .vtrack i{background:linear-gradient(#e08a7a,#b5462f)}
+.app .vbar b{font-size:9.5px;color:#4c3625;line-height:1.1}
+.app .vbar small{font-size:9px;color:#7a6350;line-height:1.1}
+</style>
+<style>
+.howto3{grid-template-columns:repeat(3,1fr)!important}
+</style>
+<style>
+/* V48：手机小屏上顾客卡太窄——“他要的东西”被挤成三行、“还等几秒”被切掉 */
+.app .customers{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;overflow:visible!important}
+.app .customer{padding:4px 3px 6px!important;gap:1px!important;min-height:88px!important}
+.app .customer .customer-avatar{flex:0 0 28px!important;width:28px!important;height:28px!important}
+.app .customer strong{font-size:10px!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:center!important;grid-column:1/3!important}
+.app .customer .order{font-size:9px!important;line-height:1.1!important;white-space:nowrap!important;min-height:16px!important;gap:2px!important;grid-column:1/3!important;justify-content:center!important}
+.app .customer .dish-mark{flex:0 0 13px!important;width:13px!important;height:13px!important}
+.app .customer .dish-qty{font-size:10px!important}
+.app .customer .timer{display:block!important;position:static!important;grid-column:1/3!important;
+  font-size:8px!important;line-height:1.1!important;text-align:center!important;color:#6b5340!important;
+  text-shadow:none!important;margin-top:1px!important}
+.app .customer .pat{grid-column:1/3!important;margin-top:2px!important;height:4px!important}
+</style>
+<style>
+/* V49：顾客卡彻底改竖排（头像/名字/点的东西/时间条/还等几秒），不再挤在一起 */
+.app .customer{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+  gap:1px!important;padding:5px 4px 6px!important;min-height:0!important;height:auto!important;overflow:hidden!important;
+  grid-template-columns:none!important;grid-template-rows:none!important}
+.app .customer .customer-avatar{width:26px!important;height:26px!important;flex:0 0 26px!important;margin:0!important;align-self:center!important}
+.app .customer strong{display:block!important;width:100%!important;font-size:10px!important;line-height:1.15!important;text-align:center!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;grid-column:auto!important;grid-row:auto!important}
+.app .customer .order{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:3px!important;
+  width:100%!important;min-height:0!important;height:auto!important;font-size:9px!important;line-height:1.1!important;
+  white-space:nowrap!important;overflow:hidden!important;grid-column:auto!important;grid-row:auto!important;padding:0!important}
+.app .customer .dish-copy{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:2px!important;min-width:0!important}
+.app .customer .dish-name{font-size:9px!important;white-space:nowrap!important;color:#5f4a37!important;line-height:1.1!important}
+.app .customer .dish-qty{font-size:10px!important;white-space:nowrap!important;line-height:1.1!important}
+.app .customer .dish-mark{width:13px!important;height:13px!important;flex:0 0 13px!important;border:0!important;border-radius:3px!important}
+.app .customer .pat{width:100%!important;height:4px!important;min-height:4px!important;margin:1px 0 0!important;grid-column:auto!important;grid-row:auto!important}
+.app .customer .timer{position:static!important;display:block!important;width:100%!important;height:auto!important;
+  font-size:8px!important;line-height:1.1!important;text-align:center!important;color:#6b5340!important;text-shadow:none!important;
+  grid-column:auto!important;grid-row:auto!important;margin:0!important}
+.app .customer.pay .order{white-space:normal!important;font-size:8.5px!important;line-height:1.2!important;display:block!important;text-align:center!important}
+</style>
+<style>
+/* V51：绿色提示条原本压在锅和角色身上，挪到房梁上方空白处，不再挡操作 */
+.app .toast{top:26%!important;left:7%!important;right:7%!important;z-index:12!important;
+  font-size:10.5px!important;line-height:1.25!important;padding:6px 9px!important;border-radius:14px!important}
+</style>
+<script>
+window.addEventListener('error',function(e){var t=e.target;
+  if(location.protocol==='file:')return;
+  if(t&&t.tagName==='IMG'&&!t.dataset.retry){t.dataset.retry='1';var u=t.src;setTimeout(function(){t.src=u.split('?')[0]+'?r='+Date.now();},700);}
+},true);
+</script>
+<style>
+.qty-row{display:flex;align-items:center;gap:6px;padding:4px 8px 2px;font-size:10px;color:#6b5340;flex-wrap:wrap}
+.qty-row .qty-label{font-weight:800}
+.qty-btn{width:26px;height:26px;border-radius:9px;border:1px solid #c8ab8a;background:#fff8ec;color:#5c4633;font-size:15px;font-weight:900;line-height:1;display:grid;place-items:center}
+.qty-btn:active{background:#f0dfbd}
+.qty-val{min-width:22px;text-align:center;font-size:14px;font-weight:900;color:#4c3625}
+.qty-row .qty-hint{font-size:9px;color:#8a7460}
+</style>
+<script>var QBATCH=1;</script>
+<style>
+/* V60：份数角标贴在品种按钮右上角，不再掉到按钮下面 */
+.app .food-select{position:relative!important;overflow:visible!important}
+.app .food-select .food-badge{position:absolute!important;top:-6px!important;right:-4px!important;
+  min-width:20px;height:20px;line-height:20px;text-align:center;border-radius:10px;
+  background:#b5462f;color:#fff!important;font-size:12px!important;font-weight:900!important;
+  padding:0 4px;box-shadow:0 1px 4px #00000033}
+</style>
+<style>
+/* V63：账单后播放用户制作的完整竖屏片尾；视频自带字幕与音乐。 */
+.v63 .ending-video{display:block;width:100%;height:100%;object-fit:contain;background:#171d2c}
+.v63 .film-mute{position:absolute;z-index:8;top:calc(15px + env(safe-area-inset-top));left:16px;
+  padding:7px 11px;border:1px solid #fff6;border-radius:14px;background:#243040aa;color:#fff;font-size:12px}
+.v63 .film-done .film-mute{display:none}
+.v63 .film-sound.needs-sound{top:calc(54px + env(safe-area-inset-top));left:16px}
+</style>
+<style>
+/* V64：片尾的小票背面，保留一份轻声的善意。 */
+.v64 .film-controls{max-height:64%}
+.v64 .film-controls .end-ledger{border-top:1px solid #ffffff75}
+.v64 .film-controls .end-ledger summary{cursor:pointer;color:#fff7e9;font-size:15px;line-height:1.5}
+.v64 .film-controls .easter-note{margin:8px 0 12px;padding:15px 16px 12px;border-radius:10px;
+  background:#f6efe3;color:#55483e;box-shadow:0 3px 12px #11182765,inset 0 1px #fff}
+.v64 .easter-note p{margin:0 0 9px;color:#55483e;font-size:15px;line-height:1.75}
+.v64 .easter-note p:last-child{margin-bottom:0}
+.v64 .easter-note .note-signature{padding-top:5px;border-top:1px dashed #cbbda9;
+  color:#89796b;font-size:12px;text-align:right}
+</style>
+<style>
+@keyframes cuePulse{0%,100%{box-shadow:0 0 0 0 #e0a54a00}50%{box-shadow:0 0 0 3px #e0a54a99}}
+.app .cue-now{animation:cuePulse 1.4s ease-in-out infinite;border-color:#c98b32!important}
+</style>
+<style>
+/* V69：指向性箭头 + 提示词跟在箭头旁边 */
+.app .cue-arrow{position:absolute;z-index:26;display:none;align-items:center;gap:6px;pointer-events:none;
+  background:#fff6e2;border:1.5px solid #d29a4e;border-radius:14px;padding:4px 9px;
+  box-shadow:0 3px 10px #4a2c1940;white-space:nowrap}
+.app .cue-arrow b{font-size:11.5px;font-weight:900;color:#7a4a1c;letter-spacing:.02em}
+.app .cue-arrow .cue-arrow-mark{font-size:15px;line-height:1;color:#c98b32;animation:cueBob .9s ease-in-out infinite}
+@keyframes cueBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+</style>
+<style>
+/* V71：只留一处行动提示，箭尖居中对准实际可点击的目标。 */
+.app .cue-arrow{flex-direction:column;justify-content:center;gap:0;min-width:78px;max-width:150px;
+  padding:4px 8px 1px;text-align:center;line-height:1.2}
+.app .cue-arrow b{font-size:12px;white-space:normal}
+.app .cue-arrow .cue-arrow-mark{display:block;width:100%;text-align:center;font-size:18px;line-height:1}
+.app .cue-arrow.is-below{padding:1px 8px 4px}
+.app .cue-arrow.is-below .cue-arrow-mark{order:-1}
+.app .crew-note,.app .bottom .footrow{display:none!important}
+.app .toast{top:2px!important;left:6px!important;right:6px!important;z-index:18!important;
+  padding:5px 9px!important;border:1px solid #d6bd98!important;border-radius:9px!important;
+  background:#fff7e7f2!important;color:#664d37!important;box-shadow:0 2px 7px #4a30232b!important;
+  font-size:10px!important;font-weight:700!important;text-align:left!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.app .vbars{grid-template-columns:repeat(3,minmax(0,.85fr)) minmax(0,1.35fr)}
+.app .vbar:not(.v-stress){opacity:.68}
+.app .vbar.v-stress .vtrack{width:12px;height:48px}
+.app .vbar.v-stress b,.app .vbar.v-stress small{font-size:11px;font-weight:900;color:#864936}
+.app .customer.cue-now,.app .food-select.cue-now,.app .utility.cue-now,.app .station.cue-now,.app .actor.child.cue-now{
+  outline:2px solid #d99945;outline-offset:1px}
+@media(prefers-reduced-motion:reduce){.app .cue-now,.app .cue-arrow .cue-arrow-mark{animation:none!important}}
+</style>
+<style>
+/* V72：孩子直接点人物；杂务区收为四个动作，箭头本身也可点。 */
+.v24 .utility-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.app .cue-arrow{pointer-events:auto;cursor:pointer;touch-action:manipulation}
+.app .cue-arrow:active{transform:translate(-50%,-100%) scale(.96)!important}
+.app .cue-arrow.is-below:active{transform:translate(-50%,0) scale(.96)!important}
+</style>
+<style>
+/* V73：订单只突出品种与份数，倒计时缩成短数字。 */
+.app .customer.wait .order{min-height:39px!important;justify-content:center!important;gap:4px!important}
+.app .customer.wait .dish-mark{width:20px!important;height:20px!important;flex:0 0 20px!important}
+.app .customer.wait .dish-copy{flex-direction:column!important;align-items:flex-start!important;gap:1px!important;overflow:visible!important}
+.app .customer.wait .dish-name{font-size:12px!important;line-height:1.2!important;font-weight:900!important;color:#493629!important}
+.app .customer.wait .dish-qty{font-size:18px!important;line-height:1!important;font-weight:950!important;color:#a35332!important}
+.app .customer.wait .timer{font-size:9px!important;color:#715b48!important}
+.app .customer.pay .order{font-size:13px!important;line-height:1.3!important;font-weight:900!important;color:#694831!important}
+.app .customer.pay .timer{display:none!important}
+@media(max-width:350px){.app .customer.wait .dish-name{font-size:11px!important}.app .customer.wait .dish-qty{font-size:17px!important}}
+</style>
+</head>
+<body>
+<main class="app v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27 v28 v29 v30 v31 v32 v33 v34 v35 v36 v63 v64 intro-open" id="appRoot">
+  <button class="audio-switch" id="soundToggle" type="button" aria-label="关闭声音" title="关闭声音">♪ 声音开</button>
+  <header class="hud">
+    <div class="title"><span class="brand">记忆里的炸鸡店 <small>摊位忙碌中</small></span><b class="clock" id="clock">04:00</b></div>
+    <div class="topline"><span class="cash-chip" aria-label="现金">◉ ¥<i id="money">24</i></span><span class="mini-ledger">欠款 ¥<i id="debt">0</i></span><span class="mini-ledger">少收 ¥<i id="lost">0</i></span><button class="restart-icon" id="restart" aria-label="重新开摊" title="重新开摊">↻</button></div>
+    <div class="vbars" id="vbars" aria-label="收入、支出、满意度、生活压力">
+      <div class="vbar v-in"><div class="vtrack"><i id="barIncome"></i></div><b id="vIncome">¥0</b><small>收入</small></div>
+      <div class="vbar v-out"><div class="vtrack"><i id="barCost"></i></div><b id="vCost">¥0</b><small>支出</small></div>
+      <div class="vbar v-ok"><div class="vtrack"><i id="barMood"></i></div><b id="vMood">100</b><small>满意</small></div>
+      <div class="vbar v-stress"><div class="vtrack"><i id="barStress"></i></div><b id="vStress">30</b><small>压力</small></div>
+      <span class="sr-only" id="pressure">30</span><span class="sr-only" id="pressureStage"></span><span class="sr-only" id="meterFill"></span><span class="sr-only" id="reason"></span>
+    </div>
+    <div class="sr-only stats"><div class="stat"><span>生料 / 熟料</span><b><i id="rawTotal">6</i> / <i id="cookedTotal">0</i></b></div><div class="stat"><span>油质 / 卫生</span><b><i id="oil">100</i>% / <i id="dirt">0</i></b></div></div>
+    <div class="sr-only ledger-read"><span>本班营收 <b>¥<i id="ledgerIncome">0</i></b></span><span>本班成本 <b>¥<i id="ledgerCost">18</i></b></span><span>经营结余 <b id="ledgerNet">−¥18</b></span></div>
+  </header>
+
+  <section class="scene" id="scene" aria-label="炸鸡摊位游戏画面">
+    <div class="scene-label"><span id="phase">开摊 · 看订单</span><span id="activeCount">摊位安静</span></div>
+    <div class="beam-support left" aria-hidden="true"></div><div class="beam-support right" aria-hidden="true"></div>
+    <div class="beam" id="beam"><span class="beam-title" aria-label="生活重担压着的摊棚横梁">生活的重担</span><div class="weight-marks" id="weightMarks" aria-hidden="true"></div></div>
+    <div class="bill-notice hidden" id="billNotice"><div class="bill-list" id="billList"></div></div>
+
+    <section class="customer-area" aria-label="顾客订单"><div class="area-title">顾客与订单</div><div class="customers" id="customers"><div class="empty">开摊后顾客会进来排队</div></div></section>
+    <div class="actor-row"><div class="actor boss" id="bossActor"><img class="actor-art" id="bossFace" data-face="rest" src="images/visual-slice-v1/characters/老板_待机_候选01.webp" alt="">老板</div><button class="actor child" id="childActor" type="button" data-action="soothe" aria-label="点击安抚孩子" title="抱抱孩子"><img class="actor-art" id="childFace" data-face="calm" src="images/visual-slice-v3/characters/孩子_安静表情_候选01.webp" alt=""><span class="child-alert">!</span><div class="cradle"></div>孩子</button></div>
+    <div class="crew-note" id="crewNote" aria-label="人物状态"><b id="workState">空着手</b><span class="crew-dot">·</span><b id="childState">安静</b></div>
+    <div class="counter-edge"></div><div class="mess-pieces" id="messPieces" aria-hidden="true"></div>
+
+    <div class="stations" aria-label="点按台面上的物件进行操作">
+      <button class="station prep-prop" id="prepStation" data-action="load" aria-label="点案板上的食材下锅" title="点食材下锅">
+        <span class="prop-art board-art" aria-hidden="true"><span class="prop-sprite prop-board"></span><span class="food-box raw-box" id="rawPieces"></span><img class="prep-knife" src="images/visual-slice-v4/props/切料刀_独立_候选01.webp" alt=""></span>
+        <span class="station-info"><span class="station-title">案板</span><span class="station-sub">+4</span><span class="count"><b id="rawCount">0</b> 份生料</span><span class="station-step" id="prepStep">点此切料</span></span>
+      </button>
+      <button class="station fryer" id="fryerStation" data-action="fry" aria-label="点炸锅下鸡、翻面或收锅" title="下锅 / 翻面 / 收锅">
+        <span class="prop-art pot-art" aria-hidden="true"><span class="prop-sprite prop-pan"></span><span class="pan-shine" id="oilSurface"></span><span class="food-box fry-food" id="fryPieces"></span><span class="bubbles"><i class="bubble"></i><i class="bubble"></i><i class="bubble"></i><i class="bubble"></i></span></span>
+        <span class="station-info"><span class="station-title">炸锅</span><span class="station-sub" id="fryLabel">下锅 ×2</span><span class="fry-state" id="fryState">锅空着</span><span class="count">熟料 <b id="cookedCount">0</b></span><span class="station-step" id="fryerStep">点此下锅</span></span><span class="food-box cooked-food" id="cookedPieces"></span>
+      </button>
+      <button class="station tray-prop" id="trayStation" data-action="plate" aria-label="点陈列盘摆入炸好的鸡" title="摆盘">
+        <span class="prop-art tray-art" aria-hidden="true"><span class="prop-sprite prop-tray"></span><span class="food-box tray-food" id="trayPieces"></span></span>
+        <span class="station-info"><span class="station-title">陈列盘</span><span class="station-sub" id="trayName">唐扬鸡块</span><span class="count">可取 <b id="trayCount">0</b> 份</span><span class="station-step" id="trayStep">点此摆盘</span></span>
+      </button>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <div class="cue-arrow" id="cueArrow" role="button" tabindex="0" aria-label="操作提示"><b id="cueArrowText">该下锅了</b><span class="cue-arrow-mark">▼</span></div>
+    <footer class="bottom">
+      
+      <div class="selection" aria-label="选择炸鸡品种">
+        <button class="food-select active" data-food="pop" aria-pressed="true" aria-label="点唐扬鸡块下锅" title="唐扬鸡块"><span class="food-glyph pop"></span><b class="food-name">唐扬鸡块</b><small class="food-badge">✓</small></button><button class="food-select" data-food="cutlet" aria-pressed="false" aria-label="点香酥鸡排下锅" title="香酥鸡排"><span class="food-glyph cutlet"></span><b class="food-name">香酥鸡排</b><small class="food-badge">✓</small></button><button class="food-select" data-food="wing" aria-pressed="false" aria-label="点蜜汁鸡翅下锅" title="蜜汁鸡翅"><span class="food-glyph wing"></span><b class="food-name">蜜汁鸡翅</b><small class="food-badge">✓</small></button>
+      </div>
+      <div class="utility-row" aria-label="摊位杂务">
+        <button class="utility oil-tool" id="quickOil" data-action="oil" aria-label="倒油" title="倒油"><img class="utility-image" src="images/ui-icons/v2/倒油.webp" alt=""><small>油</small></button>
+        <button class="utility" id="quickClean" data-action="clean" aria-label="收拾台面" title="收拾台面"><img class="utility-image square-art" src="images/ui-icons/v2/擦台.webp" alt=""><small>擦台</small></button>
+        <button class="utility" data-action="bill" id="quickBill" aria-label="交生活账单" title="交账单"><img class="utility-image" id="billImage" src="images/ui-icons/v2/交房租.webp" alt=""><small>账单</small></button>
+        <button class="utility" id="quickLoan" data-action="loan" aria-label="贷款一百元" title="贷款周转"><img class="utility-image" src="images/ui-icons/v2/借钱.webp" alt=""><small>周转</small></button>
+      </div>
+      <div class="footrow"><span id="busyText">点食材图片下锅</span><span class="counter-label" id="messNote" aria-label="台面状态">台面干净</span></div><div class="station-detail" id="stationDetail" role="status" aria-live="polite">案板 · 切料 +4 · 生料 0 份</div>
+    </footer>
+  </section>
+
+  <div class="overlay" id="overlay"><div class="dialog" id="intro">
+    <div class="intro-art" aria-hidden="true">
+      <span class="intro-light">记忆里的炸鸡店</span>
+      <img class="intro-boss" src="images/visual-slice-v1/characters/老板_待机_候选01.webp" alt="">
+      <img class="intro-child" src="images/visual-slice-v3/characters/孩子_安静表情_候选01.webp" alt="">
+      <div class="intro-counter"></div>
+    </div>
+    <div class="intro-copy">
+      <span class="intro-eyebrow">这样的日子，她过了1年又1年。</span>
+      <h1>你能坚持到第几分钟？</h1>
+      <button class="start" id="start">这一次，你替她开档。</button>
+      <div class="howto4 howto3"><span><b>1</b>点炸鸡·直接下锅</span><span><b>2</b>点炸锅·翻面收锅</span><span><b>3</b>点客人·收钱</span></div>
+      <details class="intro-help"><summary>第一次玩？看看怎么操作</summary><p>看顾客要的品种和份数，先选炸鸡，再点案板备料、炸锅下锅和翻面、陈列盘摆菜。孩子哭了点“抱抱”；账单和台面也需要照看。</p></details>
+    </div>
+  </div><div class="dialog hidden" id="result"></div></div>
+</main>
+<div class="boot-screen" id="bootScreen" role="dialog" aria-label="记忆里的炸鸡店开机画面" aria-modal="true">
+  <div class="boot-frame">
+    <div class="boot-picture" aria-hidden="true">
+      <span class="boot-lamp"></span>
+      <img class="boot-person" src="images/visual-slice-v1/characters/老板_待机_候选01.webp" alt="">
+      <img class="boot-baby" src="images/visual-slice-v3/characters/孩子_安静表情_候选01.webp" alt="">
+    </div>
+    <div class="boot-content">
+      <h1>记忆里的炸鸡店</h1>
+      <p>街角有一盏灯，那是记忆里的炸鸡店。</p>
+      <button id="bootEnter" class="boot-enter" type="button">走近一点 · 开启声音</button>
+      <button id="bootSilent" class="boot-silent" type="button">静音走近</button>
+      <small>声音随时可以关闭。</small>
+    </div>
+  </div>
+</div>
+<svg class="icon-defs" aria-hidden="true" focusable="false"><symbol id="icon-board" viewBox="0 0 120 78"><path d="M14 19Q14 12 23 12H99Q108 12 108 21V59Q108 68 99 68H22Q14 68 14 59Z"/><path d="M22 60H99M48 24l28 27M69 20L46 47M62 15l24 24"/></symbol></svg>
+<script>
+(()=>{
+  'use strict';
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+  const Sound=(()=>{
+    const folder='audio/v27/';
+    const music=new Audio('audio/v34/经营_轻快忙碌_原创循环.mp3'),ending=new Audio('audio/v29/收摊_叙事钢琴.mp3'),opening=new Audio('audio/v31/开篇片尾_清晰版.mp3');
+    const frying=new Audio('audio/v31/油锅滋啦_清晰版.mp3'),child=new Audio('audio/v31/孩子哭_清晰版.mp3'),orderVoice=new Audio('audio/v36/订单来了_女声.mp3');
+    music.loop=true;ending.loop=true;opening.loop=true;frying.loop=true;
+    music.volume=.57;ending.volume=.8;opening.volume=.36;frying.volume=.87;child.volume=.82;orderVoice.volume=1;opening.preload='metadata';music.preload='none';ending.preload='none';frying.preload='none';child.preload='none';orderVoice.preload='none';
+    let enabled=true,phase='boot',ctx=null,cryActive=false,fryActive=false,cryTimer=0,lastStress=0,needsResume=false,orderDucking=false;
+    const safePlay=a=>{if(!enabled)return;const fail=err=>{if(err?.name==='AbortError')return;if(![music,ending,opening,frying,child,orderVoice].includes(a))return;if((a===music&&phase!=='run')||(a===ending&&phase!=='film')||(a===opening&&phase!=='intro')||(a===orderVoice&&phase!=='run'))return;needsResume=true;const b=$('#soundToggle');b.textContent='♪ 点这里开声';b.title='声音没有启动，点这里重试';document.querySelector('#filmSound')?.classList.add('needs-sound');};try{const p=a.play();if(p?.catch)p.catch(fail);}catch(err){fail(err);}};
+    const stop=a=>{a.pause();try{a.currentTime=0;}catch{}};
+    const pauseAll=()=>{[music,ending,opening,frying,child,orderVoice].forEach(a=>a.pause());clearTimeout(cryTimer)};
+    function unlock(){if(!enabled)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume?.();}catch{ctx=null;}}
+    function tone(freq,duration=.055,volume=.035,shape='sine',delay=0){if(!enabled||!ctx)return;const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();o.type=shape;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+duration+.01);}
+    function noise(duration=.2,volume=.16,cutoff=1500,delay=0){
+      if(!enabled||!ctx)return;
+      const len=Math.ceil(ctx.sampleRate*duration),buffer=ctx.createBuffer(1,len,ctx.sampleRate),values=buffer.getChannelData(0);
+      for(let i=0;i<len;i++)values[i]=Math.random()*2-1;
+      const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain(),t=ctx.currentTime+delay;
+      src.buffer=buffer;filter.type='lowpass';filter.frequency.value=cutoff;
+      gain.gain.setValueAtTime(volume,t);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
+      src.connect(filter).connect(gain).connect(ctx.destination);src.start(t);src.stop(t+duration);
+    }
+    function sample(file,volume){if(!enabled)return;const a=new Audio(file.startsWith('audio/')?file:folder+file);a.volume=volume;safePlay(a);a.addEventListener('ended',()=>a.remove(),{once:true});}
+    function fx(kind){
+      if(!enabled)return;
+      if(kind==='cut'){sample('audio/v31/切菜_柔和版.mp3',.82);return;}
+      if(kind==='order'){tone(920,.075,.038);try{orderVoice.currentTime=0;}catch{}safePlay(orderVoice);return;}
+      if(kind==='fryStart'){noise(.13,.11,2800);return;}
+      if(kind==='collapse'){noise(.22,.34,2600);noise(.9,.21,350,.1);tone(105,.75,.18,'triangle',.03);return;}
+      if(kind==='coin'){tone(650,.09,.043);tone(870,.13,.035,'sine',.07);return;}
+      if(kind==='plate'){tone(840,.05,.065,'triangle');tone(540,.13,.045,'sine',.04);return;}
+      if(kind==='flip'){noise(.07,.08,1800);tone(400,.09,.05,'triangle',.04);return;}
+      if(kind==='care'){tone(440,.15,.035);tone(590,.21,.028,'sine',.12);return;}
+      if(kind==='stress'){const now=performance.now();if(now-lastStress<1700)return;lastStress=now;tone(185,.16,.034,'triangle');return;}
+      if(kind==='bill'){tone(760,.13,.055);tone(1010,.17,.045,'sine',.15);tone(760,.13,.04,'sine',.33);return;}
+      if(kind==='error'){tone(230,.07,.025,'triangle');return;}
+      if(kind==='paper'){tone(360,.05,.025,'triangle');tone(290,.04,.015,'triangle',.045);return;}
+      if(kind==='start'){tone(550,.12,.038);tone(740,.17,.03,'sine',.12);return;}
+      if(kind==='endShift'){tone(380,.22,.045);tone(300,.32,.032,'sine',.15);return;}
+      tone(480,.055,.025,'triangle');
+    }
+    function cryOnce(){if(!cryActive||!enabled||phase!=='run')return;try{child.currentTime=0;}catch{}safePlay(child);}
+    child.addEventListener('ended',()=>{if(cryActive&&enabled&&phase==='run')cryTimer=setTimeout(cryOnce,1500)});
+    orderVoice.addEventListener('play',()=>orderDucking=true);orderVoice.addEventListener('pause',()=>orderDucking=false);orderVoice.addEventListener('ended',()=>orderDucking=false);
+    function sync(){
+      if(phase!=='run'||!enabled)return;
+      const tension=S?.pressure>=70?2:S?.pressure>=55?1:0;music.playbackRate=1;music.volume=orderDucking?.22:tension===2?.59:tension===1?.58:.57;
+      const fryingNow=!!S?.frying&&['first','flip','second'].includes(S.frying.phase);
+      if(fryingNow!==fryActive){fryActive=fryingNow;if(fryActive)safePlay(frying);else stop(frying);}
+      const cryingNow=!!S?.cry;
+      if(cryingNow!==cryActive){cryActive=cryingNow;clearTimeout(cryTimer);if(cryActive)cryOnce();else stop(child);}
+    }
+    function setPhase(next){phase=next;pauseAll();fryActive=false;cryActive=false;stop(frying);stop(child);
+      if(next==='film'){stop(music);stop(opening);try{ending.currentTime=0;}catch{}safePlay(ending);}
+      else if(next==='intro'){stop(music);stop(ending);try{opening.currentTime=0;}catch{}safePlay(opening);}else if(next==='run'){stop(ending);stop(opening);safePlay(music);}else if(next==='ledger'){stop(music);stop(ending);stop(opening);}
+    }
+    function toggle(){const button=$('#soundToggle');if(needsResume){needsResume=false;enabled=true;unlock();button.textContent='♪ 声音开';button.title='关闭声音';button.setAttribute('aria-label','关闭声音');if(phase==='film')safePlay(ending);if(phase==='intro')safePlay(opening);if(phase==='run'){safePlay(music);sync();}return;}enabled=!enabled;button.textContent=enabled?'♪ 声音开':'♪ 已静音';button.setAttribute('aria-label',enabled?'关闭声音':'打开声音');button.title=enabled?'关闭声音':'打开声音';if(!enabled)pauseAll();else{unlock();if(phase==='film')safePlay(ending);if(phase==='intro')safePlay(opening);if(phase==='run'){safePlay(music);sync();}fx('tap');}}
+    function silent(){enabled=false;$('#soundToggle').textContent='♪ 已静音';$('#soundToggle').setAttribute('aria-label','打开声音');$('#soundToggle').title='打开声音';pauseAll();}
+    function prime(){
+      if(!enabled)return;
+      [ending,frying,child,orderVoice].forEach(a=>{
+        a.muted=true;
+        try{const p=a.play();if(p?.then)p.then(()=>{a.pause();a.currentTime=0;a.muted=false;}).catch(()=>{a.muted=false;});}
+        catch{a.muted=false;}
+      });
+    }
+    function replayEnd(){if(!enabled){enabled=true;$('#soundToggle').textContent='♪ 声音开';$('#soundToggle').setAttribute('aria-label','关闭声音');unlock();}stop(ending);phase='film';safePlay(ending);}
+    return {unlock,prime,fx,sync,setPhase,toggle,silent,replayEnd,isEnabled:()=>enabled};
+  })();
+  const DURATION=240, MAX_PRESSURE=88, PRICE=3, RAW_COST=1, DEBT_RATE=.4, NAMES={pop:'唐扬鸡块',cutlet:'香酥鸡排',wing:'蜜汁鸡翅'};
+  const bills=[{at:80,title:'摊位房租',amount:20,due:25},{at:88,title:'水电杂费',amount:15,due:25},{at:145,title:'进货尾款',amount:28,due:25}];
+  const waves=[[0,'普通客'],[18,'赶时间客'],[36,'挑选客'],[52,'普通客'],[40,'大胃王'],[50,'赶时间客'],[60,'普通客'],[68,'挑选客'],[76,'赶时间客'],[84,'普通客'],[92,'大胃王'],[100,'小偷'],[108,'普通客'],[116,'赶时间客'],[124,'挑选客'],[134,'普通客'],[146,'大胃王'],[160,'普通客'],[176,'赶时间客'],[194,'小偷'],[210,'挑选客'],[226,'普通客']];
+  const specs={'普通客':{want:2,patience:30},'大胃王':{want:4,patience:34},'挑选客':{want:1,patience:26},'赶时间客':{want:2,patience:25},'小偷':{want:1,patience:10}};
+  let S,raf=0,last=0,wdTimer=0,lastFrame=0,saveTimer=0,SAVEKEY='fjRun2026',toastTimer=0,endFilmTimer=0,ledgerTimer=0,filmCopyTimers=[];
+  function clearFilmCopy(){filmCopyTimers.forEach(clearTimeout);filmCopyTimers=[];}
+  function fresh(){return {mode:'idle',t:0,money:24,debt:0,debtPressure:0,lost:0,revenue:0,materialCost:6,oilCost:12,billCost:0,oil:100,dirt:0,pressure:30,weights:[],lastReason:'这班刚开始。',selected:'pop',raw:{pop:2,cutlet:2,wing:2},cooked:{pop:0,cutlet:0,wing:0},trays:{pop:0,cutlet:0,wing:0},frying:null,busy:0,busyTotal:0,busyLabel:'',busyAction:'',queued:null,customers:[],pending:[],wave:0,nextId:1,foodTurn:0,cry:false,cryPressureElapsed:0,cryIndex:0,childNeeds:[],soothedCount:0,burntCount:0,closed:false,bills:[],nextBill:0};}
+  function say(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),1600);}
+  function fmt(t){const n=Math.max(0,Math.ceil(t));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
+  function pressure(n,why,kind='order'){if(S.mode!=='run')return;if(n>=4)Sound.fx('stress');const before=S.pressure;if(n>0&&kind!=='debt')S.weights.push(kind);renderWeightMarks();S.pressure=Math.max(0,Math.min(MAX_PRESSURE,S.pressure+n));S.lastReason=why;const warning=before<70&&S.pressure>=70?' · 快断了':'';say(`${n>0?`压力 +${n}`:`压力 ${n}`}${warning}`);renderPressure();if(S.pressure>=MAX_PRESSURE){S.mode='collapse';cancelAnimationFrame(raf);Sound.setPhase('ledger');Sound.fx('collapse');$('#scene').classList.add('collapsing');S.collapseTimer=setTimeout(()=>finish(true),920);}}
+  function addLost(n){if(n>0)S.lost+=n;}
+  function live(){return S.customers.filter(c=>!['done','gone'].includes(c.state));}
+  function start(){clearTimeout(endFilmTimer);clearTimeout(ledgerTimer);clearFilmCopy();Sound.unlock();Sound.setPhase('run');Sound.fx('start');cancelAnimationFrame(raf);if(S?.collapseTimer)clearTimeout(S.collapseTimer);S=fresh();try{localStorage.removeItem(SAVEKEY);}catch(e){}$('#scene').classList.remove('collapsing','strained','critical');$('#appRoot').classList.remove('intro-open','result-open');$('#overlay').classList.add('hidden');$('#intro').classList.add('hidden');$('#result').classList.add('hidden');S.mode='run';renderWeightMarks();last=performance.now();lastFrame=last;render();raf=requestAnimationFrame(loop);watchdog();}
+  function finish(early=false){
+    clearInterval(wdTimer);clearInterval(saveTimer);try{localStorage.removeItem(SAVEKEY);}catch(e){}
+    if(!['run','collapse'].includes(S.mode))return;
+    S.mode='end';cancelAnimationFrame(raf);Sound.setPhase('ledger');if(!early)Sound.fx('endShift');
+    $('#appRoot').classList.add('result-open');$('#overlay').classList.remove('hidden');
+    const r=$('#result'),cost=S.materialCost+S.oilCost+S.billCost,net=S.revenue-cost;
+    const time=fmt(Math.min(DURATION,Math.floor(S.t))),unpaid=S.bills.filter(b=>!b.paid).reduce((sum,b)=>sum+b.amount,0);
+    r.classList.remove('hidden','film-done','film-playing');r.classList.add('ledger-stage');
+    r.innerHTML=`<div class="end-sequence">
+      <section class="end-ledger-screen" aria-label="今晚的总结账单">
+        <div class="ledger-paper">
+          <p class="ledger-kicker">记忆里的炸鸡店</p>
+          <h2>${early?'这一班，停在了 '+time:'四分钟过去了'}</h2>
+          <p class="ledger-question">看看账单，今晚你挣了多少？</p>
+          <div class="ledger-lines">
+            <div class="ledger-line" style="--row:0"><span>撑过的时间</span><strong>${time} / 04:00</strong></div>
+            <div class="ledger-line" style="--row:1"><span>今晚营收</span><strong>¥${Math.floor(S.revenue)}</strong></div>
+            <div class="ledger-line" style="--row:2"><span>鸡肉和油料</span><strong>−¥${Math.floor(S.materialCost+S.oilCost)}</strong></div>
+            <div class="ledger-line" style="--row:3"><span>房租水电等</span><strong>−¥${Math.floor(S.billCost)}</strong></div>
+            <div class="ledger-line ledger-total" style="--row:4"><span>经营结余</span><strong>${net<0?'−':''}¥${Math.abs(Math.floor(net))}</strong></div>
+            <div class="ledger-line ledger-small" style="--row:5"><span>还有贷款</span><strong>¥${moneyText(S.debt)}</strong></div>
+            <div class="ledger-line ledger-small" style="--row:6"><span>未交账单</span><strong>¥${unpaid}</strong></div>
+          </div>
+          <button type="button" class="ledger-continue" id="enterEndFilm">继续看她的夜晚</button>
+        </div>
+      </section>
+      <div class="end-film" id="endFilm" aria-label="夜里，她背着睡着的孩子收摊">
+        <video class="ending-video" id="endingVideo" src="片尾短片/10月21日_配字版_1年又1年_小.mp4" preload="auto" playsinline webkit-playsinline controls aria-label="记忆里的炸鸡店片尾短片"></video>
+        <button type="button" class="film-mute" id="filmMute" aria-label="切换片尾声音">♪ 声音开</button>
+        <button type="button" class="film-sound" id="filmSound">点这里播放片尾</button>
+        <button type="button" class="film-skip" id="skipEndFilm" aria-label="跳过片尾画面">跳过</button>
+        <div class="film-controls"><span class="film-mark">记忆里的炸鸡店</span>
+          <button type="button" class="film-replay" id="replayEndFilm">↺ 再看一遍</button>
+          <details class="end-ledger"><summary>哎，小票背面，好像有字：</summary>
+            <div class="easter-note" role="note" aria-label="给陌生人和自己的话">
+              <p>招待不周，请多见谅！</p>
+              <p>很多不周全，都有难以言说的无奈。</p>
+              <p>如果你也正在经历，请放过自己，理解自己。晚安～</p>
+            </div>
+          </details><button class="start" id="again">再试一次</button>
+        </div>
+      </div>
+    </div>`;
+    const video=$('#endingVideo'),mute=$('#filmMute'),retry=$('#filmSound');
+    const syncMute=()=>{mute.textContent=video.muted?'♪ 打开声音':'♪ 声音开';mute.setAttribute('aria-label',video.muted?'打开片尾声音':'关闭片尾声音');};
+    const playFilm=()=>{
+      retry.classList.remove('needs-sound');
+      const playing=video.play();
+      if(playing?.catch)playing.catch(()=>{retry.textContent='点这里播放片尾';retry.classList.add('needs-sound');});
+    };
+    const endFilm=()=>{video.pause();r.classList.remove('film-playing');r.classList.add('film-done');retry.classList.remove('needs-sound');};
+    const beginFilm=()=>{
+      if(!r.classList.contains('ledger-stage'))return;
+      clearTimeout(ledgerTimer);Sound.setPhase('ledger');
+      video.muted=!Sound.isEnabled();syncMute();
+      r.classList.remove('ledger-stage','film-done');r.classList.add('film-playing');
+      playFilm();
+    };
+    const replayFilm=()=>{
+      Sound.setPhase('ledger');video.currentTime=0;
+      r.classList.remove('film-done');r.classList.add('film-playing');
+      playFilm();
+    };
+    video.addEventListener('ended',endFilm);
+    video.addEventListener('error',()=>{retry.textContent='视频暂时无法播放，点这里重试';retry.classList.add('needs-sound');});
+    video.addEventListener('waiting',()=>{retry.textContent='片尾正在加载，点这里重试';retry.classList.add('needs-sound');});
+    video.addEventListener('playing',()=>retry.classList.remove('needs-sound'));
+    $('#enterEndFilm').onclick=beginFilm;
+    mute.onclick=()=>{video.muted=!video.muted;syncMute();};
+    retry.onclick=playFilm;
+    $('#skipEndFilm').onclick=endFilm;
+    $('#replayEndFilm').onclick=replayFilm;
+    $('#again').onclick=start;
+    ledgerTimer=0;/* V41：不再 8 秒自动跳走，账单停在这里，等玩家自己点 */
+  }
+  function spawn(name){const sp=specs[name],food=['pop','cutlet','wing'][S.foodTurn++%3];const first=(S.nextId===1);S.customers.push({id:S.nextId++,name,want:first?1:sp.want,patience:first?45:sp.patience,max:first?45:sp.patience,food,state:name==='小偷'?'thief':'wait',unhappy:false,amount:0,age:0,reason:'',warned:false});if(name!=='小偷')Sound.fx('order');}
+  function enqueue(){while(S.wave<waves.length&&waves[S.wave][0]<=S.t){S.pending.push(waves[S.wave++][1]);}while(S.pending.length&&live().length<3)spawn(S.pending.shift());}
+  function occupy(sec,label,action){S.busy=sec;S.busyTotal=sec;S.busyLabel=label;S.busyAction=action;$('#workState').textContent=label;}
+  function markUnhappy(c,why){if(c.unhappy||c.state!=='wait')return;if((c.age||0)<6)return;c.unhappy=true;c.reason=why;pressure(2,`${c.name}开始不满意：${why}`,'order');}
+  function leave(c,why){if(c.state==='done'||c.state==='gone')return;c.state='gone';addLost(Math.max(0,c.want)*PRICE);pressure(4,`${c.name}等不到离开，少收¥${c.want*PRICE}：${why}`,'order');}
+  function debtBand(){return Math.ceil(S.debt/20);}
+  function syncDebtPressure(why){const next=debtBand(),delta=next-S.debtPressure;if(!delta)return;S.debtPressure=next;pressure(delta,why,'debt');}
+  function moneyText(n){return Number(n).toFixed(1).replace(/\.0$/,'');}
+  function collect(c){if(c.state!=='pay')return;Sound.fx('coin');if(S.busy>0){say('老板手上还有事，等这一步做完。');return;}const gross=c.amount*PRICE,repay=Math.min(S.debt,Math.round(gross*DEBT_RATE*10)/10),cash=gross-repay;S.revenue+=gross;S.money+=cash;S.debt=Math.max(0,Math.round((S.debt-repay)*10)/10);if(repay)syncDebtPressure(`收到货款后自动抵债 ¥${moneyText(repay)}，欠款还剩¥${moneyText(S.debt)}`);pressure(-c.amount*(c.unhappy?.35:.9),`本单收款¥${moneyText(gross)}，鸡肉成本¥${c.amount*RAW_COST}，商品毛利¥${gross-c.amount*RAW_COST}`);c.state='done';occupy(.7,'收款','pay');say(`收款 ¥${moneyText(gross)} · 自动抵债 ¥${moneyText(repay)} · 现金增加 ¥${moneyText(cash)}`);render();}
+  function payBill(id){if(S.mode!=='run')return;Sound.fx('paper');const bill=S.bills.find(b=>b.id===id&&!b.paid);if(!bill)return;if(S.busy>0){say('老板手上还有事，等这一步做完。');return;}if(S.money<bill.amount){say(`还差¥${Math.ceil(bill.amount-S.money)}交${bill.title}；需要继续经营或贷款周转。`);return;}S.money-=bill.amount;bill.paid=true;occupy(1.2,'交账单','bill');pressure(-2,`${bill.title}¥${bill.amount}交上了，稍微松口气`,'bill');render();}
+  function updateBills(){while(S.nextBill<bills.length&&S.t>=bills[S.nextBill].at){const bill={...bills[S.nextBill++],id:S.nextBill,paid:false,overdue:false};S.bills.push(bill);S.billCost+=bill.amount;Sound.fx('bill');pressure(2,`${bill.title}¥${bill.amount}到期前要交`,'bill');if(S.mode!=='run')return;}for(const bill of S.bills){if(!bill.paid&&!bill.overdue&&S.t>=bill.at+bill.due){bill.overdue=true;pressure(9,`${bill.title}¥${bill.amount}逾期，催缴单压在摊棚上`,'bill');if(S.mode!=='run')return;}}}
+  function action(a){if(S.mode!=='run')return;Sound.fx('tap');if(S.busy>0){S.queued=a;say('记下了，等手上这一步。');return;}const f=S.selected,fail=m=>{Sound.fx('error');say(m);};
+    if(a==='cut'){if(S.raw[f]>=10)return fail('这款生料已经备满。');if(S.money<4)return fail('现金不够切备鸡料；可以贷款周转。');S.money-=4;S.materialCost+=4;S.raw[f]+=4;occupy(2.1,'切鸡备料','cut');Sound.fx('cut');say(`${NAMES[f]}正在案板上切；切好点案板上的食材下锅。`);render();return;}
+    if(a==='fry'){
+      if(S.frying){if(S.frying.phase==='burnt'){S.frying=null;occupy(.9,'清理糊锅','burnt');Sound.fx('paper');say('这锅已经糊了，倒掉清锅，才能再下下一批。');render();return;}if(S.frying.phase==='first'&&S.frying.food===f&&(S.frying.qty||2)<6){const add=Math.min(QBATCH,6-(S.frying.qty||2));if(S.raw[f]<add){if(S.money<4)return fail('现金不够进货；可以点周转。');S.money-=4;S.materialCost+=4;S.raw[f]+=4;}S.raw[f]-=add;S.frying.qty=(S.frying.qty||2)+add;S.frying.left+=0.6;S.oil=Math.max(0,S.oil-4);occupy(.6,'加料下锅','load');Sound.fx('fryStart');say(`${NAMES[f]}锅里现在 ${S.frying.qty} 份。`);render();return;}if(S.frying.phase==='flip'){S.frying.phase='second';S.frying.left=2.0;occupy(.4,'翻面','flip');Sound.fx('flip');say(`${NAMES[S.frying.food]}翻面了；这会儿可以处理其他事情。`);render();return;}if(!S.frying.ready)return fail(`锅里还在炸，约 ${S.frying.left.toFixed(1)} 秒后看锅。`);const batch=S.frying;S.frying=null;const bq=batch.qty||2;const room=Math.max(0,8-S.trays[batch.food]);const mv=Math.min(bq,room);S.trays[batch.food]+=mv;S.cooked[batch.food]+=(bq-mv);occupy(.5,'收取熟鸡','collect');Sound.fx('plate');flyFood($('#fryerStation .pot-art'),$('#trayStation .tray-art'),batch.food,mv,false);say(mv>=bq?`${NAMES[batch.food]} ${mv} 份炸好了，直接上盘。`:`${NAMES[batch.food]}炸好了，盘子满了，先放在锅里。`);render();return;}
+      if(S.oil<=15){return fail('油质太差，先点油桶倒油。');}
+      const need=QBATCH;while(S.raw[f]<need){if(S.money<4){return fail('现金不够进货；可以点周转。');}S.money-=4;S.materialCost+=4;S.raw[f]+=4;}
+      flyFood($('#fryerStation .pot-art'),$('#fryerStation .pot-art'),f,need,false);S.raw[f]-=need;S.frying={food:f,phase:'first',left:2.1+0.25*(need-2),ready:false,qty:need};S.oil=Math.max(0,S.oil-4*need);occupy(1.4+0.3*need,'取料下锅','load');Sound.fx('fryStart');say(need>1?`${NAMES[f]} 下锅 ${need} 份。`:`${NAMES[f]} 下锅，锅里 ${S.frying.qty||need} 份。`);render();return;
+    }
+    if(a==='load'){
+      if(S.frying)return fail(S.frying.phase==='burnt'?'先点炸锅清掉糊鸡。':'先处理锅里的鸡。');
+      if(S.raw[f]<2)return fail(`先点${NAMES[f]}图标切料。`);
+      if(S.oil<=15)return fail('油质太差，先点油桶倒油。');
+      flyFood($('#fryerStation .pot-art'),$('#fryerStation .pot-art'),f,2,false);S.raw[f]-=2;S.frying={food:f,phase:'first',left:2.1,ready:false,qty:2};S.oil=Math.max(0,S.oil-8);occupy(.65,'下锅','load');Sound.fx('fryStart');say(`${NAMES[f]} ×2份下锅了。`);render();return;
+    }
+    if(a==='plate'){if(S.cooked[f]<=0)return fail(`没有炸好的${NAMES[f]}，先收锅。`);if(S.trays[f]>=8)return fail('对应陈列盘已满。');const n=Math.min(2,S.cooked[f],8-S.trays[f]);flyFood($('#fryerStation .pot-art'),$('#trayStation .tray-art'),f,n,false);S.cooked[f]-=n;S.trays[f]+=n;occupy(1.1,'摆盘上台','plate');Sound.fx('plate');say(`${NAMES[f]}熟料 → 陈列盘，+${n}份。`);render();return;}
+    if(a==='oil'){if(S.oil>55)return fail('油还够用，现在换会白白占手。');if(S.money<12)return fail('现金不够换油，可以贷款。');S.money-=12;S.oilCost+=12;S.oil=100;occupy(2.4,'倒油','oil');Sound.fx('plate');flyOil($('.oil-tool'),$('#oilSurface'));say('倒油完成：现金支出 ¥12。');return;}
+    if(a==='clean'){if(S.dirt<=0)return fail('台面已经干净。');S.dirt=0;occupy(1.8,'收拾台面','clean');Sound.fx('paper');pressure(-1,'收起餐盘、擦掉油渍，台面能继续出餐了','bill');render();return;}
+    if(a==='soothe'){if(!S.cry)return fail('孩子现在很安静。');occupy(2.5,'抱孩子','soothe');Sound.fx('care');S.cry=false;S.childNeeds=[];S.cryPressureElapsed=0;S.soothedCount++;S.lastReason='孩子被安抚下来了';$('#childActor').classList.remove('crying');say('孩子慢慢安静下来。');render();return;}
+    if(a==='bill'){const bill=S.bills.find(b=>!b.paid);if(!bill)return fail('当前没有待交的账单。');payBill(bill.id);return;}
+    if(a==='loan'){const shortBill=S.bills.some(b=>!b.paid&&S.money<b.amount);if(S.money>=12&&!shortBill)return fail('手头现金暂时够用，不需要现在贷款。');S.money+=100;S.debt+=100;occupy(1.5,'贷款周转','loan');Sound.fx('paper');syncDebtPressure('现金周转不开，借了¥100；欠款会随收款自动抵扣');say('借到 ¥100；后续货款的40%会自动抵债。');return;}
+  }
+  function resolveOrders(){for(const c of S.customers){if(c.state!=='wait')continue;if(S.mode!=='run')return;const n=S.trays[c.food]||0;if(n>=c.want&&c.age>=1.1){take(c,c.want);continue;}if(c.patience<=c.max*.25&&n>0)take(c,Math.min(c.want,n));}}
+  function take(c,n){if(n<=0)return;flyFood($('#trayStation .tray-art'),document.querySelector(`[data-person="${c.id}"]`),c.food,n,true);c.amount=n;S.trays[c.food]=Math.max(0,S.trays[c.food]-n);S.dirt=Math.min(5,S.dirt+1);if(n<c.want){addLost((c.want-n)*PRICE);markUnhappy(c,`只拿到${n}/${c.want}份，还差${c.want-n}份`);}if(S.mode==='run'){c.state='pay';c.age=0;say(n<c.want?`${c.name}只取走 ${n}/${c.want}份，缺 ${c.want-n}份；仍可收回已取部分的货款。`:`${c.name}取走 ${NAMES[c.food]} ×${n}份；请收款。`);}}
+  function startCry(){S.cry=true;Sound.fx('stress');Sound.sync();S.cryIndex++;S.childNeeds.push({at:S.t,left:false,tilted:false});$('#childActor').classList.add('crying');say(S.childNeeds.length===1?'孩子哭了。要不要先抱抱他？':'孩子又需要照看了；棚架上的压力还在继续。');}
+  function update(dt){if(S.mode!=='run')return;S.t+=dt;S.busy=Math.max(0,S.busy-dt);if(S.busy<=0&&S.busyAction){if(S.busyAction==='soothe'&&S.cry){S.cry=false;S.childNeeds=[];S.cryPressureElapsed=0;$('#childActor').classList.remove('crying');S.lastReason='孩子被安抚下来了';say('孩子慢慢安静下来。');}S.busyAction='';}
+    if(S.queued&&S.mode==='run'){const q=S.queued;S.queued=null;action(q);if(S.mode!=='run')return;}
+    if(S.frying&&(S.frying.phase==='first'||S.frying.phase==='second')){S.frying.left-=dt;if(S.frying.left<=0){S.frying.left=0;if(S.frying.phase==='first'){S.frying.phase='flip';S.frying.left=3.0;say(`${NAMES[S.frying.food]}该翻面了，3 秒内点炸锅，慢了会糊锅。`);}else{S.frying.phase='ready';S.frying.ready=true;S.dirt=Math.min(5,S.dirt+1);say(S.dirt>=4?'油渍和餐盘堆满了，先收拾台面。':`${NAMES[S.frying.food]}炸好了，可以收锅。`);}}}
+    if(S.frying?.phase==='flip'){
+      S.frying.left=Math.max(0,S.frying.left-dt);
+      if(S.frying.left<=0){
+        const burntFood=S.frying.food;S.burntCount++;S.frying.phase='burnt';S.dirt=Math.min(5,S.dirt+1);
+        const affected=S.customers.find(c=>c.state==='wait'&&c.food===burntFood)||S.customers.find(c=>c.state==='wait');
+        if(affected)markUnhappy(affected,`${NAMES[burntFood]}炸糊了，白等一趟`);
+        if(S.mode!=='run')return;
+        pressure(6,`${NAMES[burntFood]}两份鸡糊锅，原料白费，还得清锅`,'order');
+        if(S.mode!=='run')return;
+        say('糊锅了！点炸锅清理；等这款鸡的顾客不满意。');
+      }
+    }
+    const cries=[12,66,104,142,184,224];while(S.cryIndex<cries.length&&S.t>=cries[S.cryIndex])startCry();if(S.cry){S.cryPressureElapsed+=dt;while(S.cryPressureElapsed>=5&&S.mode==='run'){S.cryPressureElapsed-=5;pressure(2,'孩子仍在哭，老板还没能停下手里的活','child');}for(const need of S.childNeeds){const age=S.t-need.at;if(age>=11&&!need.left){need.left=true;const c=S.customers.find(x=>x.state==='wait');if(c)leave(c,'照护需求和客流撞在一起，老板暂时顾不上摊位');}if(age>=20&&!need.tilted){need.tilted=true;pressure(6,'照护拖得太久，摇篮明显倾斜，棚架再受一压','child');}if(S.mode!=='run')return;}}if(S.mode!=='run')return;
+    updateBills();if(S.mode!=='run')return;enqueue();for(const c of S.customers){if(c.state==='wait'){c.age+=dt;c.patience=Math.max(0,c.patience-dt);if(c.patience<=c.max*.3&&!c.warned){c.warned=true;say(`${c.name}开始等得不耐烦了。`);}if(c.patience<=c.max*.2&&!c.unhappy)markUnhappy(c,'等得有些久了');if(c.patience<=0)leave(c,c.reason||'订单耐心耗尽');}else if(c.state==='pay'){c.age+=dt;if(c.age>=12){c.state='gone';addLost(c.amount*PRICE);pressure(5,`${c.name}等不到收钱离开，少收¥${c.amount*PRICE}`,'order');}}else if(c.state==='thief'){c.age+=dt;if(c.age>=6){c.state='gone';if(S.trays[c.food]>0){S.trays[c.food]--;addLost(PRICE);pressure(4,'小偷带走一份陈列商品，少收¥3','theft');}else say('小偷没拿到商品，离开了。');}}if(S.mode!=='run')return;}
+    resolveOrders();if(S.mode!=='run')return;if(S.t>=DURATION)finish(false);if(S.mode==='run')render();}
+  function updateFoodBadges(){
+  try{
+    $$('.food-select').forEach(function(b){
+      var s=b.querySelector('.food-badge'); if(!s)return;
+      var f=b.dataset.food;
+      if(S.frying&&S.frying.food===f&&S.frying.phase!=='burnt'){s.textContent='×'+(S.frying.qty||1);s.style.display='inline-block';s.style.color='#b5462f';s.style.fontWeight='900';s.style.fontSize='13px';}
+      else if(b.classList.contains('active')){s.textContent='✓';s.style.display='inline-block';s.style.fontSize='11px';s.style.color='';s.style.fontWeight='';}
+      else {s.textContent='';s.style.display='none';}
+    });
+  }catch(e){}
+}
+function updateBars(){
+  try{
+    const inc=Math.min(100,S.revenue/60*100);
+    const cost=Math.min(100,(S.materialCost+S.oilCost+S.billCost)/60*100);
+    const lost=S.lost||0;
+    const un= (S.customers||[]).filter(c=>c.unhappy&&c.state!=='gone').length;
+    const mood=Math.max(0,Math.min(100,100-lost*9-un*7-(S.dirt>3?8:0)));
+    $('#barIncome').style.height=inc.toFixed(1)+'%';$('#vIncome').textContent='¥'+Math.floor(S.revenue);
+    $('#barCost').style.height=cost.toFixed(1)+'%';$('#vCost').textContent='¥'+Math.floor(S.materialCost+S.oilCost+S.billCost);
+    $('#barMood').style.height=mood.toFixed(1)+'%';$('#vMood').textContent=Math.round(mood);
+    $('#barStress').style.height=Math.min(100,S.pressure).toFixed(1)+'%';$('#vStress').textContent=Math.round(S.pressure);
+  }catch(e){}
+}
+function watchdog(){clearInterval(wdTimer);wdTimer=setInterval(()=>{if(!S||S.mode!=='run')return;if(performance.now()-lastFrame>2500){try{cancelAnimationFrame(raf);}catch(e){}last=performance.now();lastFrame=last;raf=requestAnimationFrame(loop);}},1000);}function loop(now){lastFrame=performance.now();if(S.mode!=='run')return;const dt=Math.min(.12,(now-last)/1000||0);last=now;update(dt);if(S.mode==='run')raf=requestAnimationFrame(loop);}
+  function renderWeightMarks(){const box=$('#weightMarks');if(!box)return;const labels={order:'未完成/失去的订单',child:'照护暂时没有人分担',debt:'尚未偿还的借款',bill:'待缴的生活账单',theft:'丢失的商品'};const marks=[...S.weights,...Array(S.debtPressure).fill('debt')],shown=marks.slice(-4);box.innerHTML=shown.map(k=>`<span class="weight-tag ${k}" title="${labels[k]}" aria-label="${labels[k]}">${({order:'订单',child:'照护',debt:'借款',bill:'账单',theft:'丢货'}[k]||'压力')}</span>`).join('');if(marks.length>shown.length){const extra=document.createElement('span');extra.className='weight-stack';extra.textContent=`+${marks.length-shown.length}`;extra.title='更多仍压在身上的事';box.append(extra);}}
+  function renderPressure(){const ratio=S.pressure/MAX_PRESSURE;$('#pressure').textContent=Math.round(S.pressure);$('#meterFill').style.width=(ratio*100)+'%';const load=Math.max(0,Math.min(1,(S.pressure-30)/(MAX_PRESSURE-30)));const travel=Math.pow(load,.72)*24;document.documentElement.style.setProperty('--beam',travel+'px');document.documentElement.style.setProperty('--body-sink',(load*3).toFixed(1)+'px');document.documentElement.style.setProperty('--body-squash',(1-load*.12).toFixed(3));const strained=S.pressure>=55,critical=S.pressure>=70;$('#scene').classList.toggle('strained',strained&&!critical);$('#scene').classList.toggle('critical',critical);$('#pressureStage').textContent=critical?'支撑快断了':strained?'绳索绷紧了':'尚能撑住';$('#reason').textContent=S.lastReason;}
+  function renderBill(){const unpaid=S.bills.filter(b=>!b.paid),box=$('#billNotice'),list=$('#billList');box.classList.toggle('hidden',!unpaid.length);box.classList.toggle('overdue',unpaid.some(b=>b.overdue));const signature=unpaid.map(b=>`${b.id}:${b.overdue?1:0}:${Math.max(0,Math.ceil(b.at+b.due-S.t))}:${S.money>=b.amount?1:0}`).join('|');if(list.dataset.signature===signature)return;list.dataset.signature=signature;list.innerHTML=unpaid.map(b=>`<div class="bill-row"><span><strong>${b.title} ¥${b.amount}</strong><small>${b.overdue?'已逾期 · 催缴中':`还剩 ${Math.max(0,Math.ceil(b.at+b.due-S.t))} 秒交`}</small></span><button type="button" data-pay-bill="${b.id}">${S.money>=b.amount?'交账单':'钱不够 · 需周转'}</button></div>`).join('');}
+  function flyOil(from,to){const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();for(let i=0;i<3;i++){const drop=document.createElement('i');drop.className='oil-flight';drop.style.left=`${a.left+a.width/2-4+i*4}px`;drop.style.top=`${a.top+a.height/2-6}px`;document.body.append(drop);requestAnimationFrame(()=>{drop.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(.8)`;drop.style.opacity='.15';});setTimeout(()=>drop.remove(),480);}}
+  function flyFood(from,to,food,count,onPlate){
+    if(!from||!to)return;
+    const a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),f=document.createElement('div');
+    f.className='serve-flight'+(onPlate?' with-plate':'');
+    for(let i=0;i<Math.min(count,3);i++){const p=document.createElement('i');p.className='serve-piece '+food;p.style.left=(20+i*12)+'px';p.style.top=(12+(i%2)*5)+'px';f.append(p);}
+    f.style.left=(a.left+a.width/2-36)+'px';f.style.top=(a.top+a.height/2-22)+'px';document.body.append(f);
+    const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2;
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&f.animate){
+      const anim=f.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx*.52}px,${dy*.48-25}px) scale(1.12)`,opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.66)`,opacity:.1}],{duration:760,easing:'ease-in-out',fill:'forwards'});
+      anim.onfinish=()=>f.remove();
+    }else f.remove();
+    setTimeout(()=>f.remove(),850);
+  }
+  function flyToken(from,to,food,count=1){const a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),token=document.createElement('i');token.className=`flight ${food}`;token.textContent=`×${count}份`;token.style.left=`${a.left+a.width/2-21}px`;token.style.top=`${a.top+a.height/2-14}px`;document.body.append(token);requestAnimationFrame(()=>{token.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(.82)`;token.style.opacity='.2';});setTimeout(()=>token.remove(),460);}
+  function renderCustomers(){const box=$('#customers'),people=S.mode==='idle'?[{id:-1,name:'普通客',want:2,food:'pop',patience:22,max:22,state:'wait',unhappy:false},{id:-2,name:'赶时间客',want:2,food:'cutlet',patience:18,max:18,state:'wait',unhappy:false},{id:-3,name:'大胃王',want:4,food:'wing',patience:24,max:24,state:'wait',unhappy:false}]:live();const signature=people.length?people.map(c=>`${c.id}:${c.state}:${c.unhappy}:${c.food}:${c.want}:${c.amount}:${moneyText(Math.min(S.debt,c.amount*PRICE*DEBT_RATE))}`).join('|'):`empty:${S.pending.length?'coming':'clear'}`;if(box.dataset.signature!==signature){box.dataset.signature=signature;if(!people.length)box.innerHTML=`<div class="empty">${S.pending.length?'下一位客人正在路上':'暂时没有客人'}</div>`;else box.innerHTML=people.map(c=>{const gross=c.amount*PRICE,payLabel=c.amount<c.want?`少了${c.want-c.amount}份 · 收钱 ¥${moneyText(gross)}`:`收钱 ¥${moneyText(gross)}`;const portrait=({'普通客':'ordinary','赶时间客':'hurried','挑选客':'choosy','大胃王':'hungry','小偷':'thief'}[c.name]||'ordinary');const order=c.state==='wait'?`<span class="order"><i class="dish-mark ${c.food}"></i><span class="dish-copy"><b class="dish-name">${NAMES[c.food]}</b><strong class="dish-qty">×${c.want}份</strong></span></span>`:`<span class="order">${c.state==='pay'?payLabel:c.state==='thief'?'盯上 1 份':'离开'}</span>`;return `<button class="customer ${c.unhappy?'unhappy':''} ${c.state}" data-person="${c.id}"><span class="customer-avatar ${portrait}" aria-hidden="true"></span><strong>${c.name}${c.unhappy?' · 不满':''}</strong>${order}${c.state==='wait'?'<span class="pat"><i></i></span><span class="timer"></span>':''}</button>`;}).join('');}for(const c of people){if(c.state!=='wait')continue;const card=box.querySelector(`[data-person="${c.id}"]`);if(!card)continue;card.querySelector('.pat i').style.width=Math.max(0,100*c.patience/c.max)+'%';card.querySelector('.timer').textContent=`${Math.ceil(c.patience)}秒`;}}
+  function pieces(el,food,n){const signature=`${food}:${n}`;if(el.dataset.signature===signature)return;el.dataset.signature=signature;el.innerHTML='';if(n<=0)return;const count=Math.min(6,n);for(let i=0;i<count;i++){const p=document.createElement('i');p.className='piece '+food;el.append(p);}if(n>count){const more=document.createElement('small');more.textContent=`+${n-count}`;el.append(more);}}
+  function chooseGuide(unpaid,paying,waiting){
+    const at=(key,label,selector,focus=selector)=>({key,label,selector,focus});
+    const first=S.customers.find(c=>c.id===1);
+    if(S.mode!=='run'||S.t>=30||!first)return null;
+    const firstSettled=first.state==='done'||first.state==='gone';
+    if(firstSettled){
+      if(S.cryIndex>0&&S.soothedCount===0&&S.cry)return at('child','抱抱孩子','#childActor');
+      return null;
+    }
+    if(S.frying?.phase==='burnt')return at('fryer','点炸锅清糊','#fryerStation .pot-art','#fryerStation');
+    if(S.frying?.phase==='flip')return at('fryer','点炸锅翻面','#fryerStation .pot-art','#fryerStation');
+    if(S.cry)return at('child','抱抱孩子','#childActor');
+    if(S.frying?.ready)return at('fryer','点炸锅收锅','#fryerStation .pot-art','#fryerStation');
+    const thief=live().find(c=>c.state==='thief'&&S.trays[c.food]>0);
+    if(thief)return at('thief','点这位客人拦住',`[data-person="${thief.id}"]`);
+    if(paying)return at('customer','点这位客人收钱',`[data-person="${paying.id}"]`);
+    if(S.dirt>=4)return at('clean','点擦台','#quickClean');
+    if(unpaid.length){
+      if(S.money<unpaid[0].amount)return at('loan','点周转','#quickLoan');
+      return at('bill','点账单','#quickBill');
+    }
+    if(!S.frying&&S.oil<=15){
+      if(S.money<12)return at('loan','点周转','#quickLoan');
+      return at('oil','点油桶倒油','#quickOil');
+    }
+    if(S.cooked[S.selected]>0&&S.trays[S.selected]<8)return at('tray','点陈列盘摆菜','#trayStation .tray-art','#trayStation');
+    if(!waiting)return null;
+    if(S.trays[waiting.food]>=waiting.want)return null;
+    if(S.frying){
+      if(S.frying.phase==='first'&&S.frying.food===waiting.food&&(S.frying.qty||2)<waiting.want)
+        return at('order',`再点${NAMES[waiting.food]}加料`,`.food-select[data-food="${waiting.food}"]`);
+      return null;
+    }
+    if(S.raw[waiting.food]<QBATCH&&S.money<4)return at('loan','点周转','#quickLoan');
+    return at('order',`点${NAMES[waiting.food]}下锅`,`.food-select[data-food="${waiting.food}"]`);
+  }
+  let focusedCueElement=null;
+  function paintGuide(guide){
+    const arrow=$('#cueArrow');
+    const target=guide&&$(guide.selector),focus=guide&&$(guide.focus);
+    if(focusedCueElement!==focus){focusedCueElement?.classList.remove('cue-now');focusedCueElement=focus;if(focus)focus.classList.add('cue-now');}
+    if(!guide||!target){arrow.style.display='none';arrow.dataset.target='';arrow.dataset.selector='';return;}
+    arrow.dataset.selector=guide.selector;
+    arrow.setAttribute('aria-label',guide.label);
+    const stamp=`${guide.selector}|${guide.label}|${window.innerWidth}x${window.innerHeight}|${$('#customers').dataset.signature||''}`;
+    if(arrow.dataset.target===stamp)return;
+    arrow.dataset.target=stamp;$('#cueArrowText').textContent=guide.label;
+    const rect=target.getBoundingClientRect(),scene=$('#scene').getBoundingClientRect();
+    if(!rect.width){arrow.style.display='none';arrow.dataset.target='';return;}
+    const below=rect.top-scene.top<145;
+    arrow.classList.toggle('is-below',below);
+    arrow.querySelector('.cue-arrow-mark').textContent=below?'▲':'▼';
+    arrow.style.display='flex';
+    const half=arrow.offsetWidth/2+5;
+    arrow.style.left=Math.min(Math.max(rect.left-scene.left+rect.width/2,half),scene.width-half)+'px';
+    arrow.style.top=(below?rect.bottom-scene.top+4:rect.top-scene.top-4)+'px';
+    arrow.style.transform=below?'translate(-50%,0)':'translate(-50%,-100%)';
+  }
+  function render(){if(!S)return;$('#clock').textContent=fmt(DURATION-S.t);$('#money').textContent=moneyText(S.money);$('#rawTotal').textContent=Object.values(S.raw).reduce((a,b)=>a+b,0);$('#cookedTotal').textContent=Object.values(S.cooked).reduce((a,b)=>a+b,0)+(S.frying?.ready?2:0);$('#oil').textContent=Math.round(S.oil);$('#dirt').textContent=S.dirt;$('#lost').textContent=Math.floor(S.lost);$('#debt').textContent=moneyText(S.debt);const net=S.revenue-(S.materialCost+S.oilCost+S.billCost);$('#ledgerIncome').textContent=Math.floor(S.revenue);$('#ledgerCost').textContent=Math.floor(S.materialCost+S.oilCost+S.billCost);$('#ledgerNet').textContent=net<0?'−¥'+Math.abs(Math.floor(net)):'+¥'+Math.floor(net);$('#rawCount').textContent=S.raw[S.selected];$('#cookedCount').textContent=S.cooked[S.selected]+(S.frying?.food===S.selected&&S.frying.ready?2:0);$('#trayCount').textContent=S.trays[S.selected];$('#trayName').textContent=NAMES[S.selected];
+    pieces($('#rawPieces'),S.selected,S.raw[S.selected]);pieces($('#trayPieces'),S.selected,S.trays[S.selected]);pieces($('#fryPieces'),S.frying?.food||S.selected,S.frying?2:0);pieces($('#cookedPieces'),S.selected,S.cooked[S.selected]);$('#fryerStation').classList.toggle('cooking',!!S.frying&&!S.frying.ready&&S.frying.phase!=='flip'&&S.frying.phase!=='burnt');$('#fryerStation').classList.toggle('ready',!!S.frying?.ready);$('#fryerStation').classList.toggle('burnt',S.frying?.phase==='burnt');$('#fryerStation').classList.toggle('loading',S.busyAction==='load'&&S.busy>0);$('#fryerStation').classList.toggle('flipping',S.busyAction==='flip'&&S.busy>0);$('#prepStation').classList.toggle('cutting',S.busyAction==='cut'&&S.busy>0);$('#trayStation').classList.toggle('plating',S.busyAction==='plate'&&S.busy>0);$('#fryerStation').classList.toggle('oiled',S.oil>0);$('#fryerStation').classList.toggle('oil-stale',S.oil<=55&&S.oil>0);$('#fryerStation').classList.toggle('pouring',S.busyAction==='oil'&&S.busy>0);$('.oil-tool').classList.toggle('pouring',S.busyAction==='oil'&&S.busy>0);$('#fryerStation').classList.toggle('needs-flip',S.frying?.phase==='flip');$('#fryLabel').textContent=!S.frying?(S.cooked[S.selected]?`${NAMES[S.selected]}熟料待摆`:S.raw[S.selected]>=2?'点炸锅下锅':'点炸锅下锅'):S.frying.phase==='burnt'?`糊锅了 · 点炸锅清理`:S.frying.phase==='flip'?`快翻面 · 剩${S.frying.left.toFixed(1)}秒`:S.frying.ready?`${NAMES[S.frying.food]}炸好了 · 收锅 ×2份`:`${NAMES[S.frying.food]} ×2份炸制中`;$('#trayName').textContent=S.cooked[S.selected]>0?`${NAMES[S.selected]} · +${Math.min(2,S.cooked[S.selected],8-S.trays[S.selected])}`:NAMES[S.selected];$('#fryState').textContent=!S.frying?(S.cooked[S.selected]?'等待摆盘':'锅空着'):S.frying.phase==='burnt'?'这批不能出餐':S.frying.phase==='flip'?`剩 ${S.frying.left.toFixed(1)} 秒翻面`:S.frying.ready?'可收取熟鸡 ×2份':`还有 ${S.frying.left.toFixed(1)} 秒`;$('#fryState').style.color=S.frying?.phase==='flip'?'#9a311e':S.frying?.ready?'#222':'';
+    $('#phase').textContent=S.t<18?'开摊 · 先顾第一单':S.t<60?'出餐、照护、收拾台面':S.t<110?'房租水电和客流撞在一起':S.t<225?'后段 · 仍有客人':'收摊 · 不再进新客';$('#activeCount').textContent=`摊前${live().length}位 · 门外${S.pending.length}位`;$('#childState').textContent=S.cry?'孩子在哭':'';$('#childActor').setAttribute('aria-label',S.cry?'点击抱孩子安抚':'孩子正在休息');$('#workState').textContent=S.busy>0?S.busyLabel:'空着手';$('#bossActor').classList.toggle('working',S.busy>0);$('#bossActor').classList.toggle('soothe',S.busyAction==='soothe');$('#childActor').classList.toggle('being-soothed',S.busyAction==='soothe');const mess=$('#messNote');mess.textContent=S.dirt>=4?'油渍堆满 · 先擦台':S.dirt>=2?`台面渐乱 ${S.dirt}/4`:'台面干净';mess.classList.toggle('needs-attention',S.dirt>=3);const messPieces=$('#messPieces');if(messPieces.dataset.level!==String(S.dirt)){messPieces.dataset.level=String(S.dirt);messPieces.innerHTML='<i></i>'.repeat(S.dirt);}const cleanButton=$('[data-action="clean"]'),careButton=$('#childActor'),billButton=$('#quickBill'),unpaid=S.bills.filter(b=>!b.paid);cleanButton.classList.toggle('needs-attention',S.dirt>=3);careButton.classList.toggle('needs-attention',S.cry);billButton.classList.toggle('needs-attention',unpaid.length>0);$('[data-action="loan"]').classList.toggle('needs-attention',unpaid.length>0&&S.money<unpaid[0].amount);billButton.title=unpaid.length?({'摊位房租':'交房租','水电杂费':'交水电','进货尾款':'交货款'}[unpaid[0].title]||'交账单'):'交账单';const billImage=$('#billImage');if(billImage){const billArt=unpaid[0]?.title==='水电杂费'?'交水电.webp':unpaid[0]?.title==='进货尾款'?'采购.webp':'交房租.webp';if(billImage.dataset.art!==billArt){billImage.src=`images/ui-icons/v2/${billArt}`;billImage.dataset.art=billArt;}}billButton.setAttribute('aria-label',billButton.title);
+    const bossFace=$('#bossFace'),childFace=$('#childFace');
+    const bossMood=(S.busy>0||S.pressure>=55||S.cry)?'busy':'rest';
+    const childMood=S.cry&&S.busyAction!=='soothe'?'cry':'calm';
+    if(bossFace.dataset.face!==bossMood){bossFace.dataset.face=bossMood;bossFace.src=bossMood==='busy'?'images/visual-slice-v3/characters/老板_忙碌表情_候选01.webp':'images/visual-slice-v1/characters/老板_待机_候选01.webp';}
+    if(childFace.dataset.face!==childMood){childFace.dataset.face=childMood;childFace.src=childMood==='cry'?'images/visual-slice-v3/characters/孩子_哭泣表情_候选01.webp':'images/visual-slice-v3/characters/孩子_安静表情_候选01.webp';}
+    const waiting=live().find(c=>c.state==='wait'),paying=live().find(c=>c.state==='pay');
+    const unpaidBills=S.bills.filter(b=>!b.paid),guide=chooseGuide(unpaidBills,paying,waiting);
+    const cueTarget=guide?.key||'wait',cueText=guide?.label||(S.frying?'锅在炸，留意翻面':'看顾客订单');
+    $('#busyText').textContent=S.busy>0?`${S.busyLabel}中 · ${cueText}`:cueText;
+    updateFoodBadges();$('#appRoot').dataset.cue=cueTarget;
+    $('#workState').textContent=cueText;updateBars();
+    const dotEl=document.querySelector('.crew-dot');if(dotEl)dotEl.style.display=S.cry?'':'none';
+    $('#prepStation').classList.remove('guided');
+    $('#fryerStation').classList.toggle('guided',cueTarget==='fryer');
+    $('#trayStation').classList.toggle('guided',cueTarget==='tray');
+    $('#childActor').classList.toggle('guided',cueTarget==='child');
+    $('#prepStep').textContent=S.busyAction==='cut'?'切料中':S.raw[S.selected]<2?'点炸锅下锅':'点食材下锅';
+    $('#fryerStep').textContent=S.frying?.phase==='burnt'?'清理糊锅':S.frying?.phase==='flip'?'点此翻面':S.frying?.ready?'点此收锅':S.frying?'炸制中':S.raw[S.selected]>=2?'点炸锅下锅':'等炸锅';
+    $('#trayStep').textContent=S.cooked[S.selected]>0?'点此摆盘':'等熟料';
+    const focusedStation=document.activeElement?.closest?.('.station')?.id;
+    const detailKey=focusedStation==='prepStation'?'prep':focusedStation==='fryerStation'?'fryer':focusedStation==='trayStation'?'tray':cueTarget==='prep'||cueTarget==='tray'?'prep'===cueTarget?'prep':'tray':'fryer';
+    const details={prep:`案板 · 每次切料 +4 · 当前生料 ${S.raw[S.selected]} 份`,fryer:`炸锅 · ${$('#fryLabel').textContent} · ${$('#fryState').textContent} · 熟料 ${$('#cookedCount').textContent} 份`,tray:`陈列盘 · ${$('#trayName').textContent} · 可取 ${S.trays[S.selected]} 份`};
+    const detail=$('#stationDetail');if(detail.dataset.text!==details[detailKey]){detail.dataset.text=details[detailKey];detail.textContent=details[detailKey];}
+    renderPressure();renderBill();renderCustomers();paintGuide(guide);Sound.sync();
+    $$('[data-action]').forEach(b=>{b.disabled=false;});
+  }
+  $('#cueArrow').addEventListener('click',()=>{const selector=$('#cueArrow').dataset.selector;if(selector)$(selector)?.click();});
+  $('#cueArrow').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#cueArrow').click();}});
+  $('#bootEnter').onclick=()=>{Sound.unlock();Sound.setPhase('intro');Sound.prime();Sound.fx('start');document.body.classList.add('boot-ready');render();$('#bootScreen').classList.add('hidden');};$('#bootSilent').onclick=()=>{Sound.silent();Sound.setPhase('intro');document.body.classList.add('boot-ready');render();$('#bootScreen').classList.add('hidden');};$('#soundToggle').onclick=Sound.toggle;document.addEventListener('pointerdown',()=>{Sound.unlock();},true);$('#start').onclick=start;$('#billList').addEventListener('click',e=>{const el=e.target.closest('[data-pay-bill]');if(el)payBill(Number(el.dataset.payBill));});$('#restart').onclick=()=>{if(S?.mode==='run'&&!confirm('现在重新开摊？这班会结束。'))return;start();};$$('[data-action]').forEach(b=>b.addEventListener('click',()=>action(b.dataset.action)));function selectAndPrep(food){
+    if(S.mode!=='run')return;
+    S.selected=food;
+    $$('.food-select').forEach(x=>{const on=x.dataset.food===food;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});
+    if(S.frying&&S.frying.phase==='first'&&S.frying.food===food&&(S.frying.qty||2)<6){const add=Math.min(QBATCH,6-(S.frying.qty||2));if(S.raw[food]<add){if(S.money<4){say('现金不够进货，先周转。');render();return;}S.money-=4;S.materialCost+=4;S.raw[food]+=4;}S.raw[food]-=add;S.frying.qty=(S.frying.qty||2)+add;S.frying.left+=0.5;S.oil=Math.max(0,S.oil-4);Sound.fx('fryStart');say(`${NAMES[food]}锅里加到 ${S.frying.qty} 份。`);render();return;}
+    if(S.frying){say('锅里还有别的在炸，收锅后再下。');render();return;}
+    action('fry');render();
+  }
+  $$('.food-select').forEach(b=>b.onclick=()=>selectAndPrep(b.dataset.food));$('#customers').addEventListener('click',e=>{const el=e.target.closest('[data-person]');if(!el||S.mode!=='run')return;const c=S.customers.find(x=>x.id===Number(el.dataset.person));if(!c)return;if(c.state==='wait'){selectAndPrep(c.food);return;}Sound.fx('tap');if((c.state==='pay'||c.state==='thief')&&S.busy>0){say('老板手上还有事，等这一步做完。');return;}if(c.state==='pay'){collect(c);return;}if(c.state==='thief'){c.state='done';if(S.trays[c.food]>0){occupy(1.2,'拦小偷','thief');say('及时拦住了小偷，陈列盘没有损失；这一步占用了老板的手。');}else say('陈列盘没有这种商品，小偷没拿到东西。');render();return;}});
+  S=fresh();
+})();
+</script>
+<script>
+(function(){
+  function paint(){var v=document.getElementById('qtyVal');if(v)v.textContent=QBATCH;}
+  var m=document.getElementById('qtyMinus'),p=document.getElementById('qtyPlus');
+  if(m)m.onclick=function(){QBATCH=Math.max(1,QBATCH-1);paint();};
+  if(p)p.onclick=function(){QBATCH=Math.min(6,QBATCH+1);paint();};
+  paint();
+})();
+</script>
+</body>
+</html>

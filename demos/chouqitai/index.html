@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>出气擂台</title>
+<style>
+  :root{
+    --sky-top:#A8E4FF; --sky-mid:#4FA3FF; --blue:#2E7BFF;
+    --sky-deep:#1E4FD8; --sky-dark:#0E2A87; --blue-lite:#7FC4FF;
+    --ink:#0B2160; --yellow:#FFD84D; --yellow-deep:#F2A81E; --coral:#FF6B6B;
+    --hot:0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+  html,body{height:100%}
+  body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    background:#08184a;display:flex;align-items:center;justify-content:center;overflow:hidden}
+
+  .stage{
+    position:relative;width:100%;max-width:460px;height:100%;max-height:940px;overflow:hidden;
+    isolation:isolate;
+    background:linear-gradient(178deg,var(--sky-top) 0%,var(--sky-mid) 32%,
+      var(--blue) 58%,var(--sky-deep) 82%,var(--sky-dark) 100%);
+  }
+  @media (min-width:520px) and (min-height:960px){
+    .stage{border-radius:38px;box-shadow:0 40px 90px rgba(0,10,50,.55),0 0 0 8px rgba(255,255,255,.06)}
+  }
+
+  /* ============ 通用屏幕 ============ */
+  .screen{position:absolute;inset:0;display:none;flex-direction:column}
+  .screen.on{display:flex}
+
+  /* ============ 背景：云 / 气泡 ============ */
+  .clouds,.bubbles{position:absolute;inset:0;pointer-events:none;z-index:0;
+    transition:opacity .35s ease}
+  body.playing .clouds,body.playing .bubbles{opacity:0}
+  .cloud{position:absolute;background:rgba(255,255,255,.72);border-radius:100px;
+    filter:blur(.4px);animation:drift linear infinite}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+  .cloud::before{width:52%;height:150%;left:8%;top:-62%}
+  .cloud::after{width:38%;height:118%;right:10%;top:-44%}
+  @keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(560px)}}
+  .bub{position:absolute;bottom:-40px;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(190,230,255,.42) 55%,rgba(255,255,255,.08) 72%);
+    border:1.5px solid rgba(255,255,255,.55);animation:rise linear infinite}
+  @keyframes rise{
+    0%{transform:translateY(0) scale(.7);opacity:0}
+    12%{opacity:.9}85%{opacity:.7}
+    100%{transform:translateY(-105vh) scale(1.05);opacity:0}}
+
+  /* ============ 首页 ============ */
+  .top{position:relative;z-index:3;padding:20px 20px 0;
+    display:flex;align-items:center;justify-content:space-between}
+  .pill{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.92);
+    border:2.5px solid var(--ink);border-radius:999px;padding:6px 13px 6px 10px;
+    box-shadow:0 3px 0 var(--ink);font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:.3px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--coral);
+    box-shadow:0 0 0 0 rgba(255,107,107,.8);animation:blip 1.6s ease-out infinite}
+  @keyframes blip{
+    0%{box-shadow:0 0 0 0 rgba(255,107,107,.75)}
+    70%{box-shadow:0 0 0 9px rgba(255,107,107,0)}
+    100%{box-shadow:0 0 0 0 rgba(255,107,107,0)}}
+  .icon-btn{width:40px;height:40px;flex:0 0 auto;background:rgba(255,255,255,.92);
+    border:2.5px solid var(--ink);border-radius:14px;box-shadow:0 3px 0 var(--ink);
+    display:grid;place-items:center;cursor:pointer;transition:transform .12s,box-shadow .12s}
+  .icon-btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+  .icon-btn svg{width:20px;height:20px;display:block}
+
+  .head{position:relative;z-index:3;text-align:center;padding:12px 20px 0}
+  h1{font-size:clamp(46px,13.5vw,62px);line-height:1.02;font-weight:900;letter-spacing:2px;
+    color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;
+    text-shadow:0 6px 0 var(--sky-dark),0 10px 18px rgba(0,20,70,.35);
+    display:flex;justify-content:center;gap:1px}
+  h1 span{display:inline-block;animation:jump 2.4s cubic-bezier(.3,1.5,.5,1) infinite}
+  @keyframes jump{
+    0%,72%,100%{transform:translateY(0) rotate(0)}
+    80%{transform:translateY(-9px) rotate(-2deg)}
+    88%{transform:translateY(0) rotate(1deg)}}
+  .sub{margin-top:10px;display:inline-block;background:var(--yellow);color:#3A2400;
+    font-size:14px;font-weight:900;padding:7px 16px;border-radius:999px;
+    border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);
+    transform:rotate(-2.5deg);letter-spacing:.5px}
+
+  .hero{position:relative;z-index:3;flex:1;display:flex;align-items:center;justify-content:center;
+    min-height:0;padding-bottom:4px}
+  .halo{position:absolute;width:74%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.55) 0%,rgba(255,216,77,.28) 42%,rgba(255,255,255,0) 70%);
+    filter:blur(2px);animation:halo 3.4s ease-in-out infinite}
+  @keyframes halo{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.07);opacity:1}}
+  .heroWrap{position:relative;display:flex;align-items:flex-end;justify-content:center;
+    animation:float 3.4s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-15px) rotate(1.5deg)}}
+  .heroWrap img{position:relative;z-index:1;height:min(40vh,300px);width:auto;object-fit:contain;
+    filter:drop-shadow(0 16px 22px rgba(0,25,80,.4));display:block}
+  .mat{position:absolute;z-index:0;bottom:-16px;left:50%;transform:translateX(-50%);
+    width:min(112%,340px);height:30px;border-radius:50%;
+    background:linear-gradient(180deg,#9ADBFF,#2E7BFF 55%,#1B4FCC);
+    border:3px solid rgba(255,255,255,.9);
+    box-shadow:0 12px 28px rgba(0,20,70,.45),inset 0 -6px 12px rgba(0,0,0,.18)}
+  .mat::after{content:"";position:absolute;inset:5px 16px 9px;border-radius:50%;background:rgba(255,255,255,.25)}
+
+  .footHome{position:relative;z-index:3;padding:0 22px calc(20px + env(safe-area-inset-bottom))}
+  .start{position:relative;width:100%;border:none;padding:17px 0;border-radius:22px;cursor:pointer;
+    background:linear-gradient(180deg,#FFE57A,var(--yellow) 45%,var(--yellow-deep));
+    color:#4A2C00;font-family:inherit;font-size:22px;font-weight:900;letter-spacing:3px;
+    border:3.5px solid var(--ink);
+    box-shadow:0 7px 0 var(--ink),0 14px 26px rgba(0,20,70,.4);
+    transition:transform .1s,box-shadow .1s;animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 7px 0 var(--ink),0 14px 26px rgba(0,20,70,.4),0 0 0 0 rgba(255,216,77,.55)}
+    50%{box-shadow:0 7px 0 var(--ink),0 14px 26px rgba(0,20,70,.4),0 0 0 14px rgba(255,216,77,0)}}
+  .start:active{transform:translateY(7px);box-shadow:0 0 0 var(--ink)}
+  .start small{display:block;font-size:11.5px;font-weight:800;letter-spacing:1.5px;opacity:.72;margin-top:3px}
+
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;
+    max-height:0;opacity:0;overflow:hidden;
+    transition:max-height .45s cubic-bezier(.3,1.4,.5,1),opacity .3s,margin-top .3s}
+  .levels.open{max-height:180px;opacity:1}
+  .levels.open + .hint{opacity:0;max-height:0;margin-top:0;overflow:hidden}
+  .lv{background:rgba(255,255,255,.94);border:3px solid var(--ink);border-radius:18px;
+    padding:11px 6px 9px;text-align:center;box-shadow:0 5px 0 var(--ink);cursor:pointer;
+    transition:transform .12s,box-shadow .12s}
+  .lv:active{transform:translateY(5px) scale(.97);box-shadow:0 0 0 var(--ink)}
+  .lv .face{width:38px;height:38px;margin:0 auto 6px;border-radius:50%;border:2.5px solid var(--ink);
+    display:grid;place-items:center;background:var(--blue-lite);font-size:19px;font-weight:900;color:var(--ink)}
+  .lv:nth-child(2) .face{background:#FFC978}
+  .lv:nth-child(3) .face{background:#FF9E9E}
+  .lv b{display:block;font-size:13.5px;color:var(--ink);font-weight:900;letter-spacing:.5px}
+  .lv i{display:block;font-size:10px;color:#5C6B9E;font-style:normal;margin-top:2px;font-weight:700}
+  .hint{text-align:center;margin-top:12px;font-size:11.5px;color:rgba(255,255,255,.82);
+    font-weight:700;letter-spacing:.6px;text-shadow:0 1px 4px rgba(0,20,70,.5);
+    transition:opacity .25s ease,max-height .3s ease,margin-top .3s ease}
+
+  .toast{position:absolute;left:50%;bottom:120px;transform:translate(-50%,20px);
+    background:var(--ink);color:#fff;font-size:13px;font-weight:800;letter-spacing:.5px;
+    padding:11px 20px;border-radius:999px;border:2.5px solid #fff;
+    box-shadow:0 10px 26px rgba(0,10,50,.5);opacity:0;pointer-events:none;z-index:20;
+    transition:opacity .25s,transform .25s;white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ============ 游戏层 ============ */
+  .heat{position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 52%,
+      rgba(255,140,40,0) 26%, rgba(255,110,30,.42) 62%, rgba(255,52,20,.88) 100%);
+    opacity:var(--hot);transition:opacity .14s linear}
+  .rim{position:absolute;inset:0;z-index:11;pointer-events:none;border-radius:inherit;
+    box-shadow:inset 0 0 calc(8px + var(--hot)*52px) calc(2px + var(--hot)*16px) hsla(20,100%,60%,calc(var(--hot)*.8));
+    transition:box-shadow .12s linear}
+  .flash{position:absolute;inset:0;z-index:12;background:#fff;opacity:0;pointer-events:none;transition:opacity .3s ease}
+  .flash.on{opacity:.85;transition:opacity .04s ease}
+  .frenzyTint{position:absolute;inset:0;z-index:10;pointer-events:none;opacity:0;
+    background:radial-gradient(circle at 50% 60%,rgba(255,190,60,0) 35%,rgba(255,60,60,.5) 100%);
+    transition:opacity .25s ease}
+  .frenzyTint.on{opacity:1;animation:fz .5s ease-in-out infinite}
+  @keyframes fz{0%,100%{opacity:.6}50%{opacity:1}}
+
+  .hud{position:relative;z-index:6;padding:12px 16px 0}
+  .topbar{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+  .miniBtn{background:rgba(11,33,96,.5);color:#fff;border:2px solid rgba(255,255,255,.4);
+    border-radius:12px;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:900;
+    letter-spacing:.5px;cursor:pointer}
+  .miniBtn:active{transform:translateY(2px)}
+  .lvTag{margin-left:auto;background:var(--yellow);color:#3A2400;border:2px solid var(--ink);
+    border-radius:11px;padding:5px 12px;font-size:11.5px;font-weight:900;letter-spacing:.6px;
+    box-shadow:0 3px 0 var(--ink)}
+  .who{display:flex;align-items:center;gap:8px;background:rgba(11,33,96,.42);
+    border:2px solid rgba(255,255,255,.32);border-radius:14px;padding:7px 12px;margin-bottom:10px}
+  .who span{font-size:11.5px;font-weight:800;color:rgba(255,255,255,.85);white-space:nowrap}
+  .who input{flex:1;min-width:0;background:transparent;border:none;outline:none;font-family:inherit;
+    font-size:15px;font-weight:900;color:var(--yellow);letter-spacing:1px;
+    border-bottom:2px dashed rgba(255,216,77,.55);padding-bottom:1px;user-select:text}
+  .who input::placeholder{color:rgba(255,255,255,.5);font-weight:700}
+  .bar{position:relative;height:22px;border-radius:999px;overflow:hidden;
+    background:rgba(255,255,255,.26);border:2.5px solid var(--ink);box-shadow:0 3px 0 rgba(11,33,96,.5)}
+  .bar i{display:block;height:100%;width:0;transition:width .13s ease;
+    background:linear-gradient(90deg,#8FE3FF,#3D8BFF,#1B4FCC)}
+  .bar.warn i{background:linear-gradient(90deg,#FFE57A,#FF9F2E,#FF3B3B)}
+  .bar b{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:900;
+    color:#fff;letter-spacing:1.2px;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+  .row{display:flex;justify-content:space-between;align-items:flex-start;margin-top:8px;gap:12px}
+  .comboBox{display:flex;align-items:baseline;gap:5px;color:#fff;font-weight:900;flex:0 0 auto;
+    text-shadow:0 2px 8px rgba(0,20,70,.55)}
+  .comboBox span{font-size:12.5px;letter-spacing:1px}
+  .comboBox b{font-size:29px;line-height:1;color:var(--yellow);-webkit-text-stroke:1.5px var(--ink);
+    paint-order:stroke fill;transition:transform .08s ease}
+  .comboBox b.kick{transform:scale(1.35)}
+  .meta{flex:0 0 auto;font-size:11px;font-weight:800;color:rgba(255,255,255,.94);text-align:right;
+    line-height:1.6;white-space:nowrap;text-shadow:0 2px 6px rgba(0,20,70,.55)}
+  .meta em{font-style:normal;color:var(--yellow);font-size:13px}
+
+  .arena{position:relative;z-index:4;flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+  .charWrap{position:relative;display:flex;align-items:flex-end;justify-content:center;
+    animation:breathe 3s ease-in-out infinite;margin-top:30px}
+  @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .charWrap.shake1{animation:sh1 .22s cubic-bezier(.36,.07,.19,.97)}
+  .charWrap.shake2{animation:sh2 .26s cubic-bezier(.36,.07,.19,.97)}
+  @keyframes sh1{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px) rotate(-2deg)}75%{transform:translateX(8px) rotate(2deg)}}
+  @keyframes sh2{0%,100%{transform:translate(0,0) rotate(0)}
+    20%{transform:translate(-15px,3px) rotate(-4deg)}45%{transform:translate(13px,-3px) rotate(4deg)}
+    70%{transform:translate(-9px,2px) rotate(-2deg)}88%{transform:translate(6px,0) rotate(1deg)}}
+  .charWrap.crit .char{filter:drop-shadow(0 0 26px rgba(255,216,77,.95)) drop-shadow(0 14px 20px rgba(0,25,80,.45))}
+  .char{height:min(34vh,250px);width:auto;display:block;
+    filter:drop-shadow(0 14px 20px rgba(0,25,80,.45));transition:transform .07s ease}
+  .char.kick{transform:scale(1.09) translateY(-7px)}
+  .charMat{position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);
+    width:min(118%,320px);height:26px;border-radius:50%;z-index:-1;
+    background:linear-gradient(180deg,#9ADBFF,#2E7BFF 55%,#1B4FCC);
+    border:3px solid rgba(255,255,255,.9);
+    box-shadow:0 12px 26px rgba(0,20,70,.45),inset 0 -6px 12px rgba(0,0,0,.18)}
+
+  .bubble{position:absolute;left:50%;top:5%;transform:translateX(-50%);max-width:88%;
+    padding:11px 18px;border-radius:18px;z-index:9;pointer-events:none;
+    background:#fff;border:3px solid var(--ink);
+    font-size:15px;font-weight:900;color:var(--ink);letter-spacing:.5px;text-align:center;line-height:1.35;
+    box-shadow:0 6px 0 rgba(11,33,96,.35),0 12px 24px rgba(0,20,70,.3);
+    transition:transform .16s cubic-bezier(.3,1.5,.5,1),opacity .2s ease}
+  .bubble::after{content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%) rotate(45deg);
+    width:18px;height:18px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);
+    border-radius:0 0 4px 0}
+  .bubble.pulse{transform:translateX(-50%) scale(1.06)}
+  .bubble.soft{background:#FFF7D6;border-color:#8A6A00;color:#5A4200}
+  .bubble.soft::after{background:#FFF7D6;border-color:#8A6A00}
+  .bubble.cry{background:#FFE9EC;border-color:#8A1F2E;color:#8A1F2E}
+  .bubble.cry::after{background:#FFE9EC;border-color:#8A1F2E}
+  .bubble.sorry{background:#E7F7E9;border-color:#1E6B2E;color:#175424}
+  .bubble.sorry::after{background:#E7F7E9;border-color:#1E6B2E}
+  .bubble.kneel{background:#FFF0B8;border-color:#7A4A00;color:#5A3200;
+    box-shadow:0 6px 0 rgba(122,74,0,.5),0 12px 24px rgba(0,20,70,.35)}
+  .bubble.kneel::after{background:#FFF0B8;border-color:#7A4A00}
+
+  .ring{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
+    width:190px;height:190px;border-radius:50%;border:5px solid rgba(255,255,255,.95);
+    box-shadow:0 0 20px rgba(255,255,255,.65);pointer-events:none;z-index:6;will-change:transform,opacity}
+  .ring.hot{border-color:var(--yellow);box-shadow:0 0 34px var(--yellow),inset 0 0 24px rgba(255,216,77,.5)}
+  .core{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
+    width:190px;height:190px;border-radius:50%;border:3px dashed rgba(255,255,255,.6);
+    pointer-events:none;z-index:5}
+
+  .dmg{position:absolute;z-index:13;pointer-events:none;font-weight:900;color:#fff;
+    -webkit-text-stroke:4px var(--ink);paint-order:stroke fill;white-space:nowrap}
+  .dmg.crit{color:var(--yellow);-webkit-text-stroke:5px #7A3A00}
+
+  .bigcombo{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);z-index:13;
+    pointer-events:none;font-weight:900;font-size:42px;color:var(--yellow);
+    -webkit-text-stroke:7px var(--ink);paint-order:stroke fill;opacity:0;letter-spacing:2px}
+  @keyframes bigPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-8deg)}
+    26%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(3deg)}
+    44%{transform:translate(-50%,-50%) scale(1) rotate(0)}
+    100%{opacity:0;transform:translate(-50%,-120%) scale(1)}}
+  .bigcombo.show{animation:bigPop 1s cubic-bezier(.3,1.4,.5,1) forwards}
+
+  .footGame{position:relative;z-index:6;padding:0 16px calc(15px + env(safe-area-inset-bottom))}
+  .moves{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:10px}
+  .mv{border:3px solid var(--ink);border-radius:17px;padding:11px 0 9px;cursor:pointer;touch-action:none;
+    font-family:inherit;font-weight:900;color:var(--ink);background:#fff;
+    box-shadow:0 5px 0 var(--ink);transition:transform .07s,box-shadow .07s}
+  .mv:active,.mv.down{transform:translateY(5px);box-shadow:0 0 0 var(--ink)}
+  .mv b{display:block;font-size:16px;letter-spacing:1px}
+  .mv i{display:block;font-size:9.5px;font-style:normal;color:#5C6B9E;font-weight:800;margin-top:2px}
+  .mv.m1{background:#DFF0FF}
+  .mv.m2{background:#FFE9D6}
+  .mv.m3{background:#FFE0E0}
+  .punchBtn{width:100%;border:3.5px solid var(--ink);border-radius:22px;padding:16px 0;
+    font-family:inherit;font-size:20px;font-weight:900;letter-spacing:4px;color:#4A2C00;cursor:pointer;
+    touch-action:none;background:linear-gradient(180deg,#FFE57A,var(--yellow) 45%,var(--yellow-deep));
+    box-shadow:0 7px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+  .punchBtn:active,.punchBtn.down{transform:translateY(7px);box-shadow:0 0 0 var(--ink)}
+  .punchBtn.frenzy{background:linear-gradient(180deg,#FF9B6B,#FF4D4D 45%,#C21F1F);color:#fff;
+    animation:fz2 .7s ease-in-out infinite}
+  @keyframes fz2{0%,100%{box-shadow:0 7px 0 var(--ink),0 0 0 0 rgba(255,77,77,.75)}
+    50%{box-shadow:0 7px 0 var(--ink),0 0 0 18px rgba(255,77,77,0)}}
+
+  /* ============ 结算 ============ */
+  .over{position:absolute;inset:0;z-index:30;background:rgba(8,24,74,.96);display:none;
+    flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:30px;text-align:center}
+  .over.on{display:flex}
+  .over h2{font-size:36px;font-weight:900;color:var(--yellow);-webkit-text-stroke:7px var(--ink);
+    paint-order:stroke fill;margin-bottom:4px;letter-spacing:3px}
+  .over img{height:150px;margin:2px 0 6px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+  .over .apology{background:#E7F7E9;border:3px solid #175424;border-radius:18px;padding:14px 20px;
+    color:#124A1F;font-size:16px;font-weight:900;line-height:1.6;max-width:340px}
+  .over .stats{color:#fff;font-size:13px;font-weight:800;line-height:1.9;margin-top:12px;opacity:.92}
+  .over .stats b{color:var(--yellow);font-size:16px}
+  .over .last{color:rgba(255,255,255,.62);font-size:11.5px;font-weight:700;margin-top:10px;line-height:1.7}
+  .over .btns{display:flex;gap:12px;margin-top:18px}
+  .over button{padding:14px 26px;border-radius:18px;border:3.5px solid var(--ink);
+    background:linear-gradient(180deg,#FFE57A,var(--yellow) 45%,var(--yellow-deep));
+    color:#4A2C00;font-family:inherit;font-size:17px;font-weight:900;letter-spacing:2px;
+    box-shadow:0 6px 0 var(--ink);cursor:pointer}
+  .over button.ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="clouds" id="clouds"></div>
+  <div class="bubbles" id="bubbles"></div>
+
+  <!-- ============ 首页 ============ -->
+  <section class="screen home on" id="scrHome">
+    <div class="top">
+      <div class="pill"><span class="dot"></span>今日气值 · 已满</div>
+      <button class="icon-btn" id="sound" aria-label="音效">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0B2160" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 9v6h3l4 3.5V5.5L7 9H4z" fill="#0B2160"/>
+          <path d="M15.5 8.6a4.6 4.6 0 0 1 0 6.8"/>
+          <path d="M18.2 6a8 8 0 0 1 0 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="head">
+      <h1><span>出</span><span>气</span><span>擂</span><span>台</span></h1>
+      <div class="sub">沙包已就位 · 随时开打</div>
+    </div>
+
+    <div class="hero">
+      <div class="halo"></div>
+      <div class="heroWrap">
+        <div class="mat"></div>
+        <img id="heroImg" src="assets/hero_idle.png" alt="沙包角色">
+      </div>
+    </div>
+
+    <div class="footHome">
+      <button class="start" id="startBtn">
+        开始出气
+        <small>SELECT YOUR PUNCHING BAG</small>
+      </button>
+      <div class="levels" id="levels">
+        <div class="lv" data-lv="1"><div class="face">1</div><b>巴掌关</b><i>上手就来</i></div>
+        <div class="lv" data-lv="2"><div class="face">2</div><b>点炮关</b><i>连环引爆</i></div>
+        <div class="lv" data-lv="3"><div class="face">3</div><b>连招关</b><i>往死里弄</i></div>
+      </div>
+      <div class="hint">点「开始出气」选关 · 越往后越解气</div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </section>
+
+  <!-- ============ 游戏 ============ -->
+  <section class="screen game" id="scrGame">
+    <div class="heat" id="heat"></div>
+    <div class="frenzyTint" id="frenzyTint"></div>
+    <div class="flash" id="flash"></div>
+    <div class="rim" id="rim"></div>
+
+    <div class="hud">
+      <div class="topbar">
+        <button class="miniBtn" id="backBtn">‹ 返回</button>
+        <div class="lvTag" id="lvTag">第一关 · 巴掌关</div>
+      </div>
+      <div class="who"><span>正在揍</span><input id="nameInput" maxlength="10" value="张总" placeholder="输入那个人的名字"></div>
+      <div class="bar" id="hpBar"><i id="hpFill"></i><b id="hpText">崩溃度 0%</b></div>
+      <div class="row">
+        <div class="comboBox"><span>连击</span><b id="comboNum">0</b></div>
+        <div class="meta">怒气 <em id="rageNum">0</em>/100<br>最高 <em id="bestNum">0</em></div>
+      </div>
+    </div>
+
+    <div class="arena">
+      <div class="bubble" id="bubble">你也就这点本事。</div>
+      <div class="charWrap" id="charWrap">
+        <img class="char" id="charImg" src="assets/hero_idle.png" alt="沙包">
+        <div class="charMat"></div>
+      </div>
+      <div class="core"></div>
+      <div class="ring" id="ring"></div>
+      <div class="bigcombo" id="bigcombo"></div>
+    </div>
+
+    <div class="footGame">
+      <div class="moves" id="moves"></div>
+      <button class="punchBtn" id="punchBtn">按 住 暴 打</button>
+    </div>
+  </section>
+
+  <!-- ============ 结算 ============ -->
+  <div class="over" id="over">
+    <h2>气 消 了</h2>
+    <img id="overImg" src="assets/face_surrender.png" alt="认错">
+    <div class="apology" id="apology">对不起，我错了。</div>
+    <div class="stats" id="sumText"></div>
+    <div class="last">现实里那口气先存着——<br>这一分钟，你说了算。</div>
+    <div class="btns">
+      <button id="again">再 来 一 次</button>
+      <button id="homeBtn" class="ghost">回 首 页</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const stage=$('stage');
+  const screens={home:$('scrHome'),game:$('scrGame')};
+
+  /* ═══════ 关卡配置 ═══════ */
+  const LEVELS={
+    1:{id:1,name:'巴掌关',tag:'上手就来',ring:1200,critWin:0.15,dmgN:1.6,dmgC:4.5,frenzyMs:8000,
+       moves:[{k:'slap',t:'狂 扇',s:'巴掌招呼',c:'m1'},{k:'stomp',t:'连 踩',s:'一脚一脚',c:'m2'},{k:'boom',t:'爆 炸',s:'鞭炮伺候',c:'m3'}]},
+    2:{id:2,name:'点炮关',tag:'连环引爆',ring:1000,critWin:0.13,dmgN:1.9,dmgC:5.2,frenzyMs:8000,
+       moves:[{k:'boom',t:'摔 炮',s:'啪一声',c:'m3'},{k:'stomp',t:'连环炮',s:'噼里啪啦',c:'m2'},{k:'slap',t:'大炸雷',s:'五雷轰顶',c:'m1'}]},
+    3:{id:3,name:'连招关',tag:'往死里弄',ring:820,critWin:0.11,dmgN:2.2,dmgC:6.0,frenzyMs:9000,
+       moves:[{k:'slap',t:'勾 拳',s:'左右开弓',c:'m1'},{k:'stomp',t:'上勾拳',s:'往天上打',c:'m2'},{k:'boom',t:'终结重拳',s:'一拳结束',c:'m3'}]}
+  };
+  const CN=['','第一关','第二关','第三关'];
+  const hpMax=100, comboMultStep=0.02, comboMultCap=3.0,
+        ragePerHit=2.4, ragePerCrit=4.0, rageMax=100,
+        frenzyDmgMult=2.0, frenzyRingMult=1.55, autoFireMs=215, frenzyFireMs=125;
+
+  /* ═══════ 台词库：情绪闭环的灵魂 ═══════
+     嚣张 → 嘴硬 → 动摇 → 认错 → 求饶 → 跪地求饶 → 正式道歉 */
+  const LINES=[
+    {at:0,  cls:'',      lines:['就这？给我挠痒痒呢？','{n}会怕你？笑话。','你也就这点本事。','打啊，怎么不打了？']},
+    {at:20, cls:'soft',  lines:['行行行，我错了行了吧。','别闹了，差不多得了。','有本事你一直打啊。','哎，你还来劲了是吧？']},
+    {at:40, cls:'cry',   lines:['哎哟……别打了别打了。','我、我真知道错了。','轻点轻点，轻点！','等一下，我们好好说……']},
+    {at:60, cls:'sorry', lines:['对不起！我不该那样对你。','我错了，是真的错了。','是我不好，对不起。','你别打了，我给你道歉。']},
+    {at:78, cls:'sorry', lines:['我错了！我以后再也不敢了！','求你原谅我，对不起！','对不起对不起对不起……','我认输！我彻底认输！']},
+    {at:90, cls:'kneel', lines:['我跪了！我跪了行不行！','你让我做什么都行，求你了。','我给你跪下了……对不起。','都是我的错！饶了我吧！']}
+  ];
+  const FINAL_APOLOGY='{n}错了。{n}正式向你道歉——对不起。';
+
+  const STAGE_IMGS=[
+    {at:0,  img:'assets/hero_idle.png'},
+    {at:20, img:'assets/face_angry.png'},
+    {at:40, img:'assets/face_hit.png'},
+    {at:60, img:'assets/face_cry.png'},
+    {at:78, img:'assets/face_down.png'},
+    {at:90, img:'assets/face_surrender.png'}
+  ];
+  STAGE_IMGS.forEach(s=>{const i=new Image();i.src=s.img;});
+
+  /* ═══════ DOM ═══════ */
+  const ring=$('ring'),charImg=$('charImg'),charWrap=$('charWrap');
+  const hpFill=$('hpFill'),hpText=$('hpText'),hpBar=$('hpBar');
+  const comboNum=$('comboNum'),bestNum=$('bestNum'),rageNum=$('rageNum');
+  const bubble=$('bubble'),flash=$('flash'),bigcombo=$('bigcombo');
+  const punchBtn=$('punchBtn'),over=$('over'),nameInput=$('nameInput');
+  const movesBox=$('moves'),lvTag=$('lvTag');
+
+  let LV=LEVELS[1];
+  const S={hp:0,rage:0,combo:0,best:0,hits:0,crits:0,
+    frenzy:false,frenzyLeft:0,p:0,locked:false,lastT:0,
+    holding:false,autoTimer:0,stageIdx:-1,lineIdx:0,over:false,move:'slap',kneelShown:false};
+
+  const name=()=>(nameInput.value.trim()||'那个人');
+  const fill=t=>t.replace(/\{n\}/g,name());
+
+  /* ── 环 ── */
+  function renderRing(){
+    const s=1+Math.max(0,(1-S.p))*2.1;
+    ring.style.transform=`translate(-50%,-50%) scale(${s.toFixed(3)})`;
+    ring.style.opacity=S.p>1.16?'0':(S.p<1?'0.95':String(Math.max(0,1-(S.p-1)/0.16)));
+    ring.classList.toggle('hot',Math.abs(S.p-1)<=LV.critWin);
+  }
+  function resetRing(){S.p=0;S.locked=false;}
+
+  function loop(t){
+    if(!S.lastT)S.lastT=t;
+    const dt=Math.min(50,t-S.lastT);S.lastT=t;
+    if(!S.over){
+      if(!S.locked){
+        const speed=1/(LV.ring/(S.frenzy?frenzyRingMult:1));
+        S.p+=dt*speed; if(S.p>1.16)S.p=0;
+      }
+      renderRing();
+      if(S.frenzy){S.frenzyLeft-=dt;if(S.frenzyLeft<=0)endFrenzy();}
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* ── 出拳 ── */
+  function punch(move){
+    if(S.over)return;
+    S.move=move||S.move;
+    const crit=Math.abs(S.p-1)<=LV.critWin;
+    const mult=Math.min(comboMultCap,1+S.combo*comboMultStep);
+    const dmg=(crit?LV.dmgC:LV.dmgN)*mult*(S.frenzy?frenzyDmgMult:1);
+
+    S.hits++;S.combo++;
+    if(crit)S.crits++;
+    S.best=Math.max(S.best,S.combo);
+    S.rage=Math.min(rageMax,S.rage+(crit?ragePerCrit:ragePerHit));
+    S.hp=Math.min(hpMax,S.hp+dmg);
+
+    hitFx(crit,dmg);updateStage();updateHUD();
+
+    if(S.rage>=rageMax&&!S.frenzy)startFrenzy();
+    if(S.hp>=hpMax)finish();
+    S.locked=true;
+    setTimeout(resetRing,crit?150:70);
+  }
+
+  /* ── 视觉 ── */
+  const MOVEFX={slap:{e:[600,900],label:'啪'},stomp:{e:[180,110],label:'咚'},boom:{e:[520,1200],label:'砰'}};
+  function hitFx(crit,dmg){
+    charImg.classList.add('kick');setTimeout(()=>charImg.classList.remove('kick'),105);
+    charWrap.classList.remove('shake1','shake2','crit');void charWrap.offsetWidth;
+    charWrap.classList.add(crit?'shake2':'shake1');
+    if(crit)charWrap.classList.add('crit');
+    setTimeout(()=>charWrap.classList.remove('shake1','shake2','crit'),280);
+    floatDmg(dmg,crit);
+    const fx=MOVEFX[S.move]||MOVEFX.slap;
+    if(crit){flashScreen(80);sparks(14);beep(fx.e[1],.075);beep(fx.e[0]*1.6,.05,'square');}
+    else{sparks(4);beep(fx.e[0],.045);}
+    if(navigator.vibrate)navigator.vibrate(crit?[20,18,26]:12);
+    if(S.combo>0&&S.combo%10===0)showBigCombo(S.combo+' 连击！');
+  }
+  function floatDmg(dmg,crit){
+    const el=document.createElement('div');
+    el.className='dmg'+(crit?' crit':'');
+    el.textContent=(crit?'暴击 ':'')+Math.round(dmg*10);
+    el.style.fontSize=(crit?30:20)+'px';
+    el.style.left=(18+Math.random()*56)+'%';el.style.top=(38+Math.random()*16)+'%';
+    stage.appendChild(el);
+    el.animate([
+      {transform:'translate(-50%,0) scale(.5)',opacity:0},
+      {transform:'translate(-50%,-32px) scale(1.15)',opacity:1,offset:.25},
+      {transform:'translate(-50%,-96px) scale(1)',opacity:0}
+    ],{duration:crit?820:620,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>el.remove();
+  }
+  function showBigCombo(txt){
+    bigcombo.textContent=txt;
+    bigcombo.classList.remove('show');void bigcombo.offsetWidth;bigcombo.classList.add('show');
+  }
+  function sparks(n){
+    const r=ring.getBoundingClientRect(),s=stage.getBoundingClientRect();
+    const cx=r.left-s.left+r.width/2,cy=r.top-s.top+r.height/2;
+    for(let i=0;i<n;i++){
+      const el=document.createElement('div');
+      const ang=Math.random()*Math.PI*2,dist=70+Math.random()*140;
+      el.style.cssText=`position:absolute;z-index:12;pointer-events:none;border-radius:50%;
+        width:${5+Math.random()*7}px;height:${5+Math.random()*7}px;
+        left:${cx}px;top:${cy}px;background:${Math.random()>.45?'#FFD84D':'#fff'};box-shadow:0 0 10px #FFD84D`;
+      stage.appendChild(el);
+      el.animate([
+        {transform:'translate(-50%,-50%) scale(1)',opacity:1},
+        {transform:`translate(${Math.cos(ang)*dist-5}px,${Math.sin(ang)*dist-5}px) scale(.15)`,opacity:0}
+      ],{duration:400+Math.random()*280,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>el.remove();
+    }
+  }
+  function flashScreen(ms){flash.classList.add('on');setTimeout(()=>flash.classList.remove('on'),ms);}
+
+  /* ── 狂暴（奖励，不惩罚） ── */
+  function startFrenzy(){
+    S.frenzy=true;S.frenzyLeft=LV.frenzyMs;S.rage=0;
+    $('frenzyTint').classList.add('on');
+    punchBtn.classList.add('frenzy');punchBtn.textContent='狂 暴 中 ！ ！';
+    showBigCombo('狂 暴 ！');flashScreen(160);sparks(26);beep(200,.3,'sawtooth');
+  }
+  function endFrenzy(){
+    S.frenzy=false;S.frenzyLeft=0;
+    $('frenzyTint').classList.remove('on');
+    punchBtn.classList.remove('frenzy');punchBtn.textContent='按 住 暴 打';
+  }
+
+  /* ── 阶段 + 台词 ── */
+  function stageIndex(hp){
+    let idx=0;
+    for(let i=0;i<STAGE_IMGS.length;i++)if(hp>=STAGE_IMGS[i].at)idx=i;
+    return idx;
+  }
+  function updateStage(){
+    if(S.over)return;
+    const idx=stageIndex(S.hp);
+    if(idx!==S.stageIdx){
+      S.stageIdx=idx;
+      if(S.hp<hpMax)charImg.src=STAGE_IMGS[idx].img;
+      const band=LINES[Math.min(idx,LINES.length-1)];
+      say(fill(band.lines[0]),band.cls);
+      S.lineIdx=0;
+      // 进入「跪地求饶」档 → 大字提示
+      if(band.at>=90&&!S.kneelShown){
+        S.kneelShown=true;
+        showBigCombo('跪 地 求 饶');
+        flashScreen(140);sparks(22);beep(150,.35,'sawtooth');
+      }
+    }
+  }
+  function say(text,cls){
+    bubble.textContent=text;
+    bubble.className='bubble'+(cls?' '+cls:'');
+    bubble.classList.add('pulse');
+    setTimeout(()=>bubble.classList.remove('pulse'),170);
+  }
+  function rotateLine(){
+    if(S.over)return;
+    const idx=Math.min(stageIndex(S.hp),LINES.length-1);
+    const band=LINES[idx];
+    S.lineIdx=(S.lineIdx+1)%band.lines.length;
+    say(fill(band.lines[S.lineIdx]),band.cls);
+  }
+
+  /* ── 终局：认错道歉 ── */
+  function finish(){
+    if(S.over)return;
+    S.over=true;
+    charImg.src='assets/face_surrender.png';
+    say(fill(FINAL_APOLOGY),'sorry');
+    flashScreen(500);sparks(54);
+    beep(120,.6,'sawtooth');setTimeout(()=>beep(80,.7,'square'),150);
+    updateHUD();
+    const acc=Math.round(S.crits/Math.max(1,S.hits)*100);
+    setTimeout(()=>{
+      $('apology').textContent=fill(FINAL_APOLOGY);
+      $('sumText').innerHTML=
+        `你出手 <b>${S.hits}</b> 次　暴击 <b>${S.crits}</b> 次（${acc}%）<br>`+
+        `最高连击 <b>${S.best}</b>　<span style="opacity:.8">${LV.name}</span><br>`+
+        `<span style="opacity:.75;font-size:12px">${name()} 已彻底崩溃</span>`;
+      over.classList.add('on');
+    },1000);
+  }
+
+  /* ── HUD ── */
+  function updateHUD(){
+    const pct=S.hp/hpMax*100;
+    hpFill.style.width=pct+'%';
+    hpText.textContent='崩溃度 '+Math.round(pct)+'%';
+    hpBar.classList.toggle('warn',pct>=60);
+    comboNum.textContent=S.combo;
+    comboNum.classList.remove('kick');void comboNum.offsetWidth;
+    if(S.combo>0){comboNum.classList.add('kick');setTimeout(()=>comboNum.classList.remove('kick'),90);}
+    bestNum.textContent=S.best;
+    rageNum.textContent=Math.round(S.rage);
+    document.documentElement.style.setProperty('--hot',Math.min(1,S.combo/45).toFixed(2));
+  }
+
+  /* ── 音效 ── */
+  let ac=null;
+  function beep(freq,dur,type='triangle'){
+    try{
+      ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+      if(ac.state==='suspended')ac.resume();
+      const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+      o.type=type;o.frequency.setValueAtTime(freq,t);
+      o.frequency.exponentialRampToValueAtTime(Math.max(60,freq*.55),t+dur);
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.13,t+.012);
+      g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur+.02);
+    }catch(e){}
+  }
+
+  /* ── 输入 ── */
+  function startHold(e,move){
+    e.preventDefault();e.stopPropagation();
+    if(S.over)return;
+    S.holding=true;punchBtn.classList.add('down');
+    punch(move);
+    clearInterval(S.autoTimer);
+    S.autoTimer=setInterval(()=>{
+      if(!S.holding||S.over){clearInterval(S.autoTimer);return;}
+      punch(move);
+      if(S.hits%4===0)rotateLine();
+    },S.frenzy?frenzyFireMs:autoFireMs);
+  }
+  function stopHold(){S.holding=false;punchBtn.classList.remove('down');clearInterval(S.autoTimer);}
+
+  punchBtn.addEventListener('pointerdown',e=>startHold(e,'slap'));
+  stage.addEventListener('pointerdown',e=>{
+    if(e.target.closest('.footGame')||e.target.closest('#over')||e.target.closest('input')
+      ||e.target.closest('.topbar')||e.target.closest('#scrHome'))return;
+    startHold(e,'slap');
+  });
+  window.addEventListener('pointerup',stopHold);
+  window.addEventListener('pointercancel',stopHold);
+  nameInput.addEventListener('keydown',e=>e.stopPropagation());
+
+  /* ── 屏幕切换 ── */
+  function goto(scr){
+    Object.keys(screens).forEach(k=>screens[k].classList.toggle('on',k===scr));
+    document.body.classList.toggle('playing',scr==='game');
+  }
+  function resetGame(level){
+    LV=LEVELS[level]||LEVELS[1];
+    stopHold();
+    Object.assign(S,{hp:0,rage:0,combo:0,best:0,hits:0,crits:0,frenzy:false,frenzyLeft:0,
+      p:0,locked:false,lastT:0,holding:false,autoTimer:0,stageIdx:-1,lineIdx:0,over:false,
+      move:LV.moves[0].k,kneelShown:false});
+    clearInterval(S.autoTimer);
+    $('frenzyTint').classList.remove('on');
+    punchBtn.classList.remove('frenzy');punchBtn.textContent='按 住 暴 打';
+    charImg.src='assets/hero_idle.png';
+    over.classList.remove('on');
+    lvTag.textContent=CN[LV.id]+' · '+LV.name;
+    // 招式按钮
+    movesBox.innerHTML='';
+    LV.moves.forEach(m=>{
+      const b=document.createElement('button');
+      b.className='mv '+m.c;b.dataset.move=m.k;
+      b.innerHTML='<b>'+m.t+'</b><i>'+m.s+'</i>';
+      b.addEventListener('pointerdown',e=>startHold(e,m.k));
+      movesBox.appendChild(b);
+    });
+    say('……又换人了？来吧。','');
+    updateStage();updateHUD();
+    goto('game');
+  }
+  function playLevel(level){ resetGame(level); }
+
+  /* ── 首页交互 ── */
+  const levels=$('levels'),toast=$('toast');
+  let tt;
+  function say2(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1500);}
+  $('startBtn').addEventListener('click',function(){
+    const open=levels.classList.toggle('open');
+    this.querySelector('small').textContent=open?'PICK ONE & LET IT OUT':'SELECT YOUR PUNCHING BAG';
+    if(open)say2('选一个关卡，开打！');
+  });
+  document.querySelectorAll('.lv').forEach(el=>{
+    el.addEventListener('click',()=>playLevel(Number(el.dataset.lv)));
+  });
+  $('sound').addEventListener('click',function(){
+    this.style.opacity=this.style.opacity==='.45'?'1':'.45';
+    say2(this.style.opacity==='1'?'音效已开':'音效已关');
+  });
+  var hero=document.getElementById('heroImg');
+  var pool=['assets/hero_idle.png','assets/hero_dizzy.png','assets/hero_down.png'],hi=0;
+  hero.addEventListener('click',function(){
+    hi=(hi+1)%pool.length;hero.style.opacity='.25';
+    var nxt=new Image();nxt.onload=function(){hero.src=pool[hi];hero.style.opacity='1';};nxt.src=pool[hi];
+  });
+
+  /* ── 结算按钮 ── */
+  over.addEventListener('click',e=>{
+    if(e.target.id==='again'){e.stopPropagation();resetGame(LV.id);}
+    if(e.target.id==='homeBtn'){e.stopPropagation();over.classList.remove('on');goto('home');}
+  });
+  $('backBtn').addEventListener('click',e=>{e.stopPropagation();stopHold();goto('home');});
+
+  /* ── 背景装饰 ── */
+  (function(){
+    var cf=[{w:120,h:34,top:'7%',dur:34,delay:0,op:.6},{w:88,h:26,top:'15%',dur:27,delay:-9,op:.45},
+            {w:150,h:42,top:'26%',dur:41,delay:-20,op:.32},{w:70,h:22,top:'38%',dur:24,delay:-14,op:.22}];
+    cf.forEach(function(c){var d=document.createElement('div');d.className='cloud';
+      d.style.width=c.w+'px';d.style.height=c.h+'px';d.style.top=c.top;d.style.opacity=c.op;
+      d.style.animationDuration=c.dur+'s';d.style.animationDelay=c.delay+'s';$('clouds').appendChild(d);});
+    for(var i=0;i<16;i++){var b=document.createElement('div'),s=6+Math.random()*16;b.className='bub';
+      b.style.width=s+'px';b.style.height=s+'px';b.style.left=(Math.random()*100)+'%';
+      b.style.animationDuration=(9+Math.random()*10)+'s';b.style.animationDelay=(-Math.random()*14)+'s';
+      $('bubbles').appendChild(b);}
+    document.querySelectorAll('h1 span').forEach((s,i)=>s.style.animationDelay=(i*0.09)+'s');
+  })();
+
+  /* ── 调试：?lv=2&hp=70&combo=22&name=李经理 ；?final=1；?screen=game ── */
+  (function(){
+    const q=new URLSearchParams(location.search);
+    if(q.get('name'))nameInput.value=q.get('name');
+    if(q.has('open')){
+      levels.classList.add('open');
+      document.querySelector('#startBtn small').textContent='PICK ONE & LET IT OUT';
+    }
+    const lv=Number(q.get('lv'))||0;
+    if(q.get('screen')==='game'||lv||q.has('hp')||q.has('final')){
+      resetGame(lv||1);
+      if(q.has('hp')){
+        S.hp=Math.max(0,Math.min(hpMax,Number(q.get('hp'))||0));
+        S.combo=Number(q.get('combo'))||0;S.best=Math.max(S.best,S.combo);
+        S.rage=Number(q.get('rage'))||0;S.hits=S.combo;S.crits=Math.round(S.combo*.35);
+        updateStage();updateHUD();
+      }
+      if(q.has('final')){
+        S.hits=Number(q.get('hit'))||86;S.crits=Number(q.get('crit'))||31;S.best=Number(q.get('best'))||27;
+        S.hp=hpMax;finish();
+      }
+    }
+  })();
+
+  updateHUD();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>怪兽课代表 v9</title>
+<style>
+  :root{
+    --bg:#FFF6FB; --card:#FFFFFF; --ink:#3A3340; --muted:#8B8494;
+    --mint:#5FD3BE; --mint-d:#2FB6A0; --pink:#FF9EC4; --pink-d:#F06A9E;
+    --yellow:#FFD36B; --purple:#B79CFF; --blue:#7FB8FF; --line:#F0E6EE;
+    --shadow:0 6px 20px rgba(255,140,190,.14);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);overflow-x:hidden}
+  #app{max-width:480px;margin:0 auto;min-height:100%;padding:0 16px 86px}
+  .top{display:flex;align-items:center;justify-content:space-between;
+    padding:16px 4px 6px}
+  .who{font-weight:700;font-size:15px}
+  .stat{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+  .coin{background:#FFF3DC;color:#C98A1E;padding:4px 10px;border-radius:999px;font-weight:700}
+  .view{display:none;animation:fade .25s ease}
+  .view.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h1{font-size:24px;margin:6px 0 2px;font-weight:800}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+  .hero{background:linear-gradient(135deg,#FFE3F0,#E6F7F2);
+    border-radius:24px;padding:18px;display:flex;align-items:center;gap:14px;
+    box-shadow:var(--shadow);margin-bottom:16px;position:relative;overflow:hidden}
+  .hero:after{content:'';position:absolute;right:-20px;bottom:-24px;width:120px;height:90px;background:rgba(255,255,255,.45);border-radius:48% 52% 40% 60%;transform:rotate(-12deg)}
+  .hero .emo{font-size:54px;line-height:1}
+  .hero .t{font-weight:800;font-size:17px}
+  .hero .d{font-size:12px;color:var(--muted);margin-top:3px}
+  .btn{display:block;width:100%;border:none;border-radius:18px;padding:16px;
+    font-size:16px;font-weight:800;color:#fff;margin-bottom:12px;cursor:pointer;
+    box-shadow:var(--shadow);transition:transform .08s}
+  .btn:active{transform:scale(.97)}
+  .btn.mint{background:linear-gradient(135deg,var(--mint),var(--mint-d))}
+  .btn.pink{background:linear-gradient(135deg,var(--pink),var(--pink-d))}
+  .btn.blue{background:linear-gradient(135deg,var(--blue),#5A93F0)}
+  .btn.ghost{background:#fff;color:var(--muted);border:1.5px solid var(--line);box-shadow:none;font-weight:700}
+  .card{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+  .row{display:flex;gap:10px}
+  .row>*{flex:1}
+  .small{font-size:12px;color:var(--muted)}
+  /* battle */
+  .mon{text-align:center;padding:10px 0 4px}
+  .mon .face{font-size:74px;animation:bob 1.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .mon .nm{font-weight:800;font-size:15px;margin-top:2px}
+  .hp{height:12px;background:#FFE3EC;border-radius:999px;overflow:hidden;margin:8px 0 2px}
+  .hp>i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--pink-d));transition:width .3s}
+  .hearts{font-size:18px;letter-spacing:3px;text-align:center;margin:6px 0 10px}
+  .q{font-size:17px;font-weight:700;line-height:1.5;margin:6px 0 12px}
+  .opt{display:block;width:100%;text-align:left;background:#FBF4FA;border:1.5px solid var(--line);
+    border-radius:14px;padding:13px 14px;font-size:15px;margin-bottom:9px;cursor:pointer;color:var(--ink)}
+  .opt:active{transform:scale(.98)}
+  .opt.ok{background:#E4F8F1;border-color:var(--mint);color:#1c8a76}
+  .opt.no{background:#FFE9EF;border-color:var(--pink-d);color:#c93a6c}
+  .opt.dim{opacity:.45}
+  .inp{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;
+    font-size:16px;margin-bottom:10px;outline:none;background:#fff}
+  .inp:focus{border-color:var(--mint)}
+  .speak{background:#EAF3FF;border:none;color:#3a7bd5;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:10px}
+  .ex{background:#FFF7E6;border-radius:12px;padding:10px 12px;font-size:13px;color:#9a6a13;margin-top:6px;display:none}
+  .ex.on{display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  .chip{background:#FBF4FA;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer}
+  .chip.pick{background:var(--mint);color:#fff;border-color:var(--mint)}
+  .chip.on{background:var(--mint);color:#fff;border-color:var(--mint)}
+  .cats{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .cat{border:1.5px dashed var(--line);border-radius:14px;padding:10px;min-height:46px}
+  .cat .lab{font-size:12px;color:var(--muted);margin-bottom:4px}
+  .cat .got{display:inline-block;background:#EAF3FF;border-radius:999px;padding:5px 10px;font-size:13px;margin:3px}
+  .score-big{text-align:center;font-size:46px;font-weight:900;margin:8px 0}
+  .loot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+  .loot .it{background:#FFF3DC;border-radius:14px;padding:8px 12px;font-size:13px;font-weight:700;color:#C98A1E}
+  .nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;
+    display:flex;background:#fff;border-top:1px solid var(--line);padding:8px 6px;
+    padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .nav button{flex:1;background:none;border:none;color:var(--muted);font-size:12px;font-weight:700;
+    display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+  .nav button .ic{font-size:20px}
+  .nav button.on{color:var(--pink-d)}
+  .tag{display:inline-block;background:#F1ECFB;color:#7a5fd0;border-radius:999px;padding:2px 9px;font-size:11px;margin-left:6px}
+  textarea.inp{resize:vertical;min-height:64px}
+  .field{margin-bottom:10px}
+  .field label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{background:#FBF4FA;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;color:var(--ink)}
+  .seg button.on{background:var(--mint);color:#fff;border-color:var(--mint)}
+  .wrong-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .bar{height:8px;background:#F0E6EE;border-radius:999px;overflow:hidden;margin-top:4px}
+  .bar>i{display:block;height:100%;background:var(--mint)}
+  .pack-card{background:linear-gradient(135deg,#FFF0F7,#EAF7F2);border:1.5px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px}
+  .quest-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .quest-row{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;margin:8px 0}
+  .quest-ico{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:#FFF3DC}
+  .quest-name{font-weight:800;font-size:14px}.quest-desc{font-size:12px;color:var(--muted);margin-top:2px}
+  .pill{font-size:12px;font-weight:800;border-radius:999px;padding:5px 9px;background:#EAF7F2;color:#1c8a76}
+  .wave-card{background:linear-gradient(135deg,#FFF9E8,#F4F0FF);border:1.5px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px}
+  .wave-title{font-weight:900;font-size:15px;margin-bottom:5px}.wave-desc{font-size:12px;color:var(--muted);line-height:1.5}
+  .pack-card .ttl{font-weight:800;font-size:14px;margin-bottom:6px}
+  .hint{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5}
+  /* 手写画布 */
+  .write-wrap{margin:6px 0}
+  .hw-canvas{display:block;background:#fff;border:1.5px solid var(--line);border-radius:14px;touch-action:none;width:100%}
+  .hw-ans{display:none;margin-top:8px;padding:10px 12px;background:#EAF7F2;border-radius:12px;font-size:20px;font-weight:800;color:#1c8a76;text-align:center}
+  .hw-btns{display:flex;gap:10px;margin-top:10px}
+  .hw-btns button{flex:1}
+  .hw-toggle{font-size:12px;color:var(--mint-d);margin-top:8px;cursor:pointer;text-decoration:underline;text-align:center}
+  .filein{font-size:12px;color:var(--muted);margin-bottom:8px}
+  /* 战斗反馈 / 游戏感 */
+  .prog{text-align:center;font-size:12px;color:var(--muted);font-weight:700;margin:2px 0 2px}
+  .combo{text-align:center;font-weight:900;font-size:15px;color:var(--pink-d);height:20px;line-height:20px}
+  .face.hit{animation:hit .35s ease}
+  @keyframes hit{0%{transform:scale(1)}30%{transform:scale(.8) rotate(5deg);filter:brightness(1.5)}100%{transform:scale(1)}}
+  .face.shake{animation:shake .4s ease}
+  @keyframes shake{0%,100%{transform:translateY(0)}20%{transform:translateX(-9px) rotate(-7deg)}40%{transform:translateX(9px) rotate(7deg)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+  .float{position:fixed;z-index:80;font-weight:900;font-size:24px;pointer-events:none;animation:rise .9s ease-out forwards}
+  @keyframes rise{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-64px)}}
+  .fb{display:none;margin-top:10px;padding:12px 14px;border-radius:14px;font-weight:800;font-size:16px;text-align:center;line-height:1.4}
+  .fb.ok{display:block;background:#E4F8F1;color:#1c8a76;border:1.5px solid var(--mint)}
+  .fb.no{display:block;background:#FFE9EF;color:#c93a6c;border:1.5px solid var(--pink-d)}
+  .hw-ans{display:none;margin-top:8px;padding:10px 12px;background:#EAF7F2;border-radius:12px;font-size:20px;font-weight:800;color:#1c8a76;text-align:center}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <div class="who">柚子的怪兽基地 <span class="tag" id="gradeTag">今日地图</span></div>
+    <div class="stat"><span class="coin">💰 <b id="coinN">0</b></span></div>
+  </div>
+
+  <!-- HOME -->
+  <section class="view on" id="vHome">
+    <div class="hero">
+      <div class="emo" id="heroEmo">🐲</div>
+      <div>
+        <div class="t">今天去哪张地图巡逻？</div>
+        <div class="d" id="heroSub">课代表已经把怪兽放出来了</div>
+      </div>
+    </div>
+
+    <!-- 内容包选择 -->
+    <div class="pack-card">
+      <div class="ttl">🗺️ 今日地图</div>
+      <div class="chips" id="packChips"></div>
+      <div class="hint">「今日小巡逻」会跨语文、数学、英语综合出题；「今晚突击 Boss」只打当前地图。去右下角「家长」投喂新内容，就能生成新地图。</div>
+    </div>
+
+    <div class="quest-card">
+      <div style="font-weight:900;margin-bottom:6px">今日任务</div>
+      <div class="quest-row"><div class="quest-ico">🌿</div><div><div class="quest-name">小巡逻</div><div class="quest-desc">6 题以内，抓快忘的怪</div></div><span class="pill">轻松</span></div>
+      <div class="quest-row"><div class="quest-ico">⚡</div><div><div class="quest-name">突击 Boss</div><div class="quest-desc">热身、精英、Boss 三波</div></div><span class="pill">考前</span></div>
+      <div class="quest-row"><div class="quest-ico">🏃</div><div><div class="quest-name">逃跑怪</div><div class="quest-desc">昨天没抓住的，今天优先来</div></div><span class="pill" id="runN">0 只</span></div>
+    </div>
+
+    <button class="btn mint" onclick="startBattle('daily')">🌿 今日小巡逻（语数外综合）</button>
+    <button class="btn pink" id="cramBtn" onclick="startBattle('cram')">⚡ 今晚突击 Boss</button>
+
+    <div class="card">
+      <div class="row">
+        <div><div class="small">战利品</div><div style="font-weight:800;font-size:18px" id="eqN">0</div></div>
+        <div><div class="small">怪兽图鉴</div><div style="font-weight:800;font-size:18px" id="dxN">0</div></div>
+        <div><div class="small">逃跑怪</div><div style="font-weight:800;font-size:18px" id="rvN">0</div></div>
+      </div>
+    </div>
+    <div class="small" style="text-align:center;margin-top:4px">学习藏进地图里。这里只管巡逻、打怪、抓逃跑怪。</div>
+  </section>
+
+  <!-- BATTLE -->
+  <section class="view" id="vBattle">
+    <div class="mon">
+      <div class="face" id="mFace">🐲</div>
+      <div class="nm" id="mName">小怪</div>
+      <div class="prog" id="prog"></div>
+      <div class="combo" id="combo"></div>
+    </div>
+    <div class="hp"><i id="mHp" style="width:100%"></i></div>
+    <div class="hearts" id="hearts">❤️❤️❤️</div>
+    <div class="wave-card" id="waveCard" style="display:none"><div class="wave-title" id="waveTitle"></div><div class="wave-desc" id="waveDesc"></div></div>
+    <div class="card">
+      <div class="q" id="qTxt"></div>
+      <div id="qBody"></div>
+      <div class="fb" id="fb"></div>
+      <div class="ex" id="exBox"></div>
+    </div>
+    <button class="btn ghost" id="nextBtn" style="display:none" onclick="nextQ()">下一题 →</button>
+  </section>
+
+  <!-- RESULT -->
+  <section class="view" id="vResult">
+    <div class="card" style="text-align:center">
+      <div id="resFace" style="font-size:60px">🎉</div>
+      <div class="score-big" id="resScore">0</div>
+      <div class="small" id="resTitle">本关结束</div>
+      <div id="resStars" style="font-size:32px;text-align:center;margin:4px 0 2px"></div>
+      <div class="loot" id="resLoot"></div>
+      <div class="small" id="resWrong"></div>
+    </div>
+    <button class="btn ghost" onclick="go('vHome')">回基地</button>
+    <button class="btn mint" id="againBtn" onclick="replay()">再打一关</button>
+  </section>
+
+  <!-- CODEX -->
+  <section class="view" id="vCodex">
+    <h1>战利品 & 图鉴</h1>
+    <div class="sub">打过的怪、掉落的装备，都在这里</div>
+    <div class="card"><div class="small" style="margin-bottom:8px;font-weight:700">⚔️ 装备</div><div id="eqList"></div></div>
+    <div class="card"><div class="small" style="margin-bottom:8px;font-weight:700">📖 怪兽图鉴</div><div id="dxList" class="chips"></div></div>
+  </section>
+
+  <!-- PARENT -->
+  <section class="view" id="vParent">
+    <h1>家长投喂台</h1>
+    <div class="sub">只做两件事：投喂资料 · 看逃跑怪</div>
+
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:6px">📦 地图包管理</div>
+      <div class="field"><label>当前地图（导入 / 加题都会进这个包）</label>
+        <select id="packSel" class="inp" onchange="onPackSel()"></select></div>
+      <div class="row">
+        <button class="btn ghost" onclick="newPack()">➕ 新建地图</button>
+        <button class="btn ghost" onclick="delPack()">🗑 删当前地图</button>
+      </div>
+      <div class="hint">新建时填写「包名 / 学科 / 年级」，例如：语文·四上·第二单元。建好就能往里喂题。</div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:6px">📥 投喂资料（进当前地图）</div>
+      <div class="hint" style="margin-bottom:8px">两种办法任选：① 准备好一份 .txt / .md 文件直接<b>上传</b>；② 在下面<b>粘贴</b>。每行一题，用 <b>竖线 |</b> 分隔（逗号容易混进内容里，别用逗号）。<br>
+      • 选择题：题干 | 选项A | 选项B | 选项C | 选项D | 答案序号(1-4)<br>
+      • 写/默写：题干 | 正确答案（如「看拼音写：jù（__说）| 据」，不写题型也能自动猜）<br>
+      • 句式（必须写 tf）：题干 | 关键词1/关键词2<br>
+      不写题型也行：4 个选项+末位序号=选择题；否则当写/默写。</div>
+      <input type="file" id="fileIn" accept=".txt,.md,text/plain,image/*" class="inp filein">
+      <textarea class="inp" id="pasteBox" placeholder="例：&#10;观潮按什么顺序写 | 潮来前-潮来时-潮去后 | 春-夏-秋-冬 | 早-中-晚 | 1&#10;看拼音写词 | jù说 | 据&#10;听写（把题干写成词即可）| 奇观"></textarea>
+      <div class="row">
+        <button class="btn ghost" onclick="fillTpl()">📋 填模板</button>
+        <button class="btn blue" onclick="importPaste()">导入到「当前地图」</button>
+      </div>
+      <div class="small" id="importInfo"></div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:6px">✏️ 手动加一题（进当前地图）</div>
+      <div class="hint">不想拼格式，就点这里一题一题加。听音题/填空默写会自动朗读。</div>
+      <button class="btn ghost" onclick="addOneQ()">加一题</button>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:8px">📊 掌握度（当前地图）</div>
+      <div id="masteryBox"></div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:8px">🏃 逃跑怪 / 薄弱项</div>
+      <div id="wrongBox"></div>
+    </div>
+
+    <div class="row">
+      <button class="btn ghost" onclick="resetAll()">重置进度</button>
+      <button class="btn ghost" onclick="resetPacks()">恢复示例包</button>
+    </div>
+  </section>
+
+  <div class="nav">
+    <button class="on" onclick="go('vHome')"><span class="ic">🏠</span>基地</button>
+    <button onclick="go('vCodex')"><span class="ic">🎒</span>图鉴</button>
+    <button onclick="go('vParent')"><span class="ic">🔧</span>家长</button>
+  </div>
+</div>
+
+<script>
+/* ============ 预置示例包：语文 四上 第一单元（来自考点梳理PDF） ============ */
+const PRESET_P1=[
+  {t:'lc',cat:'会认字',tts:'芦苇的苇。请选：苇。',q:'听词语，选出“芦苇”的“苇”。',o:['苇','伟','尾','纬'],a:0,ex:'苇 wěi：芦苇。'},
+  {t:'lc',cat:'会认字',tts:'鸟巢的巢。请选：巢。',q:'听词语，选出“鸟巢”的“巢”。',o:['巢','潮','吵','抄'],a:0,ex:'巢 cháo：鸟巢。'},
+  {t:'lc',cat:'会认字',tts:'霸占的霸。请选：霸。',q:'听词语，选出“霸占”的“霸”。',o:['霸','坝','罢','笆'],a:0,ex:'霸 bà：霸占。'},
+  {t:'lc',cat:'会认字',tts:'稻穗的穗。请选：穗。',q:'听词语，选出“稻穗”的“穗”。',o:['穗','碎','岁','遂'],a:0,ex:'穗 suì：稻穗。'},
+  {t:'lc',cat:'会认字',tts:'冒昧的昧。请选：昧。',q:'听词语，选出“冒昧”的“昧”。',o:['昧','妹','眉','梅'],a:0,ex:'昧 mèi：冒昧。'},
+  {t:'lc',cat:'会认字',tts:'坠落的坠。请选：坠。',q:'听词语，选出“坠落”的“坠”。',o:['坠','缀','追','堕'],a:0,ex:'坠 zhuì：坠落。'},
+  {t:'lc',cat:'会认字',tts:'人声鼎沸的鼎。请选：鼎。',q:'听词语，选出“人声鼎沸”的“鼎”。',o:['鼎','顶','盯','钉'],a:0,ex:'鼎 dǐng：鼎盛。'},
+  {t:'lc',cat:'会认字',tts:'萤火虫的萤。请选：萤。',q:'听词语，选出“萤火虫”的“萤”。',o:['萤','迎','影','营'],a:0,ex:'萤 yíng：萤火虫。'},
+  {t:'mc',cat:'多音字',q:'“薄雾”的“薄”读什么？',o:['bó（单薄/薄雾）','báo（薄饼/薄片）'],a:0,ex:'书面、合成词中读 bó，如薄雾、单薄。'},
+  {t:'mc',cat:'多音字',q:'“黑咕隆咚”的“隆”读什么？',o:['lōng（口语词）','lóng（兴隆）'],a:0,ex:'“黑咕隆咚”是口语，隆读 lōng。'},
+  {t:'mc',cat:'多音字',q:'“句读”的“读”读什么？',o:['dú（读书）','dòu（句读）'],a:1,ex:'“读”作标点停顿讲时读 dòu，如句读。'},
+  {t:'mc',cat:'多音字',q:'“熟食”的“熟”读什么？',o:['shú（熟练）','shóu（口语熟食）'],a:1,ex:'口语里说熟食读 shóu，书面读 shú。'},
+  {t:'wr',cat:'会写字',tts:'jù',q:'看拼音写汉字：jù（__ 说）',a:'据',ex:'据：据说、根据。'},
+  {t:'wr',cat:'会写字',tts:'dūn',q:'看拼音写汉字：dūn（__ 下）',a:'蹲',ex:'蹲：蹲下。'},
+  {t:'wr',cat:'会写字',tts:'bēng',q:'看拼音写词：山__ 地裂（bēng）',a:'崩',ex:'崩：山崩地裂。'},
+  {t:'wr',cat:'会写字',tts:'fán xīng',q:'看拼音写词：__ 星（fán xīng）',a:'繁星',ex:'繁星：密密麻麻的星星。'},
+  {t:'wr',cat:'会写字',tts:'suí',q:'看拼音写汉字：__ 着（suí）',a:'随',ex:'随：逐渐、随便。'},
+  {t:'wr',cat:'会写字',tts:'zhú',q:'看拼音写汉字：__ 渐（zhú）',a:'逐',ex:'逐：逐渐。'},
+  {t:'wr',cat:'会写字',tts:'shà',q:'看拼音写汉字：__ 时（shà）',a:'霎',ex:'霎：霎时（极短的时间）。'},
+  {t:'wr',cat:'会写字',tts:'huái',q:'看拼音写汉字：__ 抱（huái）',a:'怀',ex:'怀：怀抱。'},
+  {t:'wr',cat:'会写字',tts:'dī',q:'看拼音写汉字：大__（dī）',a:'堤',ex:'堤：大堤。'},
+  {t:'wr',cat:'会写字',tts:'hào dàng',q:'看拼音写词：浩浩__ __（dàng）',a:'荡荡',ex:'浩浩荡荡：水势大，形容气势雄壮。'},
+  {t:'wr',cat:'会写字',tts:'jì',q:'看拼音写汉字：__ 静（jì）',a:'寂',ex:'寂：寂静、寂寞。'},
+  {t:'mc',cat:'形近字',q:'选字填空：__ 说 这是真的。',o:['据','剧'],a:0,ex:'据：根据、据说。剧：剧本。'},
+  {t:'mc',cat:'形近字',q:'选字填空：山__ 地裂。',o:['崩','蹦'],a:0,ex:'崩：崩裂。蹦：蹦跳。'},
+  {t:'mc',cat:'形近字',q:'选字填空：__ 车 排队。',o:['堵','赌'],a:0,ex:'堵：堵塞。赌：赌博。'},
+  {t:'mc',cat:'形近字',q:'选字填空：大__ 宽阔。',o:['堤','提'],a:0,ex:'堤：堤坝。提：提出。'},
+  {t:'mc',cat:'形近字',q:'选字填空：__ 话 投机。',o:['谈','淡'],a:0,ex:'谈：谈话。淡：平淡。'},
+  {t:'mc',cat:'形近字',q:'选字填空：浪__ 汹涌。',o:['潮','嘲'],a:0,ex:'潮：潮水。嘲：嘲笑。'},
+  {t:'mc',cat:'形近字',q:'选字填空：__ 时 安静。',o:['霎','受'],a:0,ex:'霎：霎时。受：接受。'},
+  {t:'mc',cat:'形近字',q:'选字填空：__ 愧 不如。',o:['惭','渐'],a:0,ex:'惭：惭愧。渐：逐渐。'},
+  {t:'mc',cat:'形近字',q:'选字填空：苍__ 万里。',o:['蝇','绳'],a:0,ex:'蝇：苍蝇。绳：绳子。'},
+  {t:'wr',cat:'词语表',tts:'奇观',q:'听写：系统读词，你写出（奇观）',a:'奇观',ex:'奇观：雄伟美丽而又罕见的景象。'},
+  {t:'wr',cat:'词语表',tts:'逐渐',q:'听写：系统读词，你写出（逐渐）',a:'逐渐',ex:'逐渐：渐渐。'},
+  {t:'wr',cat:'词语表',tts:'霎时',q:'听写：系统读词，你写出（霎时）',a:'霎时',ex:'霎：极短的时间。'},
+  {t:'wr',cat:'词语表',tts:'风平浪静',q:'听写：系统读词，你写出（风平浪静）',a:'风平浪静',ex:'风平浪静：没有风浪，平静。'},
+  {t:'wr',cat:'词语表',tts:'齐头并进',q:'听写：系统读词，你写出（齐头并进）',a:'齐头并进',ex:'齐头并进：不分先后，一起前进。'},
+  {t:'wr',cat:'词语表',tts:'山崩地裂',q:'听写：系统读词，你写出（山崩地裂）',a:'山崩地裂',ex:'山崩地裂：形容声势巨大。'},
+  {t:'wr',cat:'词语表',tts:'密密麻麻',q:'听写：系统读词，你写出（密密麻麻）',a:'密密麻麻',ex:'密密麻麻：又多又密。'},
+  {t:'wr',cat:'词语表',tts:'鹅卵',q:'听写：系统读词，你写出（鹅卵）',a:'鹅卵',ex:'鹅卵：鹅卵石。'},
+  {t:'st',cat:'四字词语',q:'把下面的词语拖到正确的类别（点词语→点类别）',
+    items:['人声鼎沸','低声细语','若隐若现','浩浩荡荡','风平浪静','响彻云霄','窃窃私语','半明半昧','密密麻麻','山崩地裂','鸦雀无声','无拘无束','漫天卷地','隐隐约约'],
+    map:{'人声鼎沸':'声音大','响彻云霄':'声音大','低声细语':'声音小','窃窃私语':'声音小','鸦雀无声':'声音小',
+      '若隐若现':'ABAC式','半明半昧':'ABAC式','无拘无束':'ABAC式','浩浩荡荡':'AABB式','密密麻麻':'AABB式','隐隐约约':'AABB式',
+      '风平浪静':'其他','山崩地裂':'其他','漫天卷地':'其他'},
+    cats:['声音大','声音小','ABAC式','AABB式','其他'],
+    ex:'四字词语按“声音大小 / ABAC / AABB / 其他”归类积累。'},
+  {t:'tf',cat:'句式',q:'把字句改被字句：浪潮把大地震得颤动起来。',kw:['被','大地','颤动'],ex:'大地被浪潮震得颤动起来。'},
+  {t:'tf',cat:'句式',q:'被字句改把字句：大地被浪潮震得颤动起来。',kw:['把','浪潮','颤动'],ex:'浪潮把大地震得颤动起来。'},
+  {t:'fl',cat:'背诵',q:'《观潮》填空：浪潮越来越近，犹如千万匹白色战马________。',a:'齐头并进',ex:'齐头并进：一起前进。'},
+  {t:'fl',cat:'背诵',q:'《观潮》填空：那声音如同________，好像大地都被震得颤动起来。',a:'山崩地裂',ex:'山崩地裂：形容声音巨大。'},
+  {t:'fl',cat:'背诵',q:'《观潮》填空：________，好像大地都被震得颤动起来。（声音如同…）',a:'山崩地裂',ex:'用“山崩地裂”写大潮的声音。'},
+  {t:'mc',cat:'课文理解',q:'《观潮》是按什么顺序写的？',o:['潮来前—潮来时—潮去后','春—夏—秋—冬','早—中—晚'],a:0,ex:'课文按时间推进：潮来前、潮来时、潮去后。'},
+  {t:'mc',cat:'课文理解',q:'《繁星》的作者是？',o:['巴金','冰心','叶圣陶','鲁迅'],a:0,ex:'《繁星》作者巴金，按时间写家乡、南京、海上三处星。'},
+  {t:'mc',cat:'课文理解',q:'《秋晚的江上》的作者是？',o:['刘大白','徐志摩','郭沫若','冰心'],a:0,ex:'《秋晚的江上》作者刘大白。'},
+  {t:'mc',cat:'课文理解',q:'《花牛歌》的作者是？',o:['徐志摩','刘大白','白居易','苏轼'],a:0,ex:'《花牛歌》作者徐志摩。'},
+  {t:'fl',cat:'日积月累',q:'默写《赠刘景文》：荷尽已无擎雨盖，________。',a:'菊残犹有傲霜枝',ex:'苏轼《赠刘景文》：菊残犹有傲霜枝。'},
+  {t:'fl',cat:'日积月累',q:'默写《赠刘景文》：一年好景君须记，________。',a:'最是橙黄橘绿时',ex:'最是橙黄橘绿时。'},
+  {t:'op',cat:'语文要素',q:'读“钱塘江大潮，自古以来被称为天下奇观”，你仿佛看到了什么画面？用“我仿佛看到了……”说说。',ex:'答题模板：从文中____，我仿佛看到了____的画面，听到了____的声音。'}
+];
+
+
+const PRESET_P2=[
+  {t:'mc',cat:'概念判断',q:'在数位顺序表中，万级包括哪些数位？',o:['万位、十万位、百万位、千万位','个位、十位、百位、千位','亿位、十亿位'],a:0,ex:'万级包括万、十万、百万、千万四个数位。'},
+  {t:'mc',cat:'读数写数',q:'3050000 读作什么？',o:['三百零五万','三千零五十万','三十万五千'],a:0,ex:'3050000 = 305 万，读作三百零五万。'},
+  {t:'kb',cat:'读数写数',q:'三百二十万零五十写作多少？',a:'3200050',ex:'三百二十万是 3200000，再加 50，是 3200050。'},
+  {t:'mc',cat:'大小比较',q:'809000 和 890000 哪个大？',o:['809000','890000','一样大'],a:1,ex:'从高位比，89 万大于 80.9 万。'},
+  {t:'kb',cat:'单位改写',q:'1200000 = 多少万？只填数字。',a:'120',ex:'去掉末尾 4 个 0，1200000 = 120 万。'},
+  {t:'mc',cat:'近似数',q:'698500 约等于多少万？',o:['69万','70万','698万'],a:1,ex:'698500 接近 70 万。'},
+  {t:'mc',cat:'易错判断',q:'读大数时，每级末尾的 0 都要读出来，对吗？',o:['对','不对'],a:1,ex:'每级末尾的 0 不读，中间连续几个 0 通常只读一个零。'},
+  {t:'tf',cat:'应用题分步',q:'学校买了 6 箱练习本，每箱 120 本，一共多少本？写出算式。',kw:['6','120','720'],ex:'120×6=720（本）。'},
+  {t:'kb',cat:'口算快打',q:'4500 + 2300 = ?',a:'6800',ex:'45 个百加 23 个百，等于 68 个百。'},
+  {t:'kb',cat:'口算快打',q:'80000 - 35000 = ?',a:'45000',ex:'8 万减 3.5 万，等于 4.5 万。'},
+  {t:'mc',cat:'概念判断',q:'10 个一万是？',o:['十万','一百万','一千万'],a:0,ex:'10 个一万是十万。'},
+  {t:'kb',cat:'读数写数',q:'五千零八万写作多少？',a:'50080000',ex:'五千零八万就是 5008 个万。'},
+  {t:'mc',cat:'找错改错',q:'700600 读作七十万零六百，对吗？',o:['对','不对'],a:0,ex:'中间的 0 读一个零，末尾的 0 不读。'}
+];
+
+const PRESET_P3=[
+  {t:'lc',cat:'听音选词',tts:'classroom',q:'听单词，选出正确英文。',o:['classroom','window','door','light'],a:0,ex:'classroom：教室。'},
+  {t:'lc',cat:'听音选词',tts:'window',q:'听单词，选出正确英文。',o:['picture','window','blackboard','door'],a:1,ex:'window：窗户。'},
+  {t:'mc',cat:'中英互选',q:'blackboard 是什么意思？',o:['黑板','门','灯','图画'],a:0,ex:'blackboard：黑板。'},
+  {t:'mc',cat:'中英互选',q:'“门”的英文是？',o:['door','desk','chair','picture'],a:0,ex:'door：门。'},
+  {t:'kb',cat:'拼写补全',q:'补全单词：class____（教室）',a:'room',ex:'classroom = class + room。'},
+  {t:'kb',cat:'单词拼写',q:'写出“窗户”的英文。',a:'window',ex:'window：窗户。'},
+  {t:'mc',cat:'句型填空',q:'____ in the classroom?',o:["What's","Where","Who","How"],a:0,ex:"What's in the classroom? 教室里有什么？"},
+  {t:'tf',cat:'情景问答',q:'用英文说“教室里有一块黑板和许多桌椅”。',kw:['blackboard','desks','chairs'],ex:'One blackboard, many desks and chairs.'},
+  {t:'lc',cat:'听音选词',tts:'light',q:'听单词，选出正确英文。',o:['light','like','right','night'],a:0,ex:'light：灯。'},
+  {t:'mc',cat:'看图选词',q:'教室里挂在墙上的“picture”是什么？',o:['图画','窗户','黑板','书包'],a:0,ex:'picture：图画。'},
+  {t:'kb',cat:'拼写补全',q:'补全单词：black____（黑板）',a:'board',ex:'blackboard = black + board。'},
+  {t:'kb',cat:'单词拼写',q:'写出“灯”的英文。',a:'light',ex:'light：灯。'},
+  {t:'mc',cat:'情景问答',q:"别人问 What\'s in the classroom? 你可以回答：",o:['One blackboard and many desks.','I am fine.','It is red.'],a:0,ex:'回答教室里有什么。'}
+];
+
+/* ============ 内容包（多包机制，任意年级学科） ============ */
+const PACKS_KEY='mh_packs_v3';
+function defaultPacks(){return {
+  p1:{id:'p1',name:'语文·四上·第一单元',subject:'语文',grade:'四上',preset:true,items:PRESET_P1.map(x=>({...x}))},
+  p2:{id:'p2',name:'数学·四上·大数的认识',subject:'数学',grade:'四上',preset:true,items:PRESET_P2.map(x=>({...x}))},
+  p3:{id:'p3',name:'英语·四上·Unit 1 My classroom',subject:'英语',grade:'四上',preset:true,items:PRESET_P3.map(x=>({...x}))}
+};}
+function loadPacks(){
+  const d=defaultPacks();
+  try{const r=JSON.parse(localStorage.getItem(PACKS_KEY));if(r&&Object.keys(r).length)return {...d,...r};}catch(e){}
+  return d;
+}
+function savePacks(){localStorage.setItem(PACKS_KEY,JSON.stringify(PACKS));}
+function reId(pk){pk.items.forEach((it,i)=>it.id=pk.id+'_'+i);}
+let PACKS=loadPacks();
+Object.values(PACKS).forEach(reId);
+
+const MONSTERS=['🐲','👹','👺','👻','👾','🦖','🐊','🦕'];
+const MON_NAMES=['青鳞怪','红眼魔','独牙鬼','影娃娃','像素兽','骨龙','鳄霸','长颈妖'];
+const LOOT_SLOTS=['⚔️武器','🛡️护甲','⛑️头盔','🐎坐骑'];
+const LOOT_NAMES={
+  '⚔️武器':['木剑','星光刃','雷霆枪','传说之刃'],
+  '🛡️护甲':['布甲','青鳞铠','星辉盾','不朽甲'],
+  '⛑️头盔':['草帽','羽盔','幻夜冠','王之冕'],
+  '🐎坐骑':['小毛驴','云鹿','烈焰马','祥龙']
+};
+const RAR=['普通','精良','史诗','传说'];
+const RAR_C=['#B7B0C0','#5FD3BE','#B79CFF','#FFD36B'];
+
+/* ============ 状态 ============ */
+const KEY='monster_homeroom_v3';
+let S=load();
+function load(){
+  try{let r=JSON.parse(localStorage.getItem(KEY));if(r)return r;}catch(e){}
+  return {coins:0, eq:[], dx:[], entries:{}, wrong:[], today:todayStr(), reviews:0, curPack:'p1'};
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(S));}
+function todayStr(){return new Date().toDateString();}
+function ent(id){return S.entries[id]||(S.entries[id]={m:0,next:0,wrong:0});}
+if(!S.curPack||!PACKS[S.curPack])S.curPack='p1';
+
+function findItem(id){
+  for(const k in PACKS){const it=PACKS[k].items.find(x=>x.id===id);if(it)return it;}
+  return null;
+}
+function curItems(){return (PACKS[S.curPack]&&PACKS[S.curPack].items)||[];}
+
+/* ============ 语音 ============ */
+function speak(txt){
+  try{if('speechSynthesis'in window&&txt){const u=new SpeechSynthesisUtterance(txt);u.lang=/[a-zA-Z]/.test(txt)?'en-US':'zh-CN';u.rate=/[a-zA-Z]/.test(txt)?.85:.9;speechSynthesis.cancel();speechSynthesis.speak(u);}}catch(e){}
+}
+
+/* ============ 调度 ============ */
+const DAILY_CAP=10;
+function pickDaily(){
+  if(S.today!==todayStr()){S.today=todayStr();S.reviews=0;save();}
+  const all=[];
+  Object.values(PACKS).forEach(pk=>pk.items.forEach(e=>all.push(e.id)));
+  if(!all.length)return [];
+  const now=Date.now();
+  let due=all.filter(id=>ent(id).next<=now);
+  let wrong=due.filter(id=>ent(id).wrong>0);
+  let rest=due.filter(id=>ent(id).wrong===0);
+  let weak=all.filter(id=>ent(id).m<=1&&!due.includes(id));
+  shuffle(wrong);shuffle(rest);shuffle(weak);
+  let q=wrong.concat(rest,weak);
+  q=q.slice(0,Math.max(6,Math.min(DAILY_CAP,10)));
+  return q;
+}
+function pickCram(){
+  const items=curItems();
+  if(!items.length)return [];
+  const chunks=buildCramChunks();
+  return chunks.flat();
+}
+function waveInfo(){const name=B&&B.chunks?(B.waveNames[B.wave]||'怪兽波次'):'今日小巡逻';const desc=B&&B.chunks?(['先清基础题，建立手感。','开始硬题：写、算、默、句型。','最后混合模拟，把重点怪打倒。'][B.wave]||'继续推进。'):'语数外综合，错题和快忘的怪优先。';return {name,desc};}
+function buildCramChunks(){
+  const items=curItems();
+  const warmTypes={mc:1,lc:1};
+  const eliteTypes={wr:1,fl:1,kb:1,st:1,tf:1};
+  const used=new Set();
+  function take(filter,n){const out=[];for(const e of items){if(out.length>=n)break;if(used.has(e.id))continue;if(filter(e)){used.add(e.id);out.push(e.id);}}return out;}
+  const warm=take(e=>warmTypes[e.t],6);
+  while(warm.length<Math.min(6,items.length)){const more=take(()=>true,1);if(!more.length)break;warm.push(more[0]);}
+  const elite=take(e=>eliteTypes[e.t],8);
+  while(elite.length<Math.min(8,items.length-used.size+elite.length)){const more=take(()=>true,1);if(!more.length)break;elite.push(more[0]);}
+  const boss=take(()=>true,6);
+  const chunks=[warm,elite,boss].filter(x=>x.length);
+  return chunks.length?chunks:[items.slice(0,6).map(e=>e.id)];
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ============ 战斗（每关6题，可连续打） ============ */
+let B=null;
+function startBattle(mode){
+  const pk=PACKS[S.curPack];
+  if(!pk||!pk.items.length){alert('当前地图还没有题。去「家长」投喂资料或加一题，把怪兽放进去。');return;}
+  let chunks = mode==='cram'?buildCramChunks():null;
+  let ids = mode==='cram'?chunks.flat():pickDaily();
+  if(!ids.length){ids=pickDaily();chunks=null;}
+  if(!ids.length){alert('还没有怪兽可打，去家长投喂台添加内容吧');return;}
+  B={mode,pool:ids,chunks,wave:0,waveNames:['热身小怪','精英怪','Boss 模拟'],idx:0,q:0,hearts:3,tot:0,round:0,loot:[],wrongThis:[],wrongAll:[],combo:0,cur:null};
+  go('vBattle');
+  loadChunk();
+}
+function loadChunk(){
+  B.ids=B.chunks?B.chunks[B.wave]:B.pool.slice(B.idx,B.idx+6);
+  B.tot=B.ids.length;B.q=0;B.wrongThis=[];B.loot=[];
+  if(!B.tot){return showResult(true);}
+  B.round=B.chunks?B.wave:(B.idx/6|0);
+  document.getElementById('combo').textContent='';
+  renderMon();nextQ();
+}
+function replay(){
+  if(!B){return go('vHome');}
+  if(B.hearts<=0){B.hearts=3;B.wrongThis=[];B.loot=[];go('vBattle');loadChunk();return;}
+  if(B.chunks&&B.wave>=B.chunks.length){return go('vHome');}
+  if(!B.chunks&&B.idx>=B.pool.length&&B.mode!=='daily'){return go('vHome');}
+  go('vBattle');
+  if(B.chunks){loadChunk();}
+  else if(B.idx<B.pool.length){loadChunk();}
+  else {startBattle(B.mode);}
+}
+function renderMon(){
+  const i=B.round%MONSTERS.length;
+  document.getElementById('mFace').textContent=MONSTERS[i];
+  document.getElementById('mName').textContent=MON_NAMES[i]+' 第'+(B.round+1)+'关';
+  document.getElementById('mHp').style.width='100%';
+  const wc=document.getElementById('waveCard');
+  if(wc){const info=waveInfo();wc.style.display='block';document.getElementById('waveTitle').textContent=info.name;document.getElementById('waveDesc').textContent=info.desc;}
+}
+function nextQ(){
+  clearTimeout(B._t);
+  B.advId=null;            // 清空自动跳转令牌，防止上一题的计时器重复触发导致跳关
+  if(B.q>=B.tot){return afterChunk();}
+  const id=B.ids[B.q];
+  const e=findItem(id);
+  B.cur={e,id,answered:false};
+  document.getElementById('exBox').className='ex';
+  document.getElementById('fb').className='fb';
+  document.getElementById('nextBtn').style.display='none';
+  document.getElementById('prog').textContent=(B.chunks?(B.waveNames[B.wave]||('第 '+(B.round+1)+' 波')):('第 '+(B.round+1)+' 关'))+' · 第 '+(B.q+1)+'/'+B.tot+' 题';
+  document.getElementById('qTxt').textContent=e.q;
+  const body=document.getElementById('qBody');body.innerHTML='';
+  if(e.tts){const sp=document.createElement('button');sp.className='speak';sp.textContent='🔊 听题目';sp.onclick=()=>speak(e.tts);body.appendChild(sp);}
+  buildQ(e,body);
+}
+function buildQ(e,body){
+  if(e.t==='mc'||e.t==='lc'){
+    e.o.forEach((opt,i)=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=opt;
+      b.onclick=()=>answer(i===e.a,e);body.appendChild(b);
+    });
+  }else if(e.t==='wr'||e.t==='fl'){
+    buildWrite(e,body);
+  }else if(e.t==='kb'){
+    const inp=document.createElement('input');inp.className='inp';inp.placeholder='输入答案';body.appendChild(inp);
+    const ok=document.createElement('button');ok.className='btn mint';ok.textContent='提交';
+    ok.onclick=()=>{const v=norm(inp.value);const right=(Array.isArray(e.a)?e.a:[e.a]).some(x=>norm(x)===v);answer(right,e);};body.appendChild(ok);
+  }else if(e.t==='st'){
+    const state={pick:null,got:{}};
+    const chips=document.createElement('div');chips.className='chips';
+    e.items.forEach(it=>{const c=document.createElement('div');c.className='chip';c.textContent=it;
+      c.onclick=()=>{state.pick=it;[...chips.children].forEach(x=>x.classList.remove('pick'));c.classList.add('pick');};chips.appendChild(c);});
+    body.appendChild(chips);
+    const cats=document.createElement('div');cats.className='cats';
+    e.cats.forEach(ct=>{const box=document.createElement('div');box.className='cat';
+      const lab=document.createElement('div');lab.className='lab';lab.textContent=ct;box.appendChild(lab);
+      box.onclick=()=>{if(!state.pick)return;const it=state.pick;state.got[it]=ct;state.pick=null;
+        const g=document.createElement('span');g.className='got';g.textContent=it;box.appendChild(g);
+        [...chips.children].find(x=>x.textContent===it)?.remove();};cats.appendChild(box);});
+    body.appendChild(cats);
+    const ok=document.createElement('button');ok.className='btn mint';ok.textContent='提交';
+    ok.onclick=()=>{const right=Object.keys(state.got).length===e.items.length && Object.keys(state.got).every(it=>e.map[it]===state.got[it]);answer(right,e);};
+    body.appendChild(ok);
+  }else if(e.t==='tf'){
+    const ta=document.createElement('textarea');ta.className='inp';ta.placeholder='改写句子…';body.appendChild(ta);
+    const ok=document.createElement('button');ok.className='btn mint';ok.textContent='提交';
+    ok.onclick=()=>{const v=ta.value;const right=e.kw.every(k=>v.indexOf(k)>=0);answer(right,e);};body.appendChild(ok);
+  }else if(e.t==='op'){
+    const ta=document.createElement('textarea');ta.className='inp';ta.placeholder='说一说 / 写一写…';body.appendChild(ta);
+    const ok=document.createElement('button');ok.className='btn mint';ok.textContent='我会了 ✓';
+    ok.onclick=()=>answer(true,e);body.appendChild(ok);
+    const no=document.createElement('button');no.className='btn ghost';no.textContent='还不会';
+    no.onclick=()=>answer(false,e);body.appendChild(no);
+  }
+}
+function buildWrite(e,body){
+  const wrap=document.createElement('div');wrap.className='write-wrap';
+  const appW=(document.getElementById('app').clientWidth||340)-32;
+  const W=Math.min(340,appW),H=168;
+  const cv=document.createElement('canvas');
+  cv.className='hw-canvas';cv.style.height=H+'px';cv.style.width=W+'px';
+  cv.width=W*2;cv.height=H*2;
+  wrap.appendChild(cv);body.appendChild(wrap);
+  const ctx=cv.getContext('2d');ctx.scale(2,2);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#3A3340';ctx.lineWidth=4;
+  function grid(){
+    ctx.save();ctx.strokeStyle='#E3EBFB';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke();
+    ctx.setLineDash([]);ctx.strokeStyle='#D2DEF2';ctx.lineWidth=1.5;ctx.strokeRect(8,8,W-16,H-16);ctx.restore();
+  }
+  grid();
+  let drawing=false,last=null;
+  function pos(ev){const r=cv.getBoundingClientRect();const p=(ev.touches&&ev.touches[0])||ev;return {x:p.clientX-r.left,y:p.clientY-r.top};}
+  cv.addEventListener('pointerdown',ev=>{drawing=true;last=pos(ev);if(cv.setPointerCapture)cv.setPointerCapture(ev.pointerId);ev.preventDefault();});
+  cv.addEventListener('pointermove',ev=>{if(!drawing)return;const p=pos(ev);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;ev.preventDefault();});
+  function endDraw(){drawing=false;}
+  cv.addEventListener('pointerup',endDraw);cv.addEventListener('pointerleave',endDraw);cv.addEventListener('pointercancel',endDraw);
+  const tip=document.createElement('div');tip.className='small';tip.style.textAlign='center';tip.style.marginTop='6px';
+  tip.textContent='先在田字格里写一遍，再把答案输入下面，怪兽会自动判。';
+  body.appendChild(tip);
+  const inp=document.createElement('input');inp.className='inp';inp.placeholder='把答案打在这里，系统自动判';inp.style.marginTop='10px';body.appendChild(inp);
+  const ans=document.createElement('div');ans.className='hw-ans';ans.textContent='正确答案：'+(Array.isArray(e.a)?e.a.join(' / '):e.a);body.appendChild(ans);
+  function saveDraw(){try{ent(e.id).lastDraw=cv.toDataURL('image/png');save();}catch(_){} }
+  const btns=document.createElement('div');btns.className='hw-btns';
+  const submit=document.createElement('button');submit.className='btn mint';submit.textContent='提交给怪兽判';
+  submit.onclick=()=>{saveDraw();const v=norm(inp.value);const right=(Array.isArray(e.a)?e.a:[e.a]).some(x=>norm(x)===v);answer(right,e);};
+  const peek=document.createElement('button');peek.className='btn ghost';peek.textContent='看答案，加入逃跑怪';
+  peek.onclick=()=>{ans.style.display='block';saveDraw();answer(false,e);};
+  btns.appendChild(submit);btns.appendChild(peek);body.appendChild(btns);
+  const clr=document.createElement('button');clr.className='btn ghost';clr.textContent='重写田字格';clr.style.marginTop='0';
+  clr.onclick=()=>{ctx.clearRect(0,0,W,H);grid();inp.value='';};body.appendChild(clr);
+}
+function norm(s){return (s||'').replace(/[\s，。、！？!?,.]/g,'');}
+function floatText(txt,color){
+  try{const f=document.createElement('div');f.className='float';f.textContent=txt;f.style.color=color;
+  const r=document.getElementById('mFace').getBoundingClientRect();
+  f.style.left=(r.left+r.width/2-22)+'px';f.style.top=(r.top+8)+'px';
+  document.body.appendChild(f);setTimeout(()=>f.remove(),900);}catch(_){}
+}
+function answer(right,e){
+  if(B.cur.answered)return;B.cur.answered=true;B.q++;
+  const ex=document.getElementById('exBox');ex.textContent='💡 '+e.ex;ex.className='ex on';
+  const fb=document.getElementById('fb');
+  const mf=document.getElementById('mFace');
+  if(right){
+    document.getElementById('mHp').style.width=Math.max(0,100-B.q/B.tot*100)+'%';
+    S.coins+=10;
+    if(Math.random()<0.28)dropLoot();
+    const st=ent(e.id);st.m=Math.min(3,st.m+1);st.next=Date.now()+[1,3,7,15][st.m]*86400000;st.wrong=0;
+    B.combo++;
+    fb.className='fb ok';fb.textContent='✅ 答对啦！+10 ⚔️'+(B.combo>=2?'  🔥连击 x'+B.combo:'');
+    mf.classList.remove('hit');void mf.offsetWidth;mf.classList.add('hit');setTimeout(()=>mf.classList.remove('hit'),400);
+    floatText('⚔️+10','#1c8a76');
+    flashOpts(e,true);
+  }else{
+    B.hearts--;renderHearts();B.combo=0;
+    if(!S.wrong.includes(e.id))S.wrong.push(e.id);
+    const st=ent(e.id);st.m=0;st.next=Date.now()+86400000;st.wrong=(st.wrong||0)+1;
+    B.wrongThis.push(e);if(B.wrongAll&&!B.wrongAll.find(x=>x.id===e.id))B.wrongAll.push(e);
+    const ans=(e.t==='mc'||e.t==='lc')?e.o[e.a]:(Array.isArray(e.a)?e.a.join(' / '):e.a);
+    fb.className='fb no';fb.textContent='❌ 正确答案：'+(ans==null?'':ans);
+    mf.classList.remove('shake');void mf.offsetWidth;mf.classList.add('shake');setTimeout(()=>mf.classList.remove('shake'),400);
+    floatText('💔','#c93a6c');
+    flashOpts(e,false);
+    if(B.hearts<=0){
+      document.getElementById('combo').textContent='';
+      S.reviews++;if(S.today!==todayStr())S.today=todayStr();
+      save();refreshHome();
+      clearTimeout(B._t);B.advId=null;
+      setTimeout(()=>afterChunk(),650);
+      return;
+    }
+  }
+  document.getElementById('combo').textContent=B.combo>=2?('🔥 连击 x'+B.combo):'';
+  S.reviews++;if(S.today!==todayStr())S.today=todayStr();
+  save();refreshHome();
+  const nb=document.getElementById('nextBtn');nb.style.display='block';
+  const fbEl=document.getElementById('fb');
+  setTimeout(()=>{try{fbEl.scrollIntoView({behavior:'smooth',block:'center'});}catch(_){}},60);
+  // 答完自动进入下一题 / 自动结算，减少点击、避免卡住；点「下一题」可立即跳过等待
+  B.advId=e.id;clearTimeout(B._t);
+  B._t=setTimeout(()=>{ if(B.advId===e.id) nextQ(); }, 1200);
+}
+function flashOpts(e,right){
+  const opts=document.querySelectorAll('#qBody .opt');
+  if(e.t==='mc'||e.t==='lc'){
+    opts.forEach((b,i)=>{if(i===e.a)b.classList.add('ok');else if(!right)b.classList.add('dim');});
+  }else{
+    const b=document.querySelector('#qBody .btn.mint');if(b&&right)b.style.background='linear-gradient(135deg,var(--mint),var(--mint-d))';
+  }
+}
+function dropLoot(){
+  const slot=LOOT_SLOTS[Math.floor(Math.random()*4)];
+  const r=Math.floor(Math.random()*4);
+  const nm=LOOT_NAMES[slot][r];
+  const item={slot,name:nm,r,when:Date.now()};
+  S.eq.push(item);
+  if(!S.dx.includes(B.round%MONSTERS.length))S.dx.push(B.round%MONSTERS.length);
+  B.loot.push(item);
+}
+function renderHearts(){const h=Math.max(0,Math.min(3,B.hearts));document.getElementById('hearts').textContent='❤️'.repeat(h)+'🖤'.repeat(3-h);}
+function afterChunk(){
+  B.lastWaveName=B.chunks?(B.waveNames[B.wave]||('第 '+(B.wave+1)+' 波')):null;
+  const dead=B.hearts<=0;
+  if(B.chunks){if(!dead)B.wave++;showResult(!dead && B.wave < B.chunks.length);return;}
+  if(!dead)B.idx+=B.tot;
+  showResult(!dead && B.idx < B.pool.length);
+}
+function showResult(more){
+  const dead=B.hearts<=0;
+  const pk=PACKS[S.curPack];
+  document.getElementById('resFace').textContent=dead?'💪':'🎉';
+  document.getElementById('resTitle').textContent= dead?'这关没过，怪兽逃跑了，明天再抓！' : (B.mode==='daily' ? '今日小巡逻完成 🌟' : (more?(B.lastWaveName+'打完啦！'):'「'+pk.name+'」Boss 通关啦！🌟')); 
+  const stars = B.tot ? (B.wrongThis.length===0?'⭐⭐⭐':(B.wrongThis.length<=Math.ceil(B.tot/2)?'⭐⭐':'⭐')) : '⭐';
+  document.getElementById('resStars').textContent=stars;
+  document.getElementById('combo').textContent='';
+  document.getElementById('resScore').textContent='+'+S.coins;
+  const loot=document.getElementById('resLoot');loot.innerHTML='';
+  B.loot.forEach(it=>{const d=document.createElement('div');d.className='it';d.style.background=RAR_C[it.r];d.style.color='#fff';d.textContent=it.slot+'·'+it.name+'('+RAR[it.r]+')';loot.appendChild(d);});
+  if(!B.loot.length){const d=document.createElement('div');d.className='small';d.textContent='这次没掉装备，继续打～';loot.appendChild(d);}
+  const w=document.getElementById('resWrong');
+  w.innerHTML=B.wrongThis.length?('本波有 '+B.wrongThis.length+' 只逃跑怪，已加入明天再抓'):(B.mode==='cram'&&!more&&B.wrongAll&&B.wrongAll.length?'今晚共有 '+B.wrongAll.length+' 只逃跑怪，明早 5 分钟再抓':'全对！太稳了 🌟');
+  const ab=document.getElementById('againBtn');
+  ab.textContent=dead?'重新打这关':(more?(B.mode==='cram'?'继续下一波 →':'继续下一关 →'):(B.mode==='daily'?'再巡逻一轮':'回基地')); 
+  go('vResult');
+}
+
+/* ============ 界面 ============ */
+function go(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+  document.getElementById(v).classList.add('on');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));
+  const map={vHome:0,vCodex:1,vParent:2};
+  if(map[v]!=null)document.querySelectorAll('.nav button')[map[v]].classList.add('on');
+  if(v==='vCodex')renderCodex();
+  if(v==='vParent')renderParent();
+}
+function refreshHome(){
+  document.getElementById('coinN').textContent=S.coins;
+  document.getElementById('eqN').textContent=S.eq.length;
+  document.getElementById('dxN').textContent=S.dx.length;
+  document.getElementById('rvN').textContent=S.wrong.length;const rn=document.getElementById('runN');if(rn)rn.textContent=S.wrong.length+' 只';
+  document.getElementById('heroEmo').textContent=MONSTERS[S.dx.length%MONSTERS.length];
+  const pk=PACKS[S.curPack];
+  if(pk){
+    document.getElementById('gradeTag').textContent=(pk.grade||pk.subject||'')+'·'+pk.items.length+'题';
+    document.getElementById('cramBtn').textContent='⚡ 今晚突击 Boss：「'+pk.name+'」';
+  }
+  renderPackChips();
+}
+function renderPackChips(){
+  const box=document.getElementById('packChips');box.innerHTML='';
+  Object.values(PACKS).forEach(pk=>{
+    const c=document.createElement('div');c.className='chip'+(pk.id===S.curPack?' on':'');
+    c.textContent=pk.name+(pk.preset?' ★':'');
+    c.onclick=()=>{S.curPack=pk.id;save();refreshHome();};
+    box.appendChild(c);
+  });
+}
+function renderCodex(){
+  const eq=document.getElementById('eqList');eq.innerHTML='';
+  if(!S.eq.length){eq.innerHTML='<div class="small">还没打到装备，去打一关吧</div>';}
+  const bySlot={};S.eq.forEach(it=>{(bySlot[it.slot]=bySlot[it.slot]||[]).push(it);});
+  Object.keys(bySlot).forEach(slot=>{const h=document.createElement('div');h.style.margin='6px 0';h.innerHTML='<div class="small" style="font-weight:700">'+slot+'</div>';
+    bySlot[slot].forEach(it=>{const d=document.createElement('span');d.className='it';(function(d,it){d.style.background=RAR_C[it.r];d.style.color='#fff';d.style.borderRadius='999px';d.style.padding='4px 10px';d.style.fontSize='12px';d.style.margin='3px';d.style.display='inline-block';})(d,it);d.textContent=it.name+'('+RAR[it.r]+')';h.appendChild(d);});eq.appendChild(h);});
+  const dx=document.getElementById('dxList');dx.innerHTML='';
+  MONSTERS.forEach((m,i)=>{const c=document.createElement('div');c.className='chip';c.textContent=m+(S.dx.includes(i)?'':' ❓');if(!S.dx.includes(i))c.style.opacity=.4;dx.appendChild(c);});
+}
+function renderParent(){
+  renderPackSel();
+  const pk=PACKS[S.curPack];
+  const mb=document.getElementById('masteryBox');mb.innerHTML='';
+  if(!pk||!pk.items.length){mb.innerHTML='<div class="small">当前地图还没有题。</div>';}
+  else{
+    const cats={};pk.items.forEach(e=>{const st=ent(e.id);(cats[e.cat]=cats[e.cat]||[]).push(st.m);});
+    Object.keys(cats).forEach(c=>{const avg=cats[c].reduce((a,b)=>a+b,0)/cats[c].length;
+      const row=document.createElement('div');row.style.margin='8px 0';
+      row.innerHTML='<div style="display:flex;justify-content:space-between;font-size:13px"><span>'+c+'</span><span class="small">'+(avg>=2.5?'熟练':avg>=1.5?'掌握中':avg>=0.5?'在记':'薄弱')+'</span></div>';
+      const bar=document.createElement('div');bar.className='bar';bar.innerHTML='<i style="width:'+(avg/3*100)+'%"></i>';row.appendChild(bar);mb.appendChild(row);});
+  }
+  const wb=document.getElementById('wrongBox');wb.innerHTML='';
+  const w=S.wrong.slice();
+  if(!w.length){wb.innerHTML='<div class="small">暂无逃跑怪，今晚很稳！</div>';}
+  w.forEach(id=>{const e=findItem(id);if(!e)return;const st=ent(id);const row=document.createElement('div');row.className='wrong-item';
+    row.innerHTML='<span>'+e.cat+'：'+e.q+'</span>';
+    const sp=document.createElement('button');sp.className='speak';sp.textContent='🔊';sp.onclick=()=>speak(e.tts||(Array.isArray(e.a)?e.a[0]:e.a)||'');row.appendChild(sp);
+    if(st.lastDraw){const im=document.createElement('img');im.src=st.lastDraw;im.style.width='46px';im.style.height='28px';im.style.borderRadius='4px';im.style.border='1px solid var(--line)';im.style.objectFit='cover';im.title='孩子手写回看';row.appendChild(im);}
+    wb.appendChild(row);});
+}
+function renderPackSel(){
+  const sel=document.getElementById('packSel');sel.innerHTML='';
+  Object.values(PACKS).forEach(pk=>{const o=document.createElement('option');o.value=pk.id;o.textContent=pk.name+(pk.preset?'（示例）':'');if(pk.id===S.curPack)o.selected=true;sel.appendChild(o);});
+}
+function onPackSel(){S.curPack=document.getElementById('packSel').value;save();refreshHome();renderParent();}
+
+/* ============ 地图包管理 ============ */
+function newPack(){
+  const name=prompt('包名？例如：语文·四上·第二单元 / 英语·四上·U1 / 数学·四上·第一单元');if(!name)return;
+  const subject=prompt('学科？（语文 / 英语 / 数学 / 其他）','语文');if(!subject)return;
+  const grade=prompt('年级阶段？（如 四上 / 五年级，可留空）','');
+  const id='p'+Date.now();
+  PACKS[id]={id,name:name.trim(),subject:subject.trim(),grade:(grade||'').trim(),preset:false,items:[]};
+  S.curPack=id;savePacks();save();renderPackChips();renderPackSel();refreshHome();
+  alert('建好啦！现在往「'+name.trim()+'」里粘贴题目或加一题吧。');
+}
+function delPack(){
+  const pk=PACKS[S.curPack];
+  if(pk.preset){alert('示例包不能删（里面是第一单元的题）。去建你自己的包，建好才能删。');return;}
+  if(!confirm('删除「'+pk.name+'」及其全部题目？此操作不可撤销。'))return;
+  delete PACKS[S.curPack];S.curPack='p1';savePacks();save();renderPackChips();renderPackSel();refreshHome();renderParent();
+}
+function parseImportLine(line){
+  line=line.trim();if(!line)return null;
+  let parts=line.split('|');
+  if(parts.length<2)parts=line.split('/');
+  if(parts.length<2)parts=line.split('\t');
+  if(parts.length<2)return null;
+  const known={mc:1,lc:1,wr:1,fl:1,tf:1,op:1,st:1,kb:1};
+  let t=null;
+  if(known[parts[0].trim()]){t=parts[0].trim();parts=parts.slice(1);}
+  const q=parts[0].trim();if(!q)return null;
+  if(t==='mc'||t==='lc'){
+    const o=parts.slice(1,5).map(s=>s.trim()).filter(Boolean);
+    let a=parseInt(parts[5],10)-1;if(isNaN(a))a=o.length-1;
+    if(a<0||a>=o.length)return null;
+    return {t,q,o,a,ex:''};
+  }
+  if(t==='tf'){
+    const kw=parts.slice(1).join('/').split(/\/|、/).map(s=>s.trim()).filter(Boolean);
+    if(!kw.length)return null;return {t,q,kw,ex:''};
+  }
+  if(t==='op')return {t,q,ex:''};
+  if(t==='st')return null; // 归类题请用预置包或手动加
+  // 无题型：自动猜
+  if(parts.length===2)return {t:'wr',q,a:parts[1].trim(),tts:parts[1].trim(),ex:''};
+  if(parts.length>=3){
+    const last=parts[parts.length-1].trim();
+    if(/^[1-4]$/.test(last)){const o=parts.slice(1,parts.length-1).map(s=>s.trim()).filter(Boolean);const a=parseInt(last,10)-1;if(o.length>=2&&a>=0&&a<o.length)return {t:'mc',q,o,a,ex:''};}
+    if(/[\/、]/.test(last)){const kw=parts.slice(2).join('/').split(/\/|、/).map(s=>s.trim()).filter(Boolean);if(kw.length)return {t:'tf',q,kw,ex:''};}
+    const mid=parts[1].trim();
+    return {t:'wr',q,a:last,tts:/^[a-z]/i.test(mid)?mid:last,ex:''};
+  }
+  return null;
+}
+function fillTpl(){
+  document.getElementById('pasteBox').value=
+`选择题示例 | 选项A | 选项B | 选项C | 选项D | 1
+mc | 《观潮》按什么顺序写 | 潮来前-潮来时-潮去后 | 春-夏-秋-冬 | 早-中-晚 | 1
+看拼音写词 | jù说 | 据
+听写（把题干写成要读的词）| 奇观
+tf | 浪潮把大地震得颤动起来 | 被/大地/颤动`;
+  document.getElementById('importInfo').textContent='模板已填好，照着改就行。每行一题，用竖线 | 分隔。';
+}
+function importPaste(){
+  const pk=PACKS[S.curPack];
+  const txt=document.getElementById('pasteBox').value.trim();
+  if(!txt){alert('先粘贴内容，或上传 .txt 文件');return;}
+  let n=0,bad=0;
+  txt.split('\n').forEach(line=>{
+    if(!line.trim())return;
+    const it=parseImportLine(line);
+    if(!it){bad++;return;}
+    it.cat='投喂·'+pk.name;
+    if(it.t==='lc'&&!it.tts)it.tts=it.q;
+    if(it.t==='wr'&&!it.tts)it.tts=Array.isArray(it.a)?it.a[0]:it.a;
+    pk.items.push(it);n++;
+  });
+  if(n){reId(pk);savePacks();alert('成功导入 '+n+' 题到「'+pk.name+'」'+(bad?'（'+bad+' 行没识别，检查格式）':'')+'！切回基地就能练。');document.getElementById('pasteBox').value='';renderParent();refreshHome();}
+  else alert('没解析到题目。一行一题，用 | 分隔。选择题末位写答案序号(1-4)，写/默写写 题干|答案。');
+}
+function addOneQ(){
+  const pk=PACKS[S.curPack];
+  const t=prompt('题型？mc选择 / lc听音选字 / wr看拼音写 / fl填空默写 / tf句式 / op开放','mc');if(!t)return;
+  const q=prompt('题干？','');if(!q)return;
+  const item={t,cat:'手动·'+pk.name,q,ex:''};
+  if(t==='mc'||t==='lc'){
+    const o=prompt('选项，用逗号分隔（最多4个）','A,B,C,D');if(!o)return;
+    item.o=o.split(',').map(s=>s.trim()).filter(Boolean);
+    const a=prompt('正确答案序号（第几个，从1开始）','1');item.a=parseInt(a,10)-1;
+    item.tts=t==='lc'?q:'';
+  }else if(t==='wr'||t==='fl'){
+    const a=prompt('正确答案？','');if(!a)return;item.a=a.trim();item.tts=t==='wr'?q:a;
+  }else if(t==='tf'){
+    const k=prompt('判卷关键词，逗号分隔（他写的句子要包含这些词）','被,大地,颤动');if(!k)return;item.kw=k.split(',').map(s=>s.trim()).filter(Boolean);
+  }else if(t==='op'){/* 无额外 */}
+  else {alert('该题型请用粘贴批量导入');return;}
+  pk.items.push(item);reId(pk);savePacks();
+  alert('已加入「'+pk.name+'」！共 '+pk.items.length+' 题。');
+  renderParent();
+}
+function resetAll(){if(confirm('确定清空所有进度和装备？题库包保留。')){S={coins:0,eq:[],dx:[],entries:{},wrong:[],today:todayStr(),reviews:0,curPack:S.curPack};save();refreshHome();alert('进度已重置');}}
+function resetPacks(){
+  if(!confirm('恢复示例包（会删除你自建的包，但保留进度）。确定？'))return;
+  PACKS=defaultPacks();Object.values(PACKS).forEach(reId);savePacks();S.curPack='p1';save();refreshHome();renderParent();alert('已恢复三科示例地图');
+}
+
+/* init */
+(function(){
+  const fi=document.getElementById('fileIn');
+  if(fi)fi.addEventListener('change',function(){
+    const f=this.files&&this.files[0];if(!f)return;
+    if(f.type&&f.type.startsWith('image/')){document.getElementById('importInfo').textContent='已选中图片：'+f.name+'。当前版本先不承诺 OCR，请把识别出的文字或重点粘贴到文本框，再生成地图。';return;}
+    const rd=new FileReader();
+    rd.onload=()=>{document.getElementById('pasteBox').value=rd.result;document.getElementById('importInfo').textContent='已读入文件，点「生成到当前地图」即可。';};
+    rd.readAsText(f);
+  });
+})();
+refreshHome();
+</script>
+</body>
+</html>
