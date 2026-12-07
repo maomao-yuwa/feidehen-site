@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>云南飞得很文化传媒有限公司｜不止于影像，让想象在手里发生</title>
+  <link rel="icon" type="image/svg+xml" href="assets/hub_00.svg" />
+  <link rel="preload" as="image" href="generated_posters/fast/hero_A_fast.webp" fetchpriority="high" />
+  <link rel="stylesheet" href="v11-shared.css" />
+  <script>
+    (() => {
+      const override = new URLSearchParams(location.search).get('desktop');
+      const minSide = Math.min(screen.width, screen.height);
+      const touch = (navigator.maxTouchPoints || 0) > 0 || matchMedia('(pointer: coarse)').matches;
+      if (override !== '1' && touch && minSide < 560) location.replace('v11-mobile.html');
+    })();
+  </script>
+</head>
+<body>
+<header class="top-header">
+    <div class="header-inner">
+      <button class="brand" onclick="go('home')" type="button">
+        <span class="brand-dot">飞</span>
+        <span class="brand-name">飞得很传媒</span>
+      </button>
+
+      <!-- 极简顶部导航：只保留 首页 / 我们是谁 / 联系合作 -->
+      <nav class="nav-bar" aria-label="主导航">
+        <button data-route="home" class="active" type="button">首页</button>
+        <button data-route="about" type="button">我们是谁</button>
+        <button data-route="contact" type="button">联系合作</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>© 2026 <strong style="color:var(--ink);">云南飞得很文化传媒有限公司</strong> · 云南昆明（旗下平台品牌：ÆRA 橙境 · 望见云）</div>
+        <div>旗下平台备案：<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">滇ICP备2026019176号-2</a></div>
+        <a class="v11-edition-link" href="v11-mobile.html">手机版</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-mask" id="modalMask">
+    <div class="modal" id="modalBox"></div>
+  </div>
+
+  <script src="v11-shared.js" defer></script>
+</body>
+</html>
