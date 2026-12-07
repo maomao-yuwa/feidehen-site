@@ -514,9 +514,28 @@
       margin-top: 72px; padding: 44px; border-radius: 28px; background: var(--off-white);
     }
     .honors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
-    .honor-tile { background: var(--white); border-radius: 18px; padding: 20px; border: 1px solid var(--line); }
-    .honor-tile strong { font-family: var(--serif); font-size: 20px; display: block; margin-bottom: 6px; }
-    .honor-tile span { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+    .honor-tile {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 10px 10px 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.05);
+      transition: transform 0.28s var(--ease);
+    }
+    .honor-tile:hover { transform: translateY(-4px); }
+    .honor-pic {
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--off-white);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .honor-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .honor-tile strong { font-family: var(--serif); font-size: 18px; display: block; margin: 0 6px 5px; }
+    .honor-tile span { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; display: block; margin: 0 6px; }
 
     .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .contact-tile {
@@ -578,8 +597,8 @@
       margin: 0 auto; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
     }
     .modal-phone-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 27px; display: block; }
-    .modal-wide-pic { width: 100%; max-height: 430px; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; margin-bottom: 12px; background: var(--off-white); }
-    .modal-wide-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .modal-wide-pic { width: 100%; max-height: 440px; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; margin-bottom: 12px; background: var(--off-white); display: flex; align-items: center; justify-content: center; }
+    .modal-wide-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .thumbs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
     .thumb { width: 60px; height: 60px; border-radius: 12px; overflow: hidden; border: 2.5px solid transparent; padding: 0; cursor: pointer; }
     .thumb.active { border-color: var(--red); }
@@ -802,10 +821,10 @@
           mediaType: 'cover',
           cover: 'generated_posters/real_film_wall.jpg',
           gallery: [
-            { src: 'generated_posters/real_film_1.jpg', cap: '《放生》金鸡手机电影计划最佳实验影片荣誉' },
-            { src: 'generated_posters/real_film_2.jpg', cap: '参与院线电影与影视代表作海报' },
-            { src: 'generated_posters/real_film_3.jpg', cap: '《针途》系列 · 昆明公安系列电影三部曲' },
-            { src: 'generated_posters/real_film_4.jpg', cap: '《心弦》昆明税务微电影代表作' }
+            { src: 'generated_posters/award_1.jpg', cap: '《放生》金鸡手机电影计划最佳实验影片荣誉' },
+            { src: 'generated_posters/award_7.jpg', cap: '《我的宠物是大象》参与院线电影海报（完整展示）' },
+            { src: 'generated_posters/award_4.jpg', cap: '《针途》系列 · 公安部三微大赛一等奖' },
+            { src: 'generated_posters/award_8.jpg', cap: '《农民院士》主旋律院线电影代表作' }
           ],
           accessType: 'contact',
           accessLabel: '按合作方向获取精选样片合集（支持上传成片直接点播）',
@@ -877,9 +896,10 @@
             { src: 'assets/hub_07.jpg', cap: '双向留痕守护单总览' },
             { src: 'assets/hub_08.jpg', cap: '照护工作台与隐私边界' }
           ],
-          accessType: 'qr-pending',
-          accessLabel: '微信扫码进入毛事发生（内测版 v1.8.0）',
-          accessNote: '正式版上架后此处直接放微信葵花码，扫码即可下单体验；目前可联系开通体验版白名单。',
+          accessType: 'qr',
+          qrImg: 'generated_posters/qr_maoshi.png',
+          accessLabel: '微信扫码体验《毛事发生》小程序（体验版 v1.8.0）',
+          accessNote: '微信扫描右侧小程序码即可进入体验版；正式版上架后无缝衔接。',
           detail: '面向临时离家养宠人的昆明本地上门照护服务平台，配「经典邮局」「暖阳邮票」「蓝绿星球」三套手作绘本视觉。',
           boundary: '以 9:16 竖屏真机框完整呈现界面，不裁切构图。'
         },
@@ -958,6 +978,7 @@
             'assets/hub_10.jpg'
           ],
           gallery: [
+            { src: 'generated_posters/xianguo_real.jpg', cap: '鲜果造物 · 竖屏短视频点单真实界面截图' },
             { src: 'assets/hub_09.jpg', cap: '竖屏短视频沉浸点单界面' },
             { src: 'assets/hub_10.jpg', cap: '门店痛点与 58mm 热敏出单方案' }
           ],
@@ -1052,22 +1073,22 @@
         },
         {
           id: 'g-wamao',
-          name: '瓦猫夜行（云南文化互动小游戏）',
-          short: '以云南屋脊神兽瓦猫为主角的在地文化探索小游戏，手绘地图串联昆明老城夜巡与互动关卡。',
+          playable: true,
+          name: '瓦猫夜行（可玩试玩版）',
+          short: '以云南屋脊神兽瓦猫为主角的在地文化守夜跑酷小游戏，点开手机框直接体验滑行与跳跃。',
           mediaType: 'portrait',
           portraitSheets: [
             'assets/hub_11.jpg',
             'assets/hub_12.jpg'
           ],
-          gallery: [
-            { src: 'assets/hub_11.jpg', cap: '瓦猫夜行游戏主视觉' },
-            { src: 'assets/hub_12.jpg', cap: '云南在地文化手绘探索地图' }
+          demoUrl: 'demos/wamao/index.html',
+          highlights: [
+            '以云南屋脊神兽瓦猫为主角，穿越昆明老城屋檐、石桥、布篷与米线窗',
+            '支持点击/手势跳跃与滑行，体验白盒守夜跑酷核心玩法',
+            '点开左侧手机真机框即可直接开跑，也支持一键新窗口全屏玩'
           ],
-          accessType: 'qr-pending',
-          accessLabel: '瓦猫夜行试玩入口（待补入可玩试玩包或扫码入口）',
-          accessNote: '结合云南非遗瓦猫文化打造的轻互动小游戏，后续同步试玩包后即可在此直接试玩。',
-          detail: '以云南屋脊神兽瓦猫为起点打造的在地文化互动小游戏，带玩家沿着手绘云南地图展开夜行探索。',
-          boundary: '以 3:4 竖版画框完整展示核心手绘视觉与探索地图。'
+          detail: '以云南屋脊神兽瓦猫为起点打造的在地文化互动小游戏，已接入瓦猫守夜可玩样段，欢迎直接在页面内上手试玩。',
+          boundary: '当前为瓦猫守夜白盒可玩样段，点开即可直接操作体验。'
         }
       ],
 
@@ -1129,22 +1150,21 @@
         },
         {
           id: 'a-huazhuren',
-          name: '花主任调解现场',
-          short: '三花猫主持挥爪让猫开口辩论的宠物日常喜剧调解竖屏短视频栏目。',
+          videoUrl: 'videos/huazhuren_top.mp4',
+          videoLabel: '在线正片点播 · 55 秒竖屏爆款《新猫到家》',
+          name: '花主任调解现场（置顶正片可点播）',
+          short: '三花猫主持挥爪让猫开口辩论的宠物日常喜剧竖屏栏目，点开直接播放 55 秒置顶爆款正片。',
           mediaType: 'portrait',
           portraitSheets: [
             'assets/hub_13.jpg',
             'assets/hub_14.jpg'
           ],
-          gallery: [
-            { src: 'assets/hub_13.jpg', cap: '调解演播室主视觉' },
-            { src: 'assets/hub_14.jpg', cap: '三花猫主理人花主任基准' }
-          ],
-          accessType: 'qr-pending',
-          accessLabel: '抖音 / 视频号扫码看正片（待补主页码）',
-          accessNote: '补入账号主页二维码后，扫一扫即可直达全部期数正片。',
+          accessType: 'qr',
+          qrImg: 'generated_posters/qr_huazhuren.png',
+          accessLabel: '抖音扫码直达《花主任调解现场》主页',
+          accessNote: '点击左侧播放器即可直接观看《新猫到家》正片，抖音扫右侧二维码看全部期数。',
           detail: '固定三花猫角色「花主任」坐镇猫耳拱门演播室，在主人与猫咪的喜剧交锋中自然传递养宠日常知识。',
-          boundary: '以 3:4 竖版画框完整呈现精选视觉。'
+          boundary: '已接入 720×1280 竖屏正片与抖音主页二维码，手机与电脑均可直接观看。'
         },
         {
           id: 'a-brand',
@@ -1155,21 +1175,25 @@
             'generated_posters/wjy_official_account.jpg'
           ],
           gallery: [
-            { src: 'generated_posters/wjy_official_account.jpg', cap: '望见云官方认证公众号主页（关联视频号：望见云创作）' }
+            { src: 'generated_posters/wjy_official_account.jpg', cap: '望见云官方认证公众号主页（关联视频号：望见云创作）' },
+            { src: 'generated_posters/opc_salon_head.jpg', cap: '精选推文 · 望见云首场线下 AI 沙龙回顾' },
+            { src: 'generated_posters/opc_campus_head.jpg', cap: '精选推文 · 望见云高校交流活动纪实' }
           ],
-          accessType: 'contact',
-          accessLabel: '微信搜一搜「望见云」即可关注（关联视频号：望见云创作）',
-          accessNote: '已持续输出 14 篇深度原创长文，涵盖望见云线下 AI 沙龙回顾、文化创作活动与 AIGC 实战企划。',
+          accessType: 'qr',
+          qrImg: 'generated_posters/qr_wjy_mp.jpg',
+          accessLabel: '微信扫码关注「望见云」官方公众号',
+          accessNote: '已持续输出 14 篇深度原创长文，涵盖望见云线下 AI 沙龙回顾、高校交流与 AIGC 实战企划。',
           detail: '「望见云——文化创作活动平台。办创作大赛，免费报名，来者不拒；灵感场常备故事与素材。」蓝标认证主体为云南飞得很文化传媒有限公司，持续输出原创长文与线下沙龙纪实。',
-          boundary: '已展示官方认证公众号实机主页画面，微信直接搜索「望见云」即可关注。'
+          boundary: '已接入官方认证公众号真实二维码与推文画面。'
         }
       ],
 
-      // 07 培训课程（嵌入猫耳交付的瓦猫大赛 108 秒推介片直接网页点播！）
+      // 07 培训课程（嵌入 108 秒瓦猫推介片 + 报告厅与沙龙满座实拍图！）
       training: [
         {
           id: 'tr-contest',
           videoUrl: 'videos/wamao_promo_108s.mp4',
+          videoLabel: '在线视频点播 · 108 秒竖版推介片',
           name: '瓦猫 AI 创作大赛（108 秒推介片可点播）',
           short: '以云南非遗瓦猫为母题的 AI 创作赛事，点开即可直接观看 108 秒竖版完整推介片。',
           mediaType: 'phone',
@@ -1186,29 +1210,34 @@
         {
           id: 'tr-opc',
           name: '望见云 AIGC 实战培训 & OPC 孵化营',
-          short: '不讲空理论，小班准 1v1 带教——帮昆明小老板、个人工作室、毕业生与企业把 AI 真正用到业务里。',
-          mediaType: 'editorial',
-          edKicker: '望见云 AIGC 实战课',
-          edTitle: '望见云 AIGC 实战课',
-          edSub: '小班带教 · 做出商用成品 · 跑通个人小事业',
-          accessType: 'contact',
-          accessLabel: '咨询近期开班与企业内训定制',
+          short: '高校报告厅与线下沙龙场场满座——不讲空理论，小班准 1v1 带教，帮小老板、个人工作室与高校师生跑通真实 AI 业务。',
+          mediaType: 'cover',
+          cover: 'generated_posters/opc_hall.jpg',
+          gallery: [
+            { src: 'generated_posters/opc_hall.jpg', cap: '高校交流报告厅满座大场景实拍' },
+            { src: 'generated_posters/opc_salon.jpg', cap: '望见云线下 AI 实战沙龙满座现场' },
+            { src: 'generated_posters/opc_salon_head.jpg', cap: '望见云线下沙龙活动专题' },
+            { src: 'generated_posters/opc_campus_head.jpg', cap: '高校进校路演与交流专题' }
+          ],
+          accessType: 'qr',
+          qrImg: 'generated_posters/qr_business_wechat.png',
+          accessLabel: '微信扫码咨询近期开班与企业内训定制',
           accessNote: '由公司核心导演、编剧与产品合伙人联合主讲，结合真实商业项目和 ÆRA / Skill 套件现场演练。',
           detail: '覆盖 AI 视觉内容生产、个人助手搭建、本地生活轻工具实战及企业降本增效定制内训，不堆概念，结课带走能直接用的成品与工作流。',
-          boundary: '对外仅展示课程方向与咨询入口，具体排期与方案按对接确认。'
+          boundary: '已换入高校报告厅与线下沙龙真实满座现场图。'
         }
       ]
     };
 
     const AWARDS = [
-      { work: '《放生》', award: '金鸡手机电影计划最佳实验影片荣誉' },
-      { work: '《杀局》', award: '全国电视金麒麟奖最佳影片、最佳摄影' },
-      { work: '《大山小事》', award: '公安部微电影大赛一等奖' },
-      { work: '《针途》', award: '公安部三微大赛一等奖' },
-      { work: '《暖阳》', award: '省级公益与主旋律微电影获奖作品' },
-      { work: '《屋顶足球》', award: '云南本土院线与影展口碑参与作品' },
-      { work: '《我的宠物是大象》', award: '院线电影项目核心主创班底参与' },
-      { work: '《农民院士》', award: '主旋律院线与纪实影像创作履历' }
+      { work: '《放生》', award: '金鸡手机电影计划最佳实验影片荣誉', img: 'generated_posters/award_1.jpg' },
+      { work: '《杀局》', award: '全国电视金麒麟奖最佳影片、最佳摄影', img: 'generated_posters/award_2.jpg' },
+      { work: '《大山小事》', award: '公安部微电影大赛一等奖', img: 'generated_posters/award_3.jpg' },
+      { work: '《针途》', award: '公安部三微大赛一等奖', img: 'generated_posters/award_4.jpg' },
+      { work: '《暖阳》', award: '省级公益与主旋律微电影获奖作品', img: 'generated_posters/award_5.jpg' },
+      { work: '《屋顶足球》', award: '云南本土院线与影展口碑参与作品', img: 'generated_posters/award_6.jpg' },
+      { work: '《我的宠物是大象》', award: '院线电影项目核心主创班底参与', img: 'generated_posters/award_7.jpg' },
+      { work: '《农民院士》', award: '主旋律院线与纪实影像创作履历', img: 'generated_posters/award_8.jpg' }
     ];
 
     const CAT_META = {
@@ -1482,7 +1511,7 @@
                 <div style="font-family:var(--mono); font-size:11px; letter-spacing:0.16em; color:var(--red);">8 VERIFIED HONORS</div>
                 <h2 style="margin:8px 0 0; font-size:30px;">经核验的传统影视获奖与代表作品</h2>
                 <div class="honors-grid">
-                  ${AWARDS.map(a => `<div class="honor-tile"><strong>${a.work}</strong><span>${a.award}</span></div>`).join('')}
+                  ${AWARDS.map(a => `<div class="honor-tile"><div class="honor-pic"><img src="${a.img}" alt="${a.work}" loading="lazy" /></div><strong>${a.work}</strong><span>${a.award}</span></div>`).join('')}
                 </div>
               </div>
             ` : ''}
@@ -1525,11 +1554,23 @@
               </div>
               <div class="contact-tile">
                 <div>
-                  <span style="font-family:var(--mono); font-size:11px; color:var(--red);">WECHAT MINI-APPS</span>
-                  <h3 style="margin:6px 0 8px; font-size:22px;">毛事发生 &amp; 望见云小程序</h3>
-                  <p style="margin:0; font-size:14px; color:var(--ink-soft);">补入正式微信葵花码后，扫一扫即可直接进入下单或活动报名。</p>
+                  <span style="font-family:var(--mono); font-size:11px; color:var(--red);">小程序体验</span>
+                  <h3 style="margin:6px 0 8px; font-size:22px;">毛事发生 · 微信小程序</h3>
+                  <p style="margin:0; font-size:14px; color:var(--ink-soft);">昆明宠物上门照护小程序体验版 v1.8.0，微信扫码即可直接进入体验。</p>
                 </div>
-                <div class="qr-slot"><strong style="color:var(--ink);">微信葵花码位</strong><span>待替换正式码</span></div>
+                <div class="qr-slot" style="border:1px solid var(--line); padding:6px;">
+                  <img src="generated_posters/qr_maoshi.png" alt="毛事发生体验版小程序码" style="width:100%; height:100%; object-fit:contain; border-radius:10px;" />
+                </div>
+              </div>
+              <div class="contact-tile">
+                <div>
+                  <span style="font-family:var(--mono); font-size:11px; color:var(--red);">官方公众号</span>
+                  <h3 style="margin:6px 0 8px; font-size:22px;">望见云 · 官方认证公众号</h3>
+                  <p style="margin:0; font-size:14px; color:var(--ink-soft);">微信扫码关注「望见云」公众号（关联视频号：望见云创作），持续看 AI 沙龙回顾与创作赛事。</p>
+                </div>
+                <div class="qr-slot" style="border:1px solid var(--line); padding:6px;">
+                  <img src="generated_posters/qr_wjy_mp.jpg" alt="望见云公众号二维码" style="width:100%; height:100%; object-fit:contain; border-radius:10px;" />
+                </div>
               </div>
               <div class="contact-tile">
                 <div>
@@ -1567,6 +1608,9 @@
       modalMask.classList.add('open');
 
       if (item.videoUrl) {
+        const vRight = item.qrImg
+          ? `<div class="qr-mini" style="border:1px solid var(--line); padding:4px;"><img src="${item.qrImg}" alt="扫码关注" style="width:100%; height:100%; object-fit:contain; border-radius:8px;" /></div>`
+          : `<button class="btn btn-red" style="padding:10px 20px; font-size:13.5px;" type="button" onclick="closeModal(); go('contact');">扫码联系 →</button>`;
         modalBox.innerHTML = `
           <button class="modal-close" type="button" onclick="closeModal()">×</button>
           <div class="playable-grid">
@@ -1576,12 +1620,12 @@
               </div>
             </div>
             <div style="padding-top:10px;">
-              <div style="font-size:12px; font-weight:700; color:var(--red); letter-spacing:0.1em;">在线视频点播 · 108 秒竖版推介片</div>
+              <div style="font-size:12px; font-weight:700; color:var(--red); letter-spacing:0.1em;">${item.videoLabel || '在线视频试看'}</div>
               <h2 style="font-size:30px; margin:8px 0 14px;">${item.name}</h2>
               <p style="font-size:15px; color:var(--ink-soft); line-height:1.8; margin:0 0 20px;">${item.detail}</p>
               <div class="access-bar">
                 <div style="flex:1;"><strong style="display:block; margin-bottom:4px;">${item.accessLabel}</strong><span style="font-size:13px; color:var(--ink-soft);">${item.accessNote}</span></div>
-                <button class="btn btn-red" style="padding:10px 20px; font-size:13.5px;" type="button" onclick="closeModal(); go('contact');">扫码联系 →</button>
+                ${vRight}
               </div>
               <div class="note-tip">${item.boundary}</div>
             </div>
@@ -1646,6 +1690,7 @@
             <span style="font-size:13px; color:var(--ink-soft);">${item.accessNote || ''}</span>
           </div>
           ${item.accessUrl ? `<a class="btn btn-black" style="padding:10px 20px; font-size:13.5px;" href="${item.accessUrl}" target="_blank" rel="noopener">立即直达 ↗</a>`
+            : item.qrImg ? `<div class="qr-mini" style="border:1px solid var(--line); padding:4px;"><img src="${item.qrImg}" alt="扫码进入" style="width:100%; height:100%; object-fit:contain; border-radius:8px;" /></div>`
             : item.accessType === 'qr-pending' ? `<div class="qr-mini">扫码位<br />待补正式码</div>`
             : `<button class="btn btn-black" style="padding:10px 20px; font-size:13.5px;" type="button" onclick="closeModal(); go('contact');">联系获取 →</button>`}
         </div>
