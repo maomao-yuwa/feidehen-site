@@ -142,13 +142,7 @@
       font-weight: 600;
       color: var(--red);
     }
-    .hero-sub {
-      max-width: 620px;
-      margin: 0 auto 48px;
-      font-size: 17.5px;
-      color: var(--ink-soft);
-      line-height: 1.8;
-    }
+    .hero-white .hero-h1 { margin-bottom: 48px; }
 
     /* 黑红交替、丝滑错峰上下浮动的 7 大板块入口按钮 */
     @keyframes gentleFloat {
@@ -165,8 +159,10 @@
     }
     .jump-pill {
       border: 0;
+      min-height: 44px;
+      min-width: 108px;
       padding: 12px 22px;
-      border-radius: var(--pill);
+      border-radius: 14px;
       font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.01em;
@@ -739,6 +735,39 @@
     }
     .spread-card:hover { transform: translateY(-5px); }
 
+    .about-panel--home, .about-panel--page { border-radius: 28px; }
+    .about-panel--home { padding: 44px 48px; }
+    .about-panel--page { padding: 42px 44px; }
+    .about-title { font-size: 36px; margin: 0 0 18px; line-height: 1.25; }
+    .manifesto-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .manifesto-points > div { padding: 24px; }
+    .about-panel--home .manifesto-points > div { padding: 22px 24px; }
+    .manifesto-points > div > p { font-size: 14px; line-height: 1.75; }
+    .about-panel--home .manifesto-points > div > p { font-size: 13.5px; line-height: 1.7; }
+    .company-resume {
+      max-width: 820px;
+      margin-top: 30px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--ink-soft);
+    }
+    .company-resume h2, .company-resume h3 { margin: 0 0 10px; font-size: 22px; color: var(--ink); }
+    .company-resume p { margin: 0 0 10px; }
+    .company-resume dl { margin: 14px 0 0; }
+    .company-resume dt { font-weight: 700; color: var(--ink); }
+    .company-resume dd { margin: 0 0 10px; }
+    .company-resume dd:last-child { margin-bottom: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .jump-pill { animation: none; transition: none; }
+    }
+
     @media (max-width: 1040px) {
       .block-grid, .playable-grid, .modal-vert, .cinema-dual, .editorial-spread { grid-template-columns: 1fr; gap: 28px; }
       .sec-band.flip .block-visual { order: 0; }
@@ -751,8 +780,15 @@
       .container { padding: 0 18px; }
       .hero-white { padding: 64px 0 60px; }
       .hero-h1 { font-size: 36px; line-height: 1.16; }
-      .hero-sub { font-size: 15px; margin-bottom: 30px; }
-      .jump-pill { padding: 10px 16px; font-size: 13px; }
+      .hero-white .hero-h1 { margin-bottom: 30px; }
+      .hero-jump-pills { gap: 11px; }
+      .jump-pill { min-width: 102px; padding: 10px 14px; font-size: 14px; }
+      .about-panel--home, .about-panel--page { padding: 22px 16px; border-radius: 20px; }
+      .about-title { font-size: clamp(24px, 6vw, 30px); }
+      .manifesto-points { gap: 10px; }
+      .manifesto-points > div, .about-panel--home .manifesto-points > div { padding: 16px; }
+      .manifesto-points > div > p, .about-panel--home .manifesto-points > div > p { font-size: 16px; line-height: 1.7; }
+      .company-resume { margin-top: 24px; }
       .sec-band { padding: 56px 0; }
       .block-title { font-size: 28px; }
       .collage-main { width: 100%; }
@@ -1280,10 +1316,37 @@
       films:     { num: '01 · 影视与 AIGC', title: '影视与 AIGC', desc: '两大主线：AIGC 影像创作，以及传统影视（8 项经核验获奖作品与代表作）。' },
       platforms: { num: '02 · 自研平台', title: '自研平台', desc: 'ÆRA（橙境）无限画布与可视化剪辑平台、剧作工作台 & Skill 套件、望见云共创平台，以及毛事发生宠物上门照护平台。' },
       miniapps:  { num: '03 · 小程序', title: '小程序与轻应用', desc: '开箱即用的实用小程序：批改统计小助手（小咖啡极简新版，可直接试用）、怪兽课代表（作业闯关可直接玩）与鲜果造物视频点单。' },
+      tools:     { num: '工具', title: '工具', desc: '剧作工作台与 AI 创作 Skill 套件。' },
       games:     { num: '04 · 互动游戏', title: '互动游戏', desc: '《春城搭子 / 念想春城》（红嘴鸥小铺试玩）、《记忆里的炸鸡店》、《出气擂台》三款点开手机框直接玩，外加《瓦猫夜行》在地小游戏。' },
       accounts:  { num: '05 · 内容账号', title: '自营内容账号', desc: '《花主任调解现场》竖屏短视频与中高端品牌 AIGC 视觉企划公众号。' },
       training:  { num: '06 · AIGC 实战培训', title: 'AIGC 实战培训', desc: '望见云 AIGC 实战课：面向小老板、个人工作室、企业与高校的手把手实战带教，以及瓦猫主题品牌共创。' }
     };
+
+    const BUSINESS_LINKS = [
+      ['games', '游戏'],
+      ['films', '影视片子'],
+      ['miniapps', '小程序'],
+      ['platforms', '平台'],
+      ['tools', '工具'],
+      ['accounts', '账号体系'],
+      ['training', '培训课程']
+    ];
+
+    function renderCompanyResume(headingLevel) {
+      return `
+        <div class="company-resume">
+          <${headingLevel}>公司简历</${headingLevel}>
+          <p>云南飞得很文化传媒有限公司成立于2022年。核心团队长期参与电影、网络影视、短剧、微电影、宣传片、广告片及新媒体内容制作。</p>
+          <p>公司同时发展AIGC内容创作能力，将影视团队的策划、叙事与审美经验带入AI影像生产。</p>
+          <dl>
+            <dt>传统影视制作</dt>
+            <dd>宣传片 / 广告片 / 微电影 / 短片<br />网剧 / 网络电影 / 政企与公共传播内容</dd>
+            <dt>AIGC内容创作</dt>
+            <dd>AI漫剧 / AI仿真人短剧 / AI广告<br />AI科普短剧 / AI文旅与政企定制</dd>
+          </dl>
+        </div>
+      `;
+    }
 
     let currentRoute = 'home';
 
@@ -1298,23 +1361,17 @@
     function renderHome() {
       const app = document.getElementById('app');
       app.innerHTML = `
-        <!-- 首屏：极净纯白、无外语、无黑块、6 颗白红交替丝滑浮动按钮 -->
+        <!-- 首屏七大业务入口 -->
         <section class="hero-white reveal">
           <div class="container">
             <h1 class="hero-h1">
               不止于<span class="art-it">影像</span>，<br />
               让想象在<span class="art-it">手里</span>发生。
             </h1>
-            <p class="hero-sub">
-              二十年影视导演、编剧与产品研发班底，把大银幕的审美带进 AIGC 影像、自研平台、小程序与互动游戏。点开任意板块，直接看真片、用真工具、玩真作品。
-            </p>
-            <div class="hero-jump-pills">
-              <button class="jump-pill pill-red"   style="--d:0s;" onclick="go('films')" type="button">01 影视与 AIGC</button>
-              <button class="jump-pill pill-black" style="--d:0.35s;" onclick="go('platforms')" type="button">02 自研平台</button>
-              <button class="jump-pill pill-red"   style="--d:0.7s;" onclick="go('miniapps')" type="button">03 小程序</button>
-              <button class="jump-pill pill-black" style="--d:1.05s;" onclick="go('games')" type="button">04 互动游戏</button>
-              <button class="jump-pill pill-red"   style="--d:1.4s;" onclick="go('accounts')" type="button">05 内容账号</button>
-              <button class="jump-pill pill-black" style="--d:1.75s;" onclick="go('training')" type="button">06 AIGC 培训</button>
+            <div class="hero-jump-pills" aria-label="七大业务">
+              ${BUSINESS_LINKS.map(([route, label], index) => `
+                <button class="jump-pill ${index % 2 ? 'pill-black' : 'pill-red'}" style="--d:${index * 0.35}s;" onclick="go('${route}')" type="button">${label}</button>
+              `).join('')}
             </div>
           </div>
         </section>
@@ -1325,7 +1382,6 @@
             <div style="text-align:center; max-width:720px; margin:0 auto;">
               <span class="block-num">01 · 影视与 AIGC</span>
               <h2 class="block-title">AIGC，与二十年传统影视。</h2>
-              <p class="block-copy" style="margin:0 auto 24px; max-width:600px;">一边是用导演审美打造的 AIGC 影像创作，一边是手握 8 项国家级与省部级荣誉的传统影视班底。</p>
               <button class="btn btn-red" type="button" onclick="go('films')">进入影视与 AIGC →</button>
             </div>
             <div class="cinema-dual">
@@ -1477,29 +1533,30 @@
         <!-- 我们是谁 -->
         <section class="sec-band surface reveal" id="about-us">
           <div class="container">
-            <div style="background:#fff; border:1px solid var(--line); border-radius:28px; padding:44px 48px; box-shadow:0 16px 40px rgba(0,0,0,0.04);">
+            <div class="about-panel--home" style="background:#fff; border:1px solid var(--line); box-shadow:0 16px 40px rgba(0,0,0,0.04);">
               <div style="font-size:12px; font-weight:700; letter-spacing:0.14em; color:var(--red); margin-bottom:10px;">关于我们 · 我们是谁</div>
-              <h2 style="font-size:36px; margin:0 0 18px; line-height:1.25;">云南飞得很文化传媒有限公司</h2>
+              <h2 class="about-title">云南飞得很文化传媒有限公司</h2>
               <p style="font-size:16px; color:var(--ink-soft); line-height:1.85; max-width:820px; margin:0 0 28px;">
                 我们扎根云南昆明，是一支既有近二十年传统影视导演、编剧与制片实战班底，又亲手把 AI 做成可用平台、实用小程序与互动游戏的跨界创作团队。旗下拥有 <strong style="color:var(--ink);">ÆRA（橙境）</strong> 与 <strong style="color:var(--ink);">望见云</strong> 两大平台品牌——不讲空概念，只交付看得见、点得开、用得上的成品。
               </p>
-              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-bottom:30px;" class="manifesto-points">
-                <div style="background:var(--off-white); border-radius:18px; padding:22px 24px;">
+              <div class="manifesto-points">
+                <div style="background:var(--off-white); border-radius:18px;">
                   <div style="font-size:12px; font-weight:700; color:var(--red); margin-bottom:8px;">01 · 影视与 AIGC 班底</div>
                   <strong style="display:block; font-family:var(--serif); font-size:19px; margin-bottom:8px; color:var(--ink);">导演级叙事与画面把控</strong>
-                  <p style="margin:0; font-size:13.5px; color:var(--ink-soft); line-height:1.7;">手握 8 项经核验的传统影视获奖与院线参与履历，并将导演级分镜、美术与后期标准带入 AIGC 商业短片和原创内容。</p>
+                  <p style="margin:0; color:var(--ink-soft);">手握 8 项经核验的传统影视获奖与院线参与履历，并将导演级分镜、美术与后期标准带入 AIGC 商业短片和原创内容。</p>
                 </div>
-                <div style="background:var(--off-white); border-radius:18px; padding:22px 24px;">
+                <div style="background:var(--off-white); border-radius:18px;">
                   <div style="font-size:12px; font-weight:700; color:var(--red); margin-bottom:8px;">02 · 独立产品与互动研发</div>
                   <strong style="display:block; font-family:var(--serif); font-size:19px; margin-bottom:8px; color:var(--ink);">把创意做成直接能用的工具</strong>
-                  <p style="margin:0; font-size:13.5px; color:var(--ink-soft); line-height:1.7;">自研 ÆRA 无限画布工作站、望见云共创平台，以及批改统计小助手、怪兽课代表、鲜果造物、记忆里的炸鸡店等真实落地产品。</p>
+                  <p style="margin:0; color:var(--ink-soft);">自研 ÆRA 无限画布工作站、望见云共创平台，以及批改统计小助手、怪兽课代表、鲜果造物、记忆里的炸鸡店等真实落地产品。</p>
                 </div>
-                <div style="background:var(--off-white); border-radius:18px; padding:22px 24px;">
+                <div style="background:var(--off-white); border-radius:18px;">
                   <div style="font-size:12px; font-weight:700; color:var(--red); margin-bottom:8px;">03 · 在地文化与实战带教</div>
                   <strong style="display:block; font-family:var(--serif); font-size:19px; margin-bottom:8px; color:var(--ink);">从云南出发，手把手出作品</strong>
-                  <p style="margin:0; font-size:13.5px; color:var(--ink-soft); line-height:1.7;">长期深耕瓦猫、春城等云南在地文化 IP，并在高校报告厅与线下沙龙开展小班 AIGC 实战培训，带学员做出真正可商用成品。</p>
+                  <p style="margin:0; color:var(--ink-soft);">长期深耕瓦猫、春城等云南在地文化 IP，并在高校报告厅与线下沙龙开展小班 AIGC 实战培训，带学员做出真正可商用成品。</p>
                 </div>
               </div>
+              ${renderCompanyResume('h3')}
               <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; padding-top:22px; border-top:1px solid var(--line);">
                 <div style="font-size:14px; color:var(--ink-soft);">想聊影视、AIGC、小程序、互动游戏或实战培训合作？直接扫码找到我们。</div>
                 <button class="btn btn-red" type="button" onclick="go('contact')">扫码联系合作 →</button>
@@ -1624,27 +1681,28 @@
         </section>
         <section class="cat-body reveal">
           <div class="container">
-            <div style="background:var(--off-white); border:1px solid var(--line); border-radius:28px; padding:42px 44px; margin-bottom:28px;">
+            <div class="about-panel--page" style="background:var(--off-white); border:1px solid var(--line); margin-bottom:28px;">
               <p style="font-size:17px; color:var(--ink); line-height:1.9; margin:0 0 28px; max-width:860px;">
                 旗下拥有 <strong style="color:var(--red);">ÆRA（橙境）</strong> 与 <strong style="color:var(--red);">望见云</strong> 两大平台品牌。我们不讲空概念，从剧作、美术、镜头语言到软件产品、互动体验与一线小班带教，只交付<strong>看得见、点得开、用得上</strong>的成品。
               </p>
-              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:18px;" class="manifesto-points">
-                <div style="background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px;">
+              <div class="manifesto-points">
+                <div style="background:#fff; border:1px solid var(--line); border-radius:18px;">
                   <div style="font-size:12px; font-weight:700; color:var(--red); margin-bottom:8px;">01 · 影视与 AIGC 班底</div>
                   <strong style="display:block; font-family:var(--serif); font-size:20px; margin-bottom:8px; color:var(--ink);">导演级叙事与画面把控</strong>
-                  <p style="margin:0; font-size:14px; color:var(--ink-soft); line-height:1.75;">手握 8 项经核验的传统影视获奖与院线参与履历，并将导演级分镜、美术与后期标准带入 AIGC 商业短片和原创内容。</p>
+                  <p style="margin:0; color:var(--ink-soft);">手握 8 项经核验的传统影视获奖与院线参与履历，并将导演级分镜、美术与后期标准带入 AIGC 商业短片和原创内容。</p>
                 </div>
-                <div style="background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px;">
+                <div style="background:#fff; border:1px solid var(--line); border-radius:18px;">
                   <div style="font-size:12px; font-weight:700; color:var(--red); margin-bottom:8px;">02 · 独立产品与互动研发</div>
                   <strong style="display:block; font-family:var(--serif); font-size:20px; margin-bottom:8px; color:var(--ink);">把创意做成直接能用的工具</strong>
-                  <p style="margin:0; font-size:14px; color:var(--ink-soft); line-height:1.75;">自研 ÆRA 无限画布工作站、望见云共创平台，以及批改统计小助手、怪兽课代表、鲜果造物、记忆里的炸鸡店等真实落地产品。</p>
+                  <p style="margin:0; color:var(--ink-soft);">自研 ÆRA 无限画布工作站、望见云共创平台，以及批改统计小助手、怪兽课代表、鲜果造物、记忆里的炸鸡店等真实落地产品。</p>
                 </div>
-                <div style="background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px;">
+                <div style="background:#fff; border:1px solid var(--line); border-radius:18px;">
                   <div style="font-size:12px; font-weight:700; color:var(--red); margin-bottom:8px;">03 · 在地文化与实战带教</div>
                   <strong style="display:block; font-family:var(--serif); font-size:20px; margin-bottom:8px; color:var(--ink);">从云南出发，手把手出作品</strong>
-                  <p style="margin:0; font-size:14px; color:var(--ink-soft); line-height:1.75;">长期深耕瓦猫、春城等云南在地文化 IP，并在高校报告厅与线下沙龙开展小班 AIGC 实战培训，带学员做出真正可商用成品。</p>
+                  <p style="margin:0; color:var(--ink-soft);">长期深耕瓦猫、春城等云南在地文化 IP，并在高校报告厅与线下沙龙开展小班 AIGC 实战培训，带学员做出真正可商用成品。</p>
                 </div>
               </div>
+              ${renderCompanyResume('h2')}
             </div>
             <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; background:#fff; border:1px solid var(--line); border-radius:22px; padding:26px 32px;">
               <div>
