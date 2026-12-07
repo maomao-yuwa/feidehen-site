@@ -839,17 +839,29 @@
         },
         {
           id: 'p-wangjianyun',
-          name: '望见云（OPC 孵化与品牌共创平台）',
-          short: '「你的小事业，从这里启程」——带普通人用 AI 跑通小业务，并连接瓦猫大赛与本土品牌共创。',
-          mediaType: 'editorial',
-          edKicker: 'WANGJIANYUN PLATFORM',
-          edTitle: '望见云共创平台',
-          edSub: 'OPC 个人业务孵化 · 瓦猫 AI 创作大赛 · 配套微信小程序',
+          name: '望见云（新版前台 · OPC 共创平台）',
+          short: '「你的小事业，从这里启程」——聚合瓦猫 AI 视频设计大赛、灵感场 40 个故事种子、合作入驻与活动进度追踪。',
+          mediaType: 'phone',
+          phoneScreens: [
+            'assets/hub_15.jpg',
+            'assets/hub_16.jpg'
+          ],
+          gallery: [
+            { src: 'assets/hub_15.jpg', cap: '01 发现页 · 瓦猫 AI 视频设计大赛招募' },
+            { src: 'assets/hub_16.jpg', cap: '02 灵感场 · 40 个故事种子与创作案例' },
+            { src: 'assets/hub_19.jpg', cap: '05 活动详情 · 赛程规则与报名入口' },
+            { src: 'assets/hub_20.jpg', cap: '06 活动灵感 · 在地文化创作参考' },
+            { src: 'assets/hub_21.jpg', cap: '07 合作与入驻 · 创作者与品牌通道' },
+            { src: 'assets/hub_23.jpg', cap: '09 活动进度 · 投稿与评审追踪' },
+            { src: 'assets/hub_17.jpg', cap: '03 我的 · 个人中心' },
+            { src: 'assets/hub_18.jpg', cap: '04 客服 · 在线答疑支持' },
+            { src: 'assets/hub_22.jpg', cap: '08 设置与合规' }
+          ],
           accessType: 'qr-pending',
-          accessLabel: '望见云平台与微信葵花码（待补正式码）',
-          accessNote: '以云南非遗瓦猫为文化母题的 AI 创作大赛已跑通创作者引流与品牌共创样板，小程序双版本源码已归档。',
-          detail: '云南飞得很文化传媒有限公司旗下平台品牌，串联 AI 实战培训、个人小事业孵化与区域文化品牌共创赛事。',
-          boundary: '仅呈现对外公开定位与合作方式。'
+          accessLabel: '望见云微信小程序码（待老杨补正式葵花码）',
+          accessNote: '新版前台界面已完整就绪，以云南非遗瓦猫为母题的 AI 创作大赛已跑通创作者引流与品牌共创样板。',
+          detail: '云南飞得很文化传媒有限公司旗下平台品牌，串联发现活动、灵感场 40 个故事种子、合作入驻、AI 实战培训与区域文化品牌共创赛事。',
+          boundary: '已完整替换 2026-12-07 新版前台 9 张实机画面。'
         },
         {
           id: 'p-maoshi',
@@ -988,23 +1000,23 @@
         }
       ],
 
-      // 05 互动游戏（春城搭子换红嘴鸥小铺绝美母图+真机试玩，瓦猫夜行归入小游戏！）
+      // 05 互动游戏（春城搭子按猫耳确认本期仅做高清画廊展示，不上试玩版）
       games: [
         {
           id: 'g-chuncheng',
-          playable: true,
           name: '春城搭子 / 念想春城',
-          short: '手绘水彩风昆明老城文旅互动游戏，从红嘴鸥小铺出发漫游老街与海鸥风景，点开直接试玩。',
+          short: '手绘水彩风昆明老城文旅互动游戏，串起红嘴鸥小铺、马家大院巨型折扇戏台与滇池支线。',
           mediaType: 'cover',
           cover: 'generated_posters/chuncheng_seagull.jpg',
-          demoUrl: 'demos/chuncheng/index.html',
-          highlights: [
-            '手绘红嘴鸥小铺与昆明老城街景，点开左侧手机真机框即可开始步行风景试玩',
-            '串起红嘴鸥、马家大院巨型折扇戏台与滇池支线的在地文旅互动体验',
-            '支持一键新窗口全屏漫游，感受昆明慢生活与奇幻想象'
+          gallery: [
+            { src: 'generated_posters/chuncheng_seagull.jpg', cap: '红嘴鸥小铺 · 已确认手绘风格母图' },
+            { src: '飞得很共享总库/10-七大业务/01-游戏/春城搭子与念想春城_昆明老城文旅互动游戏/assets/majiadayuan.jpg', cap: '马家大院巨型山茶花折扇戏台' }
           ],
+          accessType: 'contact',
+          accessLabel: '文旅互动影游定制与演示预约',
+          accessNote: '本期对外展示精选美术风格母图与场景，如需看实机演示欢迎扫码商务微信预约。',
           detail: '将昆明实景与奇幻手绘结合的文旅互动影游。玩家在红嘴鸥小铺接下托付，随海鸥漫游老城街巷，体验一座城市的人情与故事。',
-          boundary: '已接入红嘴鸥小铺步行风景试玩版，点开即可直接体验。'
+          boundary: '对外呈现精选风格母图与核心场景，保留完整支线与交互包。'
         },
         {
           id: 'g-zhajidian',
@@ -1059,8 +1071,62 @@
         }
       ],
 
-      // 06 自营内容账号
+      // 06 自营内容账号（含张小黑 2026-12-07 新入库的 3 个公司账号与配图）
       accounts: [
+        {
+          id: 'a-chuangzuoju',
+          name: '望见云·创作局（小红书）',
+          short: '拿 AI 做传统文化新作品的小红书账号，按「作品首发 → 操作录屏 → 教程复盘」展示真实制作过程。',
+          mediaType: 'portrait',
+          portraitSheets: [
+            'assets/hub_25.jpg',
+            'assets/hub_24.jpg'
+          ],
+          gallery: [
+            { src: 'assets/hub_25.jpg', cap: '瓦猫穆夏线描手机主题锁屏' },
+            { src: 'assets/hub_24.jpg', cap: '望见云·创作局官方视觉头像' }
+          ],
+          accessType: 'qr-pending',
+          accessLabel: '小红书搜索「望见云·创作局」（待补主页二维码）',
+          accessNote: '围绕真实传统文化题材产出瓦猫手机主题 5 件套、形制考据笔记与古画视觉奇观。',
+          detail: '「望见云」品牌旗下传统文化 AI 创作小红书账号。账号简介：「拿 AI 做点和传统文化有关的新东西。短片、游戏画面，先做给你看；怎么做的，也会录下来。」',
+          boundary: '以 3:4 竖版画框完整呈现精选视觉成品。'
+        },
+        {
+          id: 'a-lingganchang',
+          name: '望见云·灵感场（小红书）',
+          short: '讲云南老招牌、老物件与非遗手艺来历的故事长卷账号，同步为望见云小程序灵感场供稿。',
+          mediaType: 'portrait',
+          portraitSheets: [
+            'assets/hub_27.jpg',
+            'assets/hub_28.jpg'
+          ],
+          gallery: [
+            { src: 'assets/hub_27.jpg', cap: '《瓦猫见过世面》无分格纵向长卷漫画定稿首图' },
+            { src: 'assets/hub_28.jpg', cap: '《瓦猫也想当龙子》纵向长卷漫画样张' },
+            { src: 'assets/hub_26.jpg', cap: '望见云·灵感场官方视觉头像' }
+          ],
+          accessType: 'qr-pending',
+          accessLabel: '小红书搜索「望见云·灵感场」（待补主页二维码）',
+          accessNote: '已完成《瓦猫见过世面》（7 张全卷）与《瓦猫也想当龙子》（6 张全卷）两部纵向长卷漫画。',
+          detail: '通过严谨的器物形制考据与无分格纵向长卷漫画，把云南老招牌、老物件与手艺活讲出趣味与烟火气。',
+          boundary: '以 3:4 竖版画框展示长卷精选画面。'
+        },
+        {
+          id: 'a-ruixiaoxi',
+          name: '瑞小汐的工作室（公司数字人账号）',
+          short: '电影影棚女导演数字人出镜的公司级 AI 实战与企业管理提效短视频号，专讲零代码落地工作流。',
+          mediaType: 'cover',
+          cover: 'assets/hub_29.jpg',
+          gallery: [
+            { src: 'assets/hub_29.jpg', cap: '瑞小汐数字人电影影棚出镜主视觉' }
+          ],
+          accessType: 'contact',
+          accessLabel: '公司自研数字人 IP · 筹备上线中',
+          accessNote: '聚焦「AI 专属小助理」与企业管理提效硬核实操，面向企业老板与团队负责人提供可照做的工作流示范。',
+          detail: '采用电影级暗调影棚实景搭配高辨识度女导演数字人形象，针对企业真实管理与业务痛点，拆解照着点就能跑通的自动化工作流。',
+          boundary: '严格遵守短视频平台内容规范，仅展示数字人主视觉与定位介绍。'
+        },
         {
           id: 'a-huazhuren',
           name: '花主任调解现场',
@@ -1085,7 +1151,7 @@
           name: 'AIGC 品牌企划与公众号长文',
           short: '面向文旅、新中式与高端实体品牌的系列化 AIGC 视觉企划，及深度实战公众号长文体系。',
           mediaType: 'editorial',
-          edKicker: 'BRAND EDITORIAL',
+          edKicker: '品牌企划与长文',
           edTitle: '品牌企划与深度长文',
           edSub: '系列化形象片 · 氛围叙事片 · 公众号精选长文',
           accessType: 'qr-pending',
@@ -1096,35 +1162,37 @@
         }
       ],
 
-      // 07 培训课程
+      // 07 培训课程（嵌入猫耳交付的瓦猫大赛 108 秒推介片直接网页点播！）
       training: [
         {
+          id: 'tr-contest',
+          videoUrl: 'videos/wamao_promo_108s.mp4',
+          name: '瓦猫 AI 创作大赛（108 秒推介片可点播）',
+          short: '以云南非遗瓦猫为母题的 AI 创作赛事，点开即可直接观看 108 秒竖版完整推介片。',
+          mediaType: 'phone',
+          phoneScreens: [
+            'assets/hub_15.jpg',
+            'assets/hub_19.jpg'
+          ],
+          accessType: 'contact',
+          accessLabel: '洽谈品牌赛事与文化定制合作',
+          accessNote: '可提供从主题策划、推介片制作、望见云小程序征集到线下展映的全程交付。',
+          detail: '将云南在地文化与 AI 创作赛事结合，帮文旅目的地与本土品牌收获高质量共创内容与年轻群体声量。点开左侧播放器即可完整观看 108 秒竖版推介片。',
+          boundary: '已接入 108 秒竖版网页优化视频，手机与电脑均支持直接播放与全屏。'
+        },
+        {
           id: 'tr-opc',
-          name: '望见云 AI 实战培训 & OPC 孵化营',
+          name: '望见云 AIGC 实战培训 & OPC 孵化营',
           short: '不讲空理论，小班准 1v1 带教——帮昆明小老板、个人工作室、毕业生与企业把 AI 真正用到业务里。',
           mediaType: 'editorial',
-          edKicker: 'WANGJIANYUN ACADEMY',
-          edTitle: '望见云实战课',
+          edKicker: '望见云 AIGC 实战课',
+          edTitle: '望见云 AIGC 实战课',
           edSub: '小班带教 · 做出商用成品 · 跑通个人小事业',
           accessType: 'contact',
           accessLabel: '咨询近期开班与企业内训定制',
           accessNote: '由公司核心导演、编剧与产品合伙人联合主讲，结合真实商业项目和 ÆRA / Skill 套件现场演练。',
           detail: '覆盖 AI 视觉内容生产、个人助手搭建、本地生活轻工具实战及企业降本增效定制内训，不堆概念，结课带走能直接用的成品与工作流。',
           boundary: '对外仅展示课程方向与咨询入口，具体排期与方案按对接确认。'
-        },
-        {
-          id: 'tr-contest',
-          name: '主题赛事与文化综合定制',
-          short: '以「瓦猫 AI 创作大赛」为样板，承接品牌主题 AI 创作赛事策划、文创研发与展示推广。',
-          mediaType: 'editorial',
-          edKicker: 'BRAND CONTEST & CULTURE',
-          edTitle: '瓦猫大赛与文化定制',
-          edSub: '赛事策划 · 非遗活化 · 品牌商业共创',
-          accessType: 'contact',
-          accessLabel: '洽谈品牌赛事与文化定制合作',
-          accessNote: '可提供从主题策划、108 秒推介片制作、小程序征集到线下展映的全程交付。',
-          detail: '将云南在地文化与 AI 创作赛事结合，帮文旅目的地与本土品牌低成本收获高质量共创内容与年轻群体声量。',
-          boundary: '具体方案按项目需求定制。'
         }
       ]
     };
@@ -1284,11 +1352,11 @@
                 <div class="collage-duo">
                   <div class="collage-main">
                     <div class="cm-img"><img src="generated_posters/chuncheng_seagull.jpg" alt="春城搭子 红嘴鸥小铺" /></div>
-                    <div class="cm-cap"><span>春城搭子 · 红嘴鸥小铺</span><em style="color:var(--red);">▶ 直接玩</em></div>
+                    <div class="cm-cap"><span>春城搭子 · 红嘴鸥小铺</span><em>手绘风格母图</em></div>
                   </div>
                   <div class="collage-sub">
                     <div class="cs-img"><img src="generated_posters/poster_zhajidian.jpg" alt="记忆里的炸鸡店" /></div>
-                    <div class="cs-cap"><strong>记忆里的炸鸡店</strong><span>▶ 玩</span></div>
+                    <div class="cs-cap"><strong>记忆里的炸鸡店</strong><span>▶ 直接玩</span></div>
                   </div>
                 </div>
               </div>
@@ -1303,30 +1371,30 @@
               <div class="spread-card" onclick="go('accounts')">
                 <div>
                   <span class="block-num">05 · 自营内容账号</span>
-                  <h2 style="font-size:32px; margin:0 0 12px; line-height:1.2;">花主任调解现场与品牌企划</h2>
-                  <p style="font-size:15px; color:var(--ink-soft); margin:0 0 24px; line-height:1.75;">三花猫主持的宠物喜剧竖屏短视频栏目，以及面向中高端实体品牌的 AIGC 视觉企划与深度公众号长文。</p>
+                  <h2 style="font-size:30px; margin:0 0 12px; line-height:1.2;">创作局、灵感场、瑞小汐与花主任</h2>
+                  <p style="font-size:15px; color:var(--ink-soft); margin:0 0 22px; line-height:1.75;">覆盖小红书《望见云·创作局》《望见云·灵感场》、公司数字人《瑞小汐的工作室》与宠物喜剧《花主任调解现场》。</p>
                 </div>
                 <div class="sheet-duo-stage" style="padding:0 0 22px;">
-                  <div class="hero-sheet" style="width:175px;"><img src="assets/hub_13.jpg" alt="花主任调解现场" /></div>
-                  <div class="hero-sheet" style="width:175px;"><img src="assets/hub_14.jpg" alt="花主任主理人" /></div>
+                  <div class="hero-sheet" style="width:170px;"><img src="assets/hub_27.jpg" alt="望见云·灵感场" /></div>
+                  <div class="hero-sheet" style="width:170px;"><img src="assets/hub_25.jpg" alt="望见云·创作局" /></div>
                 </div>
-                <div style="font-weight:700; color:var(--red);">进入自营内容账号 →</div>
+                <div style="font-weight:700; color:var(--red);">进入全部 5 个自营账号 →</div>
               </div>
 
               <div class="spread-card" onclick="go('training')">
                 <div>
                   <span class="block-num">06 · AIGC 实战培训</span>
-                  <h2 style="font-size:32px; margin:0 0 12px; line-height:1.2;">望见云 AIGC 实战培训</h2>
-                  <p style="font-size:15px; color:var(--ink-soft); margin:0 0 20px; line-height:1.75;">专注 AIGC 落地实战，面向昆明小老板、个人工作室、企业与高校，小班手把手带出能直接商用的作品与工作流。</p>
+                  <h2 style="font-size:30px; margin:0 0 12px; line-height:1.2;">望见云 AIGC 实战培训与瓦猫大赛</h2>
+                  <p style="font-size:15px; color:var(--ink-soft); margin:0 0 20px; line-height:1.75;">专注 AIGC 落地实战，面向昆明小老板、个人工作室、企业与高校，小班带教出成品；已接入 108 秒瓦猫大赛推介片可直接点播。</p>
                   <div class="manifesto-points" style="margin-top:0; margin-bottom:24px;">
                     <div class="mp-item"><strong>AIGC 小班带教</strong><span>零基础也能跑通自己的工作流</span></div>
                     <div class="mp-item"><strong>带走商用成品</strong><span>结课直接交付可用的图、片与工具</span></div>
-                    <div class="mp-item"><strong>瓦猫赛事共创</strong><span>链接云南本土文化与品牌推广</span></div>
+                    <div class="mp-item"><strong>108 秒推介片</strong><span>点开即可直接观看完整赛事片</span></div>
                     <div class="mp-item"><strong>企业高校定制</strong><span>按真实业务需求定制 AIGC 内训</span></div>
                   </div>
                 </div>
                 <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-                  <button class="btn btn-red" style="padding:10px 22px; font-size:13.5px;" type="button" onclick="event.stopPropagation(); go('training');">了解 AIGC 培训 →</button>
+                  <button class="btn btn-red" style="padding:10px 22px; font-size:13.5px;" type="button" onclick="event.stopPropagation(); openModal('training', 'tr-contest');">▶ 播放瓦猫 108 秒推介片</button>
                   <button class="btn btn-outline" style="padding:10px 22px; font-size:13.5px;" type="button" onclick="event.stopPropagation(); go('contact');">联系合作</button>
                 </div>
               </div>
@@ -1337,7 +1405,7 @@
     }
 
     function renderMediaCard(item) {
-      const playTag = item.playable ? `<span class="live-pill">▶ 点开直接玩</span>` : '';
+      const playTag = item.playable ? `<span class="live-pill">▶ 点开直接玩</span>` : (item.videoUrl ? `<span class="live-pill">▶ 点开看片</span>` : '');
       if (item.mediaType === 'cover') {
         return `<div class="pin-media">${playTag}<img src="${item.cover}" alt="${item.name}" loading="lazy" /></div>`;
       }
@@ -1462,11 +1530,13 @@
               </div>
               <div class="contact-tile">
                 <div>
-                  <span style="font-family:var(--mono); font-size:11px; color:var(--red);">BUSINESS &amp; ACCOUNTS</span>
-                  <h3 style="margin:6px 0 8px; font-size:22px;">商务合作 &amp; 自营内容号</h3>
-                  <p style="margin:0; font-size:14px; color:var(--ink-soft);">补入商务微信、官方公众号、小红书与视频号二维码，扫码直连。</p>
+                  <span style="font-family:var(--mono); font-size:11px; color:var(--red);">商务对接</span>
+                  <h3 style="margin:6px 0 8px; font-size:22px;">商务合作 · 望见云微信</h3>
+                  <p style="margin:0; font-size:14px; color:var(--ink-soft);">云南飞得很文化传媒有限公司（云南昆明）。扫码直接添加商务微信，洽谈影视、AIGC、小程序、游戏与培训合作。</p>
                 </div>
-                <div class="qr-slot"><strong style="color:var(--ink);">商务微信码位</strong><span>待替换正式码</span></div>
+                <div class="qr-slot" style="border:1px solid var(--line); padding:6px;">
+                  <img src="generated_posters/qr_business_wechat.png" alt="商务合作微信二维码" style="width:100%; height:100%; object-fit:contain; border-radius:10px;" />
+                </div>
               </div>
             </div>
           </div>
@@ -1492,6 +1562,30 @@
       if (!item) return;
       document.body.style.overflow = 'hidden';
       modalMask.classList.add('open');
+
+      if (item.videoUrl) {
+        modalBox.innerHTML = `
+          <button class="modal-close" type="button" onclick="closeModal()">×</button>
+          <div class="playable-grid">
+            <div>
+              <div class="live-phone" style="height:auto; aspect-ratio:9/16; max-height:76vh; display:flex; align-items:center; justify-content:center; background:#000;">
+                <video src="${item.videoUrl}" controls playsinline preload="metadata" style="width:100%; height:100%; border-radius:28px; object-fit:contain; background:#000;"></video>
+              </div>
+            </div>
+            <div style="padding-top:10px;">
+              <div style="font-size:12px; font-weight:700; color:var(--red); letter-spacing:0.1em;">在线视频点播 · 108 秒竖版推介片</div>
+              <h2 style="font-size:30px; margin:8px 0 14px;">${item.name}</h2>
+              <p style="font-size:15px; color:var(--ink-soft); line-height:1.8; margin:0 0 20px;">${item.detail}</p>
+              <div class="access-bar">
+                <div style="flex:1;"><strong style="display:block; margin-bottom:4px;">${item.accessLabel}</strong><span style="font-size:13px; color:var(--ink-soft);">${item.accessNote}</span></div>
+                <button class="btn btn-red" style="padding:10px 20px; font-size:13.5px;" type="button" onclick="closeModal(); go('contact');">扫码联系 →</button>
+              </div>
+              <div class="note-tip">${item.boundary}</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
 
       if (item.playable && item.demoUrl) {
         modalBox.innerHTML = `
