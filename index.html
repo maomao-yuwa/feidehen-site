@@ -827,12 +827,17 @@
             { src: 'generated_posters/award_yuanshi.jpg', cap: '《农民院士》主旋律院线电影代表作' },
             { src: 'generated_posters/award_dashan.jpg', cap: '《大山小事》公安部微电影大赛一等奖' },
             { src: 'generated_posters/award_nuanyang.jpg', cap: '《暖阳》省级公益与主旋律微电影获奖作品' },
-            { src: 'generated_posters/award_pengci.jpg', cap: '《为爱碰瓷》微电影代表作' }
+            { src: 'generated_posters/award_pengci.jpg', cap: '《时光机》（为爱“碰瓷”）云南消防公益微电影' }
+          ],
+          watchLinks: [
+            { title: '《大山小事》全片（18:11）', url: 'https://mdl.ink/MIdTR4' },
+            { title: '《针途》全片（29:50）', url: 'https://mdl.ink/GgVTRy' },
+            { title: '《暖阳》官方正式版（28:51）', url: 'https://mdl.ink/UlZN5Y' }
           ],
           accessType: 'contact',
-          accessLabel: '按合作方向获取精选样片合集（短片播放链接待分秒帧同步后挂上）',
-          accessNote: '部分政企与院线合作片源需按公开授权范围展映，欢迎商务联系获取对应品类样片链接。',
-          detail: '代表作包括《放生》（金鸡手机电影计划最佳实验影片荣誉）、《杀局》（全国电视金麒麟奖最佳影片/最佳摄影）、《大山小事》（公安部微电影大赛一等奖）、《针途》（云南省公安厅三微大赛一等奖）、《暖阳》《为爱碰瓷》《我的宠物是大象》《农民院士》《忘川客栈》等。',
+          accessLabel: '以上 3 部获奖微电影已挂免密全片直达，其余短片持续补链中',
+          accessNote: '无需登录或密码，手机与电脑点击上方按钮即可直接流畅播放全片。',
+          detail: '代表作包括《放生》（金鸡手机电影计划最佳实验影片荣誉）、《杀局》（全国电视金麒麟奖最佳影片/最佳摄影）、《大山小事》（公安部微电影大赛一等奖）、《针途》（云南省公安厅三微大赛一等奖）、《暖阳》《时光机》（为爱“碰瓷”）、《我的宠物是大象》《农民院士》《忘川客栈》等。',
           boundary: '严格遵守政企与合作方公开授权范围。'
         }
       ],
@@ -978,13 +983,10 @@
           short: '顾客刷短视频点单、吧台连 58mm 热敏杯贴极速出单的茶饮双端 H5 轻应用。',
           mediaType: 'phone',
           phoneScreens: [
-            'assets/hub_09.jpg',
-            'assets/hub_10.jpg'
+            'generated_posters/xianguo_real.jpg'
           ],
           gallery: [
-            { src: 'generated_posters/xianguo_real.jpg', cap: '鲜果造物 · 竖屏短视频点单真实界面截图' },
-            { src: 'assets/hub_09.jpg', cap: '竖屏短视频沉浸点单界面' },
-            { src: 'assets/hub_10.jpg', cap: '门店痛点与 58mm 热敏出单方案' }
+            { src: 'generated_posters/xianguo_real.jpg', cap: '鲜果造物 · 竖屏短视频点单真实界面（滇橄榄气泡）' }
           ],
           accessType: 'qr-pending',
           accessLabel: '离线单文件点单演示（待同步入库）',
@@ -1238,12 +1240,12 @@
 
     const AWARDS = [
       { work: '《放生》', award: '金鸡手机电影计划最佳实验影片荣誉', img: 'generated_posters/award_fangsheng.jpg' },
-      { work: '《大山小事》', award: '公安部微电影大赛一等奖', img: 'generated_posters/award_dashan.jpg' },
-      { work: '《针途》系列', award: '云南省公安厅三微大赛一等奖', img: 'generated_posters/award_zhentu.jpg' },
-      { work: '《暖阳》', award: '省级公益与主旋律微电影获奖作品', img: 'generated_posters/award_nuanyang.jpg' },
+      { work: '《大山小事》', award: '公安部微电影大赛一等奖（18:11）', img: 'generated_posters/award_dashan.jpg', playUrl: 'https://mdl.ink/MIdTR4' },
+      { work: '《针途》系列', award: '云南省公安厅三微大赛一等奖（29:50）', img: 'generated_posters/award_zhentu.jpg', playUrl: 'https://mdl.ink/GgVTRy' },
+      { work: '《暖阳》', award: '省级公益与主旋律微电影获奖作品（28:51）', img: 'generated_posters/award_nuanyang.jpg', playUrl: 'https://mdl.ink/UlZN5Y' },
+      { work: '《时光机》', award: '云南消防公益微电影（原名《为爱“碰瓷”》）', img: 'generated_posters/award_pengci.jpg' },
       { work: '《我的宠物是大象》', award: '院线电影项目核心主创班底参与', img: 'generated_posters/award_elephant.jpg' },
       { work: '《农民院士》', award: '主旋律院线与纪实影像创作履历', img: 'generated_posters/award_yuanshi.jpg' },
-      { work: '《为爱碰瓷》', award: '公益与剧情微电影代表作', img: 'generated_posters/award_pengci.jpg' },
       { work: '《杀局》', award: '全国电视金麒麟奖最佳影片、最佳摄影（海报待补）', img: '' }
     ];
 
@@ -1364,7 +1366,7 @@
                 <span>▶ 点开直接闯关</span>
               </div>
               <div class="trio-phone-card" onclick="openModal('miniapps', 't-xianguo')">
-                <div class="trio-shell"><img src="assets/hub_09.jpg" alt="鲜果造物视频点单" /></div>
+                <div class="trio-shell"><img src="generated_posters/xianguo_real.jpg" alt="鲜果造物视频点单" /></div>
                 <strong>鲜果造物 · 视频点单</strong>
                 <span>查看实机演示 →</span>
               </div>
@@ -1527,6 +1529,7 @@
                       <div class="honor-pic">${a.img ? `<img src="${a.img}" alt="${a.work}" loading="lazy" />` : `<div style="padding:18px; text-align:center;"><div style="font-family:var(--serif); font-size:24px; font-weight:700; color:var(--ink);">${a.work}</div><div style="font-size:11.5px; color:var(--red); margin-top:6px;">全国电视金麒麟奖</div></div>`}</div>
                       <strong>${a.work}</strong>
                       <span>${a.award}</span>
+                      ${a.playUrl ? `<div style="margin-top:10px;"><a class="btn btn-red" style="padding:6px 14px; font-size:12px;" href="${a.playUrl}" target="_blank" rel="noopener">▶ 观看全片 ↗</a></div>` : ''}
                     </div>
                   `).join('')}
                 </div>
@@ -1710,6 +1713,15 @@
         return;
       }
 
+      const watchLinksHtml = (item.watchLinks && item.watchLinks.length) ? `
+        <div style="margin:18px 0 4px; padding:16px 18px; border-radius:14px; background:var(--surface); border:1px solid var(--line);">
+          <div style="font-size:12px; font-weight:700; color:var(--red); letter-spacing:0.08em; margin-bottom:10px;">▶ 在线免密观看全片</div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            ${item.watchLinks.map(w => `<a class="btn btn-red" style="padding:9px 16px; font-size:13px;" href="${w.url}" target="_blank" rel="noopener">▶ ${w.title} ↗</a>`).join('')}
+          </div>
+        </div>
+      ` : '';
+
       const accessHtml = `
         <div class="access-bar">
           <div style="flex:1; min-width:210px;">
@@ -1755,6 +1767,7 @@
             ` : ''}
             <h2 style="font-size:30px; margin:0 0 12px;">${item.name}</h2>
             <p style="font-size:15px; color:var(--ink-soft); line-height:1.8;">${item.detail}</p>
+            ${watchLinksHtml}
             ${accessHtml}
             <div class="note-tip">${item.boundary}</div>
           </div>
