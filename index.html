@@ -513,27 +513,33 @@
     .honors-wrap {
       margin-top: 72px; padding: 44px; border-radius: 28px; background: var(--off-white);
     }
-    .honors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+    .honors-wide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 24px; }
+    .honors-portrait-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
     .honor-tile {
       background: var(--white);
       border-radius: 20px;
-      padding: 10px 10px 18px;
+      padding: 12px 12px 18px;
       border: 1px solid var(--line);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.05);
       transition: transform 0.28s var(--ease);
+      display: flex;
+      flex-direction: column;
     }
     .honor-tile:hover { transform: translateY(-4px); }
     .honor-pic {
-      aspect-ratio: 16 / 10;
       border-radius: 14px;
       overflow: hidden;
-      background: var(--off-white);
-      margin-bottom: 12px;
+      background: var(--white);
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
+    .honor-pic.is-wide { aspect-ratio: 16 / 9; background: #faf9f6; border: 1px solid rgba(0,0,0,0.04); }
+    .honor-pic.is-portrait { aspect-ratio: 2 / 3; background: #ffffff; }
     .honor-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .honor-pic.is-portrait img { object-fit: cover; object-position: center; }
+    .honor-pic.is-portrait.fit-contain img { object-fit: contain; background: #ffffff; }
     .honor-tile strong { font-family: var(--serif); font-size: 18px; display: block; margin: 0 6px 5px; }
     .honor-tile span { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; display: block; margin: 0 6px; }
 
@@ -599,6 +605,23 @@
     .modal-phone-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 27px; display: block; }
     .modal-wide-pic { width: 100%; max-height: 440px; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; margin-bottom: 12px; background: var(--off-white); display: flex; align-items: center; justify-content: center; }
     .modal-wide-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .poster-stage {
+      width: 100%; min-height: 360px; border-radius: 22px; background: #faf9f6; border: 1px solid var(--line);
+      padding: 24px 20px 18px; margin-bottom: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .poster-frame {
+      background: #fff; padding: 10px; border-radius: 14px; border: 1px solid var(--line);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.10); display: inline-flex; align-items: center; justify-content: center; max-width: 100%;
+    }
+    .poster-frame img { display: block; max-height: 390px; max-width: 100%; width: auto; height: auto; border-radius: 8px; }
+    .poster-pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
+    .poster-pill {
+      border: 1px solid #dedbd4; background: #fff; color: var(--ink-soft);
+      padding: 7px 14px; border-radius: var(--pill); font-size: 12.5px; font-weight: 700; cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .poster-pill:hover { border-color: var(--ink); color: var(--ink); }
+    .poster-pill.active { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 6px 16px rgba(214, 40, 40, 0.22); }
     .thumbs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
     .thumb { width: 60px; height: 60px; border-radius: 12px; overflow: hidden; border: 2.5px solid transparent; padding: 0; cursor: pointer; }
     .thumb.active { border-color: var(--red); }
@@ -719,7 +742,7 @@
     @media (max-width: 1040px) {
       .block-grid, .playable-grid, .modal-vert, .cinema-dual, .editorial-spread { grid-template-columns: 1fr; gap: 28px; }
       .sec-band.flip .block-visual { order: 0; }
-      .item-grid, .honors-grid { grid-template-columns: repeat(2, 1fr); }
+      .item-grid, .honors-portrait-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 720px) {
       .header-inner { padding: 10px 14px; gap: 8px; }
@@ -738,7 +761,10 @@
       .trio-phone-card { width: 82%; max-width: 260px; transform: none !important; }
       .trio-shell .trio-iframe iframe { transform: scale(0.62); }
       .spread-card { padding: 24px 20px; }
-      .item-grid, .item-grid.cols-2, .honors-grid, .contact-grid, .manifesto-points { grid-template-columns: 1fr; }
+      .item-grid, .item-grid.cols-2, .honors-wide-grid, .honors-portrait-grid, .contact-grid, .manifesto-points { grid-template-columns: 1fr; }
+      .honors-wrap { padding: 24px 16px; }
+      .poster-stage { min-height: 260px; padding: 16px 12px 14px; }
+      .poster-frame img { max-height: 320px; }
       .hero-phone { width: 145px; }
       .hero-sheet { width: 145px !important; }
       .modal-mask { padding: 8px; }
@@ -799,19 +825,23 @@
         {
           id: 'f-aigc',
           name: 'AIGC',
-          short: '用导演级镜头语言做 AIGC 影像创作，涵盖《西西山山游昆明》《逍遥仙》官方第 3 版 MV 共创、《云南十八怪》《低头魔》《七侠归位》《本草奇缘》等。',
+          short: '用导演级镜头语言做 AIGC 影像创作，涵盖《没用的东西》《低头魔》《西西山山游昆明》《逍遥仙》官方第 3 版 MV 共创、《云南十八怪》《七侠归位》等。',
           mediaType: 'cover',
           cover: 'generated_posters/real_aigc_wall.jpg',
           gallery: [
             { src: 'generated_posters/real_aigc_1.jpg', cap: '《西西山山游昆明》AIGC 文旅短片' },
             { src: 'generated_posters/real_aigc_2.jpg', cap: '筷子兄弟《逍遥仙》官方第 3 版 MV AIGC 共创' },
             { src: 'generated_posters/real_aigc_3.jpg', cap: '《云南十八怪》AIGC 原创视觉短片' },
-            { src: 'generated_posters/real_aigc_4.jpg', cap: '《低头魔》AIGC 创意短片' }
+            { src: 'generated_posters/real_aigc_4.jpg', cap: '《低头魔》AIGC 创意短片（已挂免密全片）' }
+          ],
+          watchLinks: [
+            { title: '《没用的东西》AIGC 短片（04:11）', url: 'https://mdl.ink/ITmqh0' },
+            { title: '《低头魔》AIGC 创意短片（04:53）', url: 'https://mdl.ink/S77qO7' }
           ],
           accessType: 'contact',
-          accessLabel: '精选 AIGC 样片与资产交付册样例（支持嵌入完整视频播放）',
-          accessNote: '支持按品牌概念片、原创剧集、文旅宣传或商业短片方向，定向发送样片；后续也可直接上传压缩成片在网页内点播。',
-          detail: '飞得很核心重点业务之一。从美术圣经、角色三视图锁脸到导演级镜头调度与后期调色，已交付《西西山山游昆明》《逍遥仙》官方第 3 版 MV 共创、《云南十八怪》《低头魔》《七侠归位》《本草奇缘》等作品，并储备《未观测之人》《火调技术处》等自持原创 IP。',
+          accessLabel: '以上 2 部 AIGC 短片已挂免密全片直达，其余样片持续补链中',
+          accessNote: '无需登录或密码，手机、微信与电脑点开即播；支持按品牌概念片、原创剧集、文旅宣传方向定向发送完整样片。',
+          detail: '飞得很核心重点业务之一。从美术圣经、角色三视图锁脸到导演级镜头调度与后期调色，已交付《没用的东西》《低头魔》《西西山山游昆明》《逍遥仙》官方第 3 版 MV 共创、《云南十八怪》《七侠归位》《本草奇缘》等作品，并储备《未观测之人》《火调技术处》等自持原创 IP。',
           boundary: '仅展示已公开作品剧照与脱敏能力，不露出未获授权在研甲方名。'
         },
         {
@@ -819,26 +849,28 @@
           name: '传统影视',
           short: '近二十年导演、编剧与制片班底，覆盖政企宣传片、品牌 TVC、微电影与院线参与履历，手握 8 项国家级与省部级荣誉。',
           mediaType: 'cover',
+          posterGallery: true,
           cover: 'generated_posters/real_film_wall.jpg',
           gallery: [
-            { src: 'generated_posters/award_fangsheng.jpg', cap: '《放生》金鸡手机电影计划最佳实验影片荣誉' },
-            { src: 'generated_posters/award_shaju.jpg', cap: '《杀局》全国电视金麒麟奖最佳影片、最佳摄影' },
-            { src: 'generated_posters/award_elephant.jpg', cap: '《我的宠物是大象》（剪辑作品）院线电影海报' },
-            { src: 'generated_posters/award_zhentu.jpg', cap: '《针途》系列 · 云南省公安厅三微大赛一等奖' },
-            { src: 'generated_posters/award_yuanshi.jpg', cap: '《农民院士》（编剧作品）主旋律院线电影海报' },
-            { src: 'generated_posters/award_dashan.jpg', cap: '《大山小事》公安部微电影大赛一等奖' },
-            { src: 'generated_posters/award_nuanyang.jpg', cap: '《暖阳》省级公益与主旋律微电影获奖作品' },
-            { src: 'generated_posters/award_pengci.jpg', cap: '《时光机》（为爱“碰瓷”）云南消防公益微电影' }
+            { src: 'generated_posters/award_fangsheng.jpg', label: '《放生》', cap: '《放生》金鸡手机电影计划最佳实验影片荣誉' },
+            { src: 'generated_posters/award_shaju.jpg', label: '《杀局》', cap: '《杀局》全国电视金麒麟奖最佳影片、最佳摄影' },
+            { src: 'generated_posters/award_dashan.jpg', label: '《大山小事》', cap: '《大山小事》公安部微电影大赛一等奖（18:11 · 可直看全片）' },
+            { src: 'generated_posters/award_zhentu.jpg', label: '《针途》', cap: '《针途》系列 · 云南省公安厅三微大赛一等奖（29:50 · 可直看全片）' },
+            { src: 'generated_posters/award_nuanyang.jpg', label: '《暖阳》', cap: '《暖阳》省级公益与主旋律微电影获奖作品（28:51 · 可直看全片）' },
+            { src: 'generated_posters/award_pengci.jpg', label: '《时光机》', cap: '《时光机》（原《为爱“碰瓷”》）云南消防公益微电影（04:24 · 可直看全片）' },
+            { src: 'generated_posters/award_elephant.jpg', label: '《我的宠物是大象》', cap: '《我的宠物是大象》（剪辑作品）院线电影海报' },
+            { src: 'generated_posters/award_yuanshi.jpg', label: '《农民院士》', cap: '《农民院士》（编剧作品）主旋律院线电影海报' }
           ],
           watchLinks: [
             { title: '《大山小事》全片（18:11）', url: 'https://mdl.ink/MIdTR4' },
             { title: '《针途》全片（29:50）', url: 'https://mdl.ink/GgVTRy' },
-            { title: '《暖阳》官方正式版（28:51）', url: 'https://mdl.ink/UlZN5Y' }
+            { title: '《暖阳》官方正式版（28:51）', url: 'https://mdl.ink/UlZN5Y' },
+            { title: '《时光机》全片（04:24）', url: 'https://mdl.ink/Kg2N60' }
           ],
           accessType: 'contact',
-          accessLabel: '以上 3 部获奖微电影已挂免密全片直达，其余短片持续补链中',
-          accessNote: '无需登录或密码，手机与电脑点击上方按钮即可直接流畅播放全片。',
-          detail: '代表作包括《放生》（金鸡手机电影计划最佳实验影片荣誉）、《杀局》（全国电视金麒麟奖最佳影片/最佳摄影）、《大山小事》（公安部微电影大赛一等奖）、《针途》（云南省公安厅三微大赛一等奖）、《暖阳》《时光机》（为爱“碰瓷”）、《我的宠物是大象》（剪辑作品）、《农民院士》（编剧作品）、《忘川客栈》等。',
+          accessLabel: '以上 4 部微电影已挂免密全片直达，其余短片持续补链中',
+          accessNote: '无需登录或密码，手机、微信与电脑点击上方按钮即可直接流畅播放全片。',
+          detail: '代表作包括《放生》（金鸡手机电影计划最佳实验影片荣誉）、《杀局》（全国电视金麒麟奖最佳影片/最佳摄影）、《大山小事》（公安部微电影大赛一等奖）、《针途》（云南省公安厅三微大赛一等奖）、《暖阳》《时光机》（原《为爱“碰瓷”》）、《我的宠物是大象》（剪辑作品）、《农民院士》（编剧作品）、《忘川客栈》等。',
           boundary: '严格遵守政企与合作方公开授权范围。'
         }
       ],
@@ -1240,14 +1272,14 @@
     };
 
     const AWARDS = [
-      { work: '《放生》', award: '金鸡手机电影计划最佳实验影片荣誉', img: 'generated_posters/award_fangsheng.jpg' },
-      { work: '《大山小事》', award: '公安部微电影大赛一等奖（18:11）', img: 'generated_posters/award_dashan.jpg', playUrl: 'https://mdl.ink/MIdTR4' },
-      { work: '《针途》系列', award: '云南省公安厅三微大赛一等奖（29:50）', img: 'generated_posters/award_zhentu.jpg', playUrl: 'https://mdl.ink/GgVTRy' },
-      { work: '《暖阳》', award: '省级公益与主旋律微电影获奖作品（28:51）', img: 'generated_posters/award_nuanyang.jpg', playUrl: 'https://mdl.ink/UlZN5Y' },
-      { work: '《时光机》', award: '云南消防公益微电影（原名《为爱“碰瓷”》）', img: 'generated_posters/award_pengci.jpg' },
-      { work: '《我的宠物是大象》', award: '剪辑作品 · 院线电影项目参与', img: 'generated_posters/award_elephant.jpg' },
-      { work: '《农民院士》', award: '编剧作品 · 主旋律院线电影参与', img: 'generated_posters/award_yuanshi.jpg' },
-      { work: '《杀局》', award: '全国电视金麒麟奖最佳影片、最佳摄影', img: 'generated_posters/award_shaju.jpg' }
+      { work: '《大山小事》', award: '公安部微电影大赛一等奖（18:11）', img: 'generated_posters/award_dashan.jpg', playUrl: 'https://mdl.ink/MIdTR4', orient: 'wide' },
+      { work: '《我的宠物是大象》', award: '剪辑作品 · 院线电影项目参与', img: 'generated_posters/award_elephant.jpg', orient: 'wide' },
+      { work: '《放生》', award: '金鸡手机电影计划最佳实验影片荣誉', img: 'generated_posters/award_fangsheng.jpg', orient: 'portrait' },
+      { work: '《针途》系列', award: '云南省公安厅三微大赛一等奖（29:50）', img: 'generated_posters/award_zhentu.jpg', playUrl: 'https://mdl.ink/GgVTRy', orient: 'portrait' },
+      { work: '《暖阳》', award: '省级公益与主旋律微电影获奖作品（28:51）', img: 'generated_posters/award_nuanyang.jpg', playUrl: 'https://mdl.ink/UlZN5Y', orient: 'portrait' },
+      { work: '《杀局》', award: '全国电视金麒麟奖最佳影片、最佳摄影', img: 'generated_posters/award_shaju.jpg', orient: 'portrait' },
+      { work: '《时光机》', award: '云南消防公益微电影（原名《为爱“碰瓷”》 · 04:24）', img: 'generated_posters/award_pengci.jpg', playUrl: 'https://mdl.ink/Kg2N60', orient: 'portrait', fitContain: true },
+      { work: '《农民院士》', award: '编剧作品 · 主旋律院线电影参与', img: 'generated_posters/award_yuanshi.jpg', orient: 'portrait' }
     ];
 
     const CAT_META = {
@@ -1524,13 +1556,23 @@
               <div class="honors-wrap">
                 <div style="font-family:var(--mono); font-size:11px; letter-spacing:0.16em; color:var(--red);">8 VERIFIED HONORS</div>
                 <h2 style="margin:8px 0 0; font-size:30px;">经核验的传统影视获奖与代表作品</h2>
-                <div class="honors-grid">
-                  ${AWARDS.map(a => `
+                <div class="honors-wide-grid">
+                  ${AWARDS.filter(a => a.orient === 'wide').map(a => `
                     <div class="honor-tile">
-                      <div class="honor-pic">${a.img ? `<img src="${a.img}" alt="${a.work}" loading="lazy" />` : `<div style="padding:18px; text-align:center;"><div style="font-family:var(--serif); font-size:24px; font-weight:700; color:var(--ink);">${a.work}</div><div style="font-size:11.5px; color:var(--red); margin-top:6px;">全国电视金麒麟奖</div></div>`}</div>
+                      <div class="honor-pic is-wide"><img src="${a.img}" alt="${a.work}" loading="lazy" /></div>
                       <strong>${a.work}</strong>
                       <span>${a.award}</span>
-                      ${a.playUrl ? `<div style="margin-top:10px;"><a class="btn btn-red" style="padding:6px 14px; font-size:12px;" href="${a.playUrl}" target="_blank" rel="noopener">▶ 观看全片 ↗</a></div>` : ''}
+                      ${a.playUrl ? `<div style="margin-top:12px;"><a class="btn btn-red" style="padding:7px 16px; font-size:12.5px;" href="${a.playUrl}" target="_blank" rel="noopener">▶ 观看全片 ↗</a></div>` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="honors-portrait-grid">
+                  ${AWARDS.filter(a => a.orient !== 'wide').map(a => `
+                    <div class="honor-tile">
+                      <div class="honor-pic is-portrait ${a.fitContain ? 'fit-contain' : ''}"><img src="${a.img}" alt="${a.work}" loading="lazy" /></div>
+                      <strong>${a.work}</strong>
+                      <span>${a.award}</span>
+                      ${a.playUrl ? `<div style="margin-top:12px;"><a class="btn btn-red" style="padding:7px 16px; font-size:12.5px;" href="${a.playUrl}" target="_blank" rel="noopener">▶ 观看全片 ↗</a></div>` : ''}
                     </div>
                   `).join('')}
                 </div>
@@ -1754,6 +1796,24 @@
             </div>
           </div>
         `;
+      } else if (item.posterGallery && item.gallery && item.gallery.length) {
+        modalBox.innerHTML = `
+          <button class="modal-close" type="button" onclick="closeModal()">×</button>
+          <div class="modal-pad">
+            <div class="poster-stage">
+              <div class="poster-frame"><img id="mImg" src="${item.gallery[0].src}" alt="${item.name}" /></div>
+              <div id="mCap" style="text-align:center; font-size:13px; color:var(--ink-soft); margin-top:14px; font-weight:600;">${item.gallery[0].cap}</div>
+            </div>
+            <div class="poster-pills">
+              ${item.gallery.map((g, i) => `<button class="poster-pill ${i === 0 ? 'active' : ''}" type="button" onclick="swapImg('${g.src}', '${g.cap}', this)">${g.label || g.cap}</button>`).join('')}
+            </div>
+            <h2 style="font-size:30px; margin:0 0 12px;">${item.name}</h2>
+            <p style="font-size:15px; color:var(--ink-soft); line-height:1.8;">${item.detail}</p>
+            ${watchLinksHtml}
+            ${accessHtml}
+            <div class="note-tip">${item.boundary}</div>
+          </div>
+        `;
       } else {
         const hasGal = item.gallery && item.gallery.length;
         modalBox.innerHTML = `
@@ -1779,7 +1839,7 @@
     function swapImg(src, cap, btn) {
       document.getElementById('mImg').src = src;
       document.getElementById('mCap').textContent = cap;
-      btn.parentElement.querySelectorAll('.thumb').forEach(b => b.classList.remove('active'));
+      btn.parentElement.querySelectorAll('.thumb, .poster-pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     }
 
