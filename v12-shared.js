@@ -537,33 +537,36 @@
       if (route !== currentRoute) go(route,{updateUrl:false});
     });
 
+    function renderOrbitLayers() {
+      return `
+        <canvas class="v10-canvas" id="v10CanvasBack" aria-hidden="true"></canvas>
+        <div class="v10-cards-layer" id="v10CardsBack"></div>
+        <div class="v10-centerpiece">
+          <div class="v10-art-wrap" id="v10ArtWrap">
+            <img class="v10-art-img" src="generated_posters/fast/hero_A_fast.webp" fetchpriority="high" decoding="async" alt="影像创作者与未来机械伙伴指尖相触" draggable="false" />
+            <div class="v10-spark" aria-hidden="true"></div>
+          </div>
+        </div>
+        <canvas class="v10-canvas" id="v10CanvasFront" aria-hidden="true"></canvas>
+        <div class="v10-cards-layer" id="v10CardsFront"></div>`;
+    }
+
+    function renderBusinessNav(className) {
+      return `
+        <nav class="${className}" aria-label="七大业务">
+          ${BUSINESS_WINDOWS.map(({route,title}) => `<button class="v10-dock-pill" type="button" onclick="go('${route}')">${title}</button>`).join('')}
+        </nav>`;
+    }
+
     function renderDesktopOpening() {
       return `
-        <!-- 首屏：V10 纯黑空间三维蛛网 × 创作者与银瓷流光女机器人 × 360° 环绕真实影片悬浮视窗 -->
         <section class="v10-space-hero" id="v10SpaceHero" aria-label="七大业务星轨">
-          <canvas class="v10-canvas" id="v10CanvasBack"></canvas>
-          <div class="v10-cards-layer" id="v10CardsBack"></div>
-
-          <div class="v10-centerpiece">
-            <div class="v10-art-wrap" id="v10ArtWrap">
-              <img class="v10-art-img" src="generated_posters/fast/hero_A_fast.webp" fetchpriority="high" decoding="async" alt="真实影像创作者与未来数字缪斯指尖点亮" draggable="false" />
-              <div class="v10-spark" aria-hidden="true"></div>
-            </div>
-          </div>
-
-          <canvas class="v10-canvas" id="v10CanvasFront"></canvas>
-          <div class="v10-cards-layer" id="v10CardsFront"></div>
-
+          ${renderOrbitLayers()}
           <div class="v10-copy-box">
             <h1 class="v10-h1">不止于影像，<br />让想象在手里发生<span class="mf-dot"></span></h1>
           </div>
-
-          <nav class="v10-bottom-dock" aria-label="七大业务">
-            ${BUSINESS_WINDOWS.map(({route,title}) => `<button class="v10-dock-pill" type="button" onclick="go('${route}')">${title}</button>`).join('')}
-          </nav>
-        </section>
-
-      `;
+          ${renderBusinessNav('v10-bottom-dock')}
+        </section>`;
     }
 
     function renderPhoneOpening() {
@@ -571,23 +574,12 @@
         <section class="v11-phone-hero">
           <div class="container">
             <div class="v11-phone-opening">
-              <div>
-                <h1 class="v11-phone-title">不止于影像，<br />让想象在手里发生<span class="mf-dot"></span></h1>
+              <h1 class="v11-phone-title">不止于影像，<br />让想象在手里发生<span class="mf-dot"></span></h1>
+              <div class="v10-space-hero v12-phone-orbit" id="v10SpaceHero" role="group" aria-label="七大业务星轨">
+                ${renderOrbitLayers()}
               </div>
-              <img class="v11-phone-art" src="generated_posters/fast/hero_A_fast.webp" alt="影像创作者与未来机械伙伴指尖相触" width="1280" height="720" fetchpriority="high" decoding="async" />
             </div>
-          </div>
-        </section>
-        <section class="v11-phone-works" aria-labelledby="v11-works-title">
-          <div class="container">
-            <h2 id="v11-works-title">七大业务</h2>
-            <div class="v11-phone-work-grid">
-              ${BUSINESS_WINDOWS.map(({route,title,img}) => `
-                <button type="button" class="v11-phone-work" onclick="go('${route}')">
-                  <img src="${img}" alt="" width="240" height="150" loading="lazy" decoding="async" />
-                  <strong>${title}</strong>
-                </button>`).join('')}
-            </div>
+            ${renderBusinessNav('v12-phone-business-nav')}
           </div>
         </section>`;
     }
@@ -1241,7 +1233,7 @@
         W = stage.offsetWidth;
         H = stage.offsetHeight;
         if (!W || !H) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, mobileEdition ? 1.5 : 2);
         cBack.width = Math.max(1, W * dpr); cBack.height = Math.max(1, H * dpr);
         cFront.width = Math.max(1, W * dpr); cFront.height = Math.max(1, H * dpr);
         ctxBack.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1259,7 +1251,7 @@
 
       // Build 3D spatial spiderweb nodes & edges (TouchDesigner topology)
       const nodes = [];
-      const N_NODES = 58;
+      const N_NODES = mobileEdition ? 40 : 58;
       for (let i = 0; i < N_NODES; i++) {
         const ring = i % 3;
         const a = (i / N_NODES) * Math.PI * 2 + (ring * 0.41);
@@ -1267,7 +1259,7 @@
         const y = ((i * 37 % 100) / 100 - 0.5) * (ring === 2 ? 0.92 : 0.68);
         nodes.push({
           a, rad, y,
-          label: (i % 9 === 0) ? ((i * 0.137).toFixed(3)) : ''
+          label: (!mobileEdition && i % 9 === 0) ? ((i * 0.137).toFixed(3)) : ''
         });
       }
       const edges = [];
@@ -1351,15 +1343,18 @@
         const fov = 2.65;
         const scale = fov / (fov - z1 * 0.72);
         return {
-          sx: W * 0.58 + x * rxRadius * scale,
+          sx: W * (mobileEdition ? 0.5 : 0.58) + x * rxRadius * scale,
           sy: H * 0.54 + y1 * ryRadius * scale,
           z: z1,
           scale
         };
       }
 
-      function tick() {
+      let previousFrame = 0;
+      function tick(now) {
         if (!stage.isConnected) return;
+        const step = previousFrame ? Math.min((now - previousFrame) / (1000 / 60), 2) : 1;
+        previousFrame = now;
         frame = requestAnimationFrame(tick);
         if (!W || !H || !stage.offsetWidth) return;
 
@@ -1372,8 +1367,8 @@
           targetRotX = rotX;
         } else {
           if (!isDragging) {
-            velY += (0.0018 - velY) * 0.05;
-            rotY += velY;
+            velY += ((mobileEdition ? 0.004 : 0.0018) - velY) * 0.05;
+            rotY += velY * (mobileEdition ? step : 1);
             targetRotX += (0.08 - targetRotX) * 0.06;
           }
           rotX += (targetRotX - rotX) * 0.12;
@@ -1382,7 +1377,7 @@
         ctxBack.clearRect(0, 0, W, H);
         ctxFront.clearRect(0, 0, W, H);
 
-        const rxR = Math.min(W * 0.43, 590);
+        const rxR = Math.min(W * (mobileEdition ? 0.36 : 0.43), 590);
         const ryR = Math.min(H * 0.36, 310);
 
         const pNodes = nodes.map(n => {
@@ -1424,8 +1419,8 @@
         }
 
         // Project & update the 8 orbiting real film monitor windows!
-        const cardRx = Math.min(W * 0.36, 485);
-        const cardRy = Math.min(H * 0.23, 195);
+        const cardRx = mobileEdition ? Math.min(W * 0.32, 190) : Math.min(W * 0.36, 485);
+        const cardRy = mobileEdition ? Math.min(H * 0.72, 170) : Math.min(H * 0.23, 195);
         for (let i = 0; i < winEls.length; i++) {
           const item = winEls[i];
           const f = item.data;
@@ -1434,6 +1429,11 @@
           const z = Math.sin(ang) * f.r;
           const p = project3D(x, f.y, z, cardRx, cardRy);
           const isBack = p.z < -0.05;
+          if (mobileEdition) {
+            const inset = W >= 450 ? 68 : 61;
+            p.sx = Math.max(inset, Math.min(W - inset, p.sx));
+            p.sy = Math.max(48, Math.min(H - 44, p.sy));
+          }
 
           // Move DOM node between back layer (occluded behind creator/android!) and front layer
           if (isBack && item.curSide !== 'back') {
@@ -1458,7 +1458,7 @@
           tCtx.lineTo(p.sx, p.sy);
           tCtx.stroke();
 
-          const sc = Math.max(0.56, Math.min(1.16, p.scale * 0.88));
+          const sc = Math.max(mobileEdition ? 0.68 : 0.56, Math.min(mobileEdition ? 1.08 : 1.16, p.scale * 0.88));
           const op = isBack ? Math.max(0.24, 0.58 + p.z * 0.3) : Math.min(1, 0.76 + p.z * 0.35);
           item.el.style.transform = `translate3d(${(p.sx - W * 0.5).toFixed(1)}px, ${(p.sy - H * 0.5).toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
           item.el.style.opacity = op.toFixed(3);
@@ -1471,7 +1471,7 @@
     }
 
     function initV9Motion() {
-      if (!mobileEdition) initV10SpaceStage();
+      initV10SpaceStage();
       const lazyFrames = document.querySelectorAll('iframe[data-lazy-src]');
       if (lazyFrames.length && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver((entries) => {

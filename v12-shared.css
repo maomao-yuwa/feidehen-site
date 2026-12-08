@@ -1532,3 +1532,55 @@
   .v12-profile-layout { grid-template-columns:minmax(0,1fr); }
   .v12-profile-portrait img { max-width:430px; max-height:470px; }
 }
+
+/* V12 handset star rail: the title lives outside the interactive scene. */
+.v11-mobile .v11-phone-opening { gap: 13px; }
+.v11-mobile .v12-phone-orbit {
+  --orbit-card-width: clamp(94px, 30vw, 110px);
+  height: clamp(246px, 77vw, 376px);
+  min-height: 0;
+  border-radius: 10px;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+}
+.v11-mobile .v12-phone-orbit::after { height: 56px; }
+.v12-phone-orbit .v10-centerpiece { justify-content: center; align-items: center; padding: 0; }
+.v12-phone-orbit .v10-art-wrap { width: 100%; margin: 0; }
+.v12-phone-orbit .v10-spark { width: 50px; height: 50px; }
+.v12-phone-orbit .v10-film-win {
+  width: var(--orbit-card-width);
+  margin-left: calc(var(--orbit-card-width) / -2);
+  margin-top: -36px;
+  padding: 3px 3px 4px;
+  border-radius: 7px;
+  background: rgba(13,17,24,.94);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 7px 18px rgba(0,0,0,.58);
+}
+.v12-phone-orbit .v10-win-foot { margin-top: 4px; }
+.v12-phone-orbit .v10-win-title { font-size: 12px; line-height: 1.25; }
+.v12-phone-orbit .v10-film-win.is-back { filter: brightness(.69); }
+.v12-phone-business-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 7px;
+  margin-top: 12px;
+}
+.v12-phone-business-nav .v10-dock-pill {
+  min-height: 42px;
+  padding: 5px 11px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+@media (min-width:600px) {
+  .v11-mobile .v11-phone-opening { gap: 20px; }
+  .v11-mobile .v12-phone-orbit { height: clamp(218px, 37vw, 350px); }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  .v11-mobile .v12-phone-orbit { height: max(202px, 55dvh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v12-phone-orbit .v10-spark { animation: none; }
+}
