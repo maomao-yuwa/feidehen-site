@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>云南飞得很文化传媒有限公司｜不止于影像，让想象在手里发生 · 手机版</title>
+  <script>
+    (() => {
+      const page = new URL(location.href);
+      if (page.searchParams.get('version') === '11') return;
+      const next = new URL('v12-mobile.html', page);
+      next.search = page.search;
+      next.hash = page.hash;
+      location.replace(next.href);
+    })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/hub_00.svg" />
   <link rel="preload" as="image" href="generated_posters/fast/hero_A_fast.webp" fetchpriority="high" />
   <link rel="stylesheet" href="v11-shared.css" />
@@ -26,6 +36,7 @@
   </header>
 
   <main id="app"></main>
+  <noscript><p><a href="v12-mobile.html">打开新版手机版</a></p></noscript>
 
   <footer>
     <div class="container">

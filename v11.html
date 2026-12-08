@@ -9,10 +9,16 @@
   <link rel="stylesheet" href="v11-shared.css" />
   <script>
     (() => {
-      const override = new URLSearchParams(location.search).get('desktop');
+      const page = new URL(location.href);
+      const override = page.searchParams.get('desktop');
       const minSide = Math.min(screen.width, screen.height);
       const touch = (navigator.maxTouchPoints || 0) > 0 || matchMedia('(pointer: coarse)').matches;
-      if (override !== '1' && touch && minSide < 560) location.replace('v11-mobile.html');
+      if (override === '1' || !touch || minSide >= 560) return;
+      const phonePage = page.searchParams.get('version') === '11' ? 'v11-mobile.html' : 'v12-mobile.html';
+      const next = new URL(phonePage, page);
+      next.search = page.search;
+      next.hash = page.hash;
+      location.replace(next.href);
     })();
   </script>
 </head>
