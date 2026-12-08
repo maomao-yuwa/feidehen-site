@@ -1513,7 +1513,6 @@
 .v12-team-link span { color:var(--ink-soft); font-size:13px; }
 .v12-team-link:hover strong { color:var(--red); }
 .v12-back { color:var(--ink-soft); display:inline-flex; align-items:center; min-height:44px; text-underline-offset:4px; margin-bottom:15px; }
-.v12-back-dark { color:#fff; }
 .v12-profile { min-height:66vh; padding-top:clamp(18px,4vw,46px); padding-bottom:clamp(35px,6vw,74px); }
 .v12-profile-layout { display:grid; grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr); gap:clamp(25px,5vw,60px); align-items:start; }
 .v12-profile-portrait { margin:0; }

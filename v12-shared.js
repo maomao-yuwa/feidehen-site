@@ -918,7 +918,7 @@
       document.getElementById('app').innerHTML = `
         <section class="cat-hero dark-hero reveal">
           <div class="container">
-            <a class="v12-back v12-back-dark" href="#">返回首页</a>
+            <a class="v12-back" href="#">返回首页</a>
             <h1>云南飞得很文化传媒有限公司</h1>
             <p>${COMPANY_INTRO}</p>
           </div>
