@@ -1584,3 +1584,40 @@
 @media (prefers-reduced-motion: reduce) {
   .v12-phone-orbit .v10-spark { animation: none; }
 }
+
+/* The home route is one opening scene, with the seven doors into the site. */
+body.route-home { background: #080a0d; }
+body.route-home > footer { display: none; }
+body.route-home:not(.v11-mobile) .v10-space-hero {
+  height: 100vh;
+  height: 100svh;
+  min-height: 460px;
+  max-height: none;
+}
+.v11-mobile.route-home {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.v11-mobile.route-home #app { flex: 1; display: grid; }
+.v11-mobile.route-home .v11-phone-hero { display: grid; align-items: center; }
+.v10-space-hero .v12-miniapp-window {
+  width: 97px;
+  margin-left: -48.5px;
+  margin-top: -69px;
+}
+.v12-phone-orbit .v12-miniapp-window {
+  width: 78px;
+  margin-left: -39px;
+  margin-top: -56px;
+}
+.v12-miniapp-window .v10-win-screen {
+  aspect-ratio: 4 / 5;
+  background: #202833;
+}
+.v12-miniapp-window .v10-win-screen img {
+  object-fit: contain;
+  padding-block: 3px;
+}
+.small-phone.app-preview img { object-fit: contain; background: #f8f9fc; }

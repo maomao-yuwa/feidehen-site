@@ -158,6 +158,7 @@
           name: '批改统计小助手（极简新版）',
           short: '离线拍照初批选择题与判断题。',
           mediaType: 'mini-phone-live',
+          preview: 'assets/v12-media/pigai-screen.webp',
           sideTitle: '极简离线批改',
           sideNote: '手机本地批改',
           demoUrl: 'demos/pigai/index.html',
@@ -174,6 +175,7 @@
           name: '怪兽课代表（作业闯关小程序）',
           short: '家长投喂资料、孩子闯关打怪复习作业，内置听写语境与手写判题交互，点开直接闯关。',
           mediaType: 'mini-phone-live',
+          preview: 'assets/v12-media/guaishou-screen.webp',
           sideTitle: '作业打怪闯关',
           sideNote: '听写语境 · 手写判题 · 离线可玩',
           demoUrl: 'demos/guaishou/index.html',
@@ -585,225 +587,154 @@
     }
 
     function renderHome() {
-      const app = document.getElementById('app');
-      app.innerHTML = `
-        ${mobileEdition ? renderPhoneOpening() : renderDesktopOpening()}
-        <!-- 极简大数字 + 滚动逐字点亮大字宣言（MachinaFusion 核心交互） -->
-        <section class="mf-metrics-band">
-          <div class="container">
-            <div class="mf-metrics-grid">
-              <div class="mf-stat-list">
-                <div class="mf-stat-item">
-                  <div class="mf-stat-num">20<i>+</i></div>
-                  <div class="mf-stat-label">年传统影视导演、编剧与制片实战</div>
-                </div>
-                <div class="mf-stat-item">
-                  <div class="mf-stat-num">8<i>项</i></div>
-                  <div class="mf-stat-label">经核验国家级与省部级荣誉及院线履历</div>
-                </div>
-                <div class="mf-stat-item">
-                  <div class="mf-stat-num">6<i>部</i></div>
-                  <div class="mf-stat-label">传统影视与 AIGC 短片免密直看全片</div>
-                </div>
-                <div class="mf-stat-item">
-                  <div class="mf-stat-num">4<i>款</i></div>
-                  <div class="mf-stat-label">自研小程序与互动游戏网页直接试玩</div>
-                </div>
-              </div>
-              <div>
-                <p class="mf-reveal-text" id="mfRevealText">云南飞得很文化传媒有限公司——把大银幕的叙事审美，带进 AIGC 影像、ÆRA 无限画布、望见云平台、实用小程序与互动游戏，不讲空概念，只交付看得见、点得开、用得上的成品。</p>
-              </div>
-            </div>
-          </div>
-        </section>
+      document.getElementById('app').innerHTML = mobileEdition ? renderPhoneOpening() : renderDesktopOpening();
+      initV10SpaceStage();
+    }
 
-        <!-- 全宽暗调电影放映巨幕（白 → 暗调银幕 → 白的电影级呼吸反差） -->
-        <section class="mf-cinema-band">
-          <div class="mf-cinema-beam" aria-hidden="true"></div>
-          <div class="container">
-            <div class="mf-cinema-inner">
-              <div>
-                <div class="mf-cinema-label">01 · CINEMA &amp; AIGC SCREENING</div>
-                <h2 class="mf-cinema-h2">AIGC，与二十年传统影视。</h2>
-                <p class="mf-cinema-p">一边是用导演级镜头语言打造的 AIGC 原创与商业短片，一边是手握 8 项国家级与省部级荣誉的传统影视班底。6 部代表短片已开放免密直看全片。</p>
-                <div class="mf-cinema-actions">
-                  <button class="mf-btn-light" type="button" onclick="go('films')">进入 01 影视与 AIGC →</button>
-                  <button class="mf-btn-ghost" type="button" onclick="openModal('films', 'f-traditional')">▶ 直接看 4 部获奖微电影</button>
-                </div>
-              </div>
-              <div class="mf-reel-grid">
-                <div class="mf-reel-card" onclick="openModal('films', 'f-aigc')">
-                  <img src="generated_posters/fast/home_real_aigc_wall.webp" loading="lazy" decoding="async" alt="AIGC 代表作" />
-                  <div class="mf-reel-cap"><strong>AIGC 商业与原创短片</strong><span>含 2 部免密全片 →</span></div>
-                </div>
-                <div class="mf-reel-card" onclick="openModal('films', 'f-traditional')">
-                  <img src="generated_posters/fast/home_real_film_wall.webp" loading="lazy" decoding="async" alt="传统影视代表作" />
-                  <div class="mf-reel-cap"><strong>传统影视 · 8 项荣誉</strong><span>含 4 部免密全片 →</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+    const IMAGE_VARIANTS = {
+      card: new Set(`        assets/hub_01.jpg
+        assets/hub_06.jpg
+        assets/hub_07.jpg
+        assets/hub_11.jpg
+        assets/hub_12.jpg
+        assets/hub_13.jpg
+        assets/hub_14.jpg
+        assets/hub_15.jpg
+        assets/hub_16.jpg
+        assets/hub_19.jpg
+        assets/hub_24.jpg
+        assets/hub_25.jpg
+        assets/hub_27.jpg
+        assets/hub_28.jpg
+        assets/hub_29.jpg
+        assets/v12-team/chen.jpg
+        assets/v12-team/xu.jpg
+        assets/v12-team/yang.jpg
+        assets/v12-team/zhang.jpg
+        demos/chouqitai/assets/hero_idle.png
+        generated_posters/award_dashan.jpg
+        generated_posters/award_elephant.jpg
+        generated_posters/award_fangsheng.jpg
+        generated_posters/award_nuanyang.jpg
+        generated_posters/award_pengci.jpg
+        generated_posters/award_shaju.jpg
+        generated_posters/award_yuanshi.jpg
+        generated_posters/award_zhentu.jpg
+        generated_posters/chuncheng_seagull.jpg
+        generated_posters/opc_hall.jpg
+        generated_posters/poster_skills.jpg
+        generated_posters/poster_zhajidian.jpg
+        generated_posters/real_aigc_wall.jpg
+        generated_posters/real_film_wall.jpg
+        generated_posters/wjy_official_account.jpg
+        generated_posters/xianguo_real.jpg`.trim().split(/\s+/)),
+      detail: new Set(`        assets/hub_01.jpg
+        assets/hub_02.jpg
+        assets/hub_03.jpg
+        assets/hub_04.jpg
+        assets/hub_05.jpg
+        assets/hub_06.jpg
+        assets/hub_07.jpg
+        assets/hub_08.jpg
+        assets/hub_11.jpg
+        assets/hub_12.jpg
+        assets/hub_15.jpg
+        assets/hub_16.jpg
+        assets/hub_17.jpg
+        assets/hub_18.jpg
+        assets/hub_19.jpg
+        assets/hub_20.jpg
+        assets/hub_21.jpg
+        assets/hub_22.jpg
+        assets/hub_23.jpg
+        assets/hub_24.jpg
+        assets/hub_25.jpg
+        assets/hub_26.jpg
+        assets/hub_27.jpg
+        assets/hub_28.jpg
+        assets/hub_29.jpg
+        generated_posters/award_elephant.jpg
+        generated_posters/award_fangsheng.jpg
+        generated_posters/award_nuanyang.jpg
+        generated_posters/award_pengci.jpg
+        generated_posters/award_shaju.jpg
+        generated_posters/award_yuanshi.jpg
+        generated_posters/award_zhentu.jpg
+        generated_posters/opc_campus_head.jpg
+        generated_posters/opc_hall.jpg
+        generated_posters/opc_salon.jpg
+        generated_posters/opc_salon_head.jpg
+        generated_posters/poster_skills.jpg
+        generated_posters/real_aigc_1.jpg
+        generated_posters/real_aigc_2.jpg
+        generated_posters/real_aigc_3.jpg
+        generated_posters/real_aigc_4.jpg
+        generated_posters/wjy_official_account.jpg
+        generated_posters/xianguo_real.jpg`.trim().split(/\s+/)),
+      thumb: new Set(`        assets/hub_01.jpg
+        assets/hub_02.jpg
+        assets/hub_03.jpg
+        assets/hub_04.jpg
+        assets/hub_05.jpg
+        assets/hub_06.jpg
+        assets/hub_07.jpg
+        assets/hub_08.jpg
+        assets/hub_11.jpg
+        assets/hub_12.jpg
+        assets/hub_15.jpg
+        assets/hub_16.jpg
+        assets/hub_17.jpg
+        assets/hub_18.jpg
+        assets/hub_19.jpg
+        assets/hub_20.jpg
+        assets/hub_21.jpg
+        assets/hub_22.jpg
+        assets/hub_23.jpg
+        assets/hub_24.jpg
+        assets/hub_25.jpg
+        assets/hub_26.jpg
+        assets/hub_27.jpg
+        assets/hub_28.jpg
+        assets/hub_29.jpg
+        generated_posters/opc_campus_head.jpg
+        generated_posters/opc_hall.jpg
+        generated_posters/opc_salon.jpg
+        generated_posters/opc_salon_head.jpg
+        generated_posters/real_aigc_1.jpg
+        generated_posters/real_aigc_2.jpg
+        generated_posters/real_aigc_3.jpg
+        generated_posters/real_aigc_4.jpg
+        generated_posters/wjy_official_account.jpg
+        generated_posters/xianguo_real.jpg`.trim().split(/\s+/)),
+    };
 
-        <!-- 02 自研平台：左宣言 + 右 ÆRA 可视化剪辑平台与剧作工作台叠放（纯白底） -->
-        <section class="sec-band band-white">
-          <div class="container">
-            <div class="block-grid">
-              <div>
-                <span class="block-num">02 · 自研平台</span>
-                <h2 class="block-title">ÆRA 可视化剪辑、<br />剧作台与望见云。</h2>
-                <p class="block-copy">无限画布与多轨可视化剪辑工作站 ÆRA、20 年编剧方法论剧作工作台 &amp; Skill 套件，以及「望见云」共创平台与「毛事发生」上门照护平台。</p>
-                <div class="block-tags">
-                  <span class="b-tag">ÆRA 橙境（aereai.cn）</span>
-                  <span class="b-tag">剧作工作台 &amp; Skill 套件</span>
-                  <span class="b-tag">望见云 · 毛事发生</span>
-                </div>
-                <button class="btn btn-red" type="button" onclick="go('platforms')">探索全部平台 (4) →</button>
-              </div>
-              <div class="block-visual" onclick="go('platforms')">
-                <div class="collage-duo">
-                  <div class="collage-main">
-                    <div class="cm-img"><img src="generated_posters/fast/home_hub_01.webp" loading="lazy" decoding="async" alt="ÆRA 可视化剪辑与无限画布平台" /></div>
-                    <div class="cm-cap"><span>ÆRA 橙境 · 无限画布与可视化剪辑</span><em>aereai.cn</em></div>
-                  </div>
-                  <div class="collage-sub">
-                    <div class="cs-img"><img src="generated_posters/fast/home_poster_skills.webp" loading="lazy" decoding="async" alt="剧作工作台与 Skill 套件" /></div>
-                    <div class="cs-cap"><strong>剧作台 &amp; Skill 套件</strong><span>查看 →</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+    function imageSource(src, size) {
+      return IMAGE_VARIANTS[size].has(src)
+        ? `assets/v12-media/${size}/${src.replaceAll('/', '--')}.webp`
+        : src;
+    }
 
-        <!-- 03 小程序：三台微笑弧度悬浮真机手机台（浅灰底，点哪台直接玩哪台！） -->
-        <section class="sec-band band-light">
-          <div class="container">
-            <div style="text-align:center; max-width:680px; margin:0 auto;">
-              <span class="block-num">03 · 小程序</span>
-              <h2 class="block-title">为日常而做的轻应用。</h2>
-              <p class="block-copy" style="margin:0 auto 22px; max-width:560px;">离线批改作业、闯关复习和视频点单。</p>
-              <button class="btn btn-outline" type="button" onclick="go('miniapps')">查看全部小程序 →</button>
-            </div>
-            <div class="phone-trio">
-              <div class="trio-phone-card" onclick="openModal('miniapps', 't-pigai')">
-                <div class="trio-shell"><div class="trio-iframe"><iframe data-lazy-src="demos/pigai/index.html" title="批改统计小助手" loading="lazy" tabindex="-1"></iframe></div></div>
-                <strong>批改统计小助手（极简新版）</strong>
-                <span>试用</span>
-              </div>
-              <div class="trio-phone-card" onclick="openModal('miniapps', 't-guaishou')">
-                <div class="trio-shell"><div class="trio-iframe"><iframe data-lazy-src="demos/guaishou/index.html" title="怪兽课代表" loading="lazy" tabindex="-1"></iframe></div></div>
-                <strong>怪兽课代表（作业闯关）</strong>
-                <span>试玩</span>
-              </div>
-              <div class="trio-phone-card" onclick="openModal('miniapps', 't-xianguo')">
-                <div class="trio-shell"><img src="generated_posters/fast/home_xianguo_real.webp" loading="lazy" decoding="async" alt="鲜果造物视频点单" /></div>
-                <strong>鲜果造物 · 视频点单</strong>
-                <span>查看实机演示 →</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 04 互动游戏：红嘴鸥小铺绝美母图大画幅 + 炸鸡店叠放（纯白底） -->
-        <section class="sec-band band-white flip">
-          <div class="container">
-            <div class="block-grid">
-              <div>
-                <span class="block-num">04 · 互动游戏</span>
-                <h2 class="block-title">把一座城和好故事，<br />做成能玩的游戏。</h2>
-                <p class="block-copy">从昆明老城漫游，到街坊经营与瓦猫探险。</p>
-                <div class="block-tags">
-                  <span class="b-tag">春城搭子</span>
-                  <span class="b-tag">记忆里的炸鸡店</span>
-                  <span class="b-tag">出气擂台 · 瓦猫夜行</span>
-                </div>
-                <button class="btn btn-red" type="button" onclick="go('games')">进入互动游戏 (4) →</button>
-              </div>
-              <div class="block-visual" onclick="go('games')">
-                <div class="collage-duo">
-                  <div class="collage-main" role="button" tabindex="0" aria-label="试玩春城搭子"
-                       onclick="event.stopPropagation(); openModal('games', 'g-chuncheng')"
-                       onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }">
-                    <div class="cm-img"><img src="generated_posters/fast/home_chuncheng_seagull.webp" loading="lazy" decoding="async" alt="春城搭子 红嘴鸥小铺" /></div>
-                    <div class="cm-cap"><span>春城搭子 · 试玩版</span><em style="color:var(--red);">试玩</em></div>
-                  </div>
-                  <div class="collage-sub">
-                    <div class="cs-img"><img src="generated_posters/fast/home_poster_zhajidian.webp" loading="lazy" decoding="async" alt="记忆里的炸鸡店" /></div>
-                    <div class="cs-cap"><strong>记忆里的炸鸡店</strong><span>试玩</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 05 内容账号 + 06 AIGC 实战培训：双栏高定杂志对页（浅灰底，收尾利落） -->
-        <section class="sec-band band-light" style="border-bottom:0;">
-          <div class="container">
-            <div class="editorial-spread">
-              <div class="spread-card" onclick="go('accounts')">
-                <div>
-                  <span class="block-num">05 · 自营内容账号</span>
-                  <h2 style="font-size:30px; margin:0 0 12px; line-height:1.2;">创作局、灵感场、瑞小熙与花主任</h2>
-                  <p style="font-size:15px; color:var(--ink-soft); margin:0 0 22px; line-height:1.75;">覆盖小红书《望见云·创作局》《望见云·灵感场》、公司数字人《瑞小熙的工作室》与宠物喜剧《花主任调解现场》。</p>
-                </div>
-                <div class="sheet-duo-stage" style="padding:0 0 22px;">
-                  <div class="hero-sheet" style="width:170px;"><img src="generated_posters/fast/home_hub_27.webp" loading="lazy" decoding="async" alt="望见云·灵感场" /></div>
-                  <div class="hero-sheet" style="width:170px;"><img src="generated_posters/fast/home_hub_25.webp" loading="lazy" decoding="async" alt="望见云·创作局" /></div>
-                </div>
-                <div style="font-weight:700; color:var(--red);">进入全部 5 个自营账号 →</div>
-              </div>
-
-              <div class="spread-card" onclick="go('training')">
-                <div>
-                  <span class="block-num">06 · AIGC 实战培训</span>
-                  <h2 style="font-size:30px; margin:0 0 12px; line-height:1.2;">望见云 AIGC 实战培训与瓦猫大赛</h2>
-                  <p style="font-size:15px; color:var(--ink-soft); margin:0 0 20px; line-height:1.75;">高校报告厅与线下沙龙场场满座——小班手把手带教出商用成品，配套瓦猫 AI 创作大赛与品牌共创。</p>
-                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:22px;">
-                    <div style="background:#fff; padding:7px 7px 10px; border-radius:16px; border:1px solid var(--line); box-shadow:0 8px 20px rgba(0,0,0,0.05);">
-                      <img src="generated_posters/fast/home_opc_hall.webp" loading="lazy" decoding="async" alt="高校报告厅满座大场景" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:11px; display:block;" />
-                      <div style="font-size:12px; font-weight:700; margin-top:7px; padding:0 3px; color:var(--ink);">高校报告厅满座现场</div>
-                    </div>
-                    <div style="background:#fff; padding:7px 7px 10px; border-radius:16px; border:1px solid var(--line); box-shadow:0 8px 20px rgba(0,0,0,0.05);">
-                      <img src="generated_posters/fast/home_opc_salon.webp" loading="lazy" decoding="async" alt="线下AI沙龙满座现场" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:11px; display:block;" />
-                      <div style="font-size:12px; font-weight:700; margin-top:7px; padding:0 3px; color:var(--ink);">线下 AI 沙龙满座现场</div>
-                    </div>
-                  </div>
-                </div>
-                <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-                  <button class="btn btn-red" style="padding:10px 22px; font-size:13.5px;" type="button" onclick="event.stopPropagation(); go('training');">进入 AIGC 培训与赛事 →</button>
-                  <button class="btn btn-outline" style="padding:10px 22px; font-size:13.5px;" type="button" onclick="event.stopPropagation(); go('contact');">联系合作</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="sec-band surface reveal" id="about-us">
-          <div class="container">
-            <h2 class="v12-company-title">云南飞得很文化传媒有限公司</h2>
-            <p class="v12-company-intro">${COMPANY_INTRO}</p>
-            ${renderTeamIndex()}
-          </div>
-        </section>
-      `;
-      initV9Motion();
+    function renderGalleryThumbs(gallery) {
+      return gallery.map((photo, index) => `
+        <button class="thumb ${index === 0 ? 'active' : ''}" type="button" onclick="swapImg('${photo.src}', '${photo.cap}', this)">
+          <img src="${imageSource(photo.src, 'thumb')}" alt="${photo.cap}" decoding="async" />
+        </button>
+      `).join('');
     }
 
     function renderMediaCard(item) {
       const playTag = item.playable ? `<span class="live-pill">试玩</span>` : (item.videoUrl ? `<span class="live-pill">观看</span>` : '');
       if (item.mediaType === 'cover') {
-        return `<div class="pin-media">${playTag}<img src="${item.cover}" alt="${item.name}" loading="lazy" /></div>`;
+        return `<div class="pin-media">${playTag}<img src="${imageSource(item.cover, 'card')}" alt="${item.name}" loading="lazy" decoding="async" /></div>`;
       }
       if (item.mediaType === 'contain') {
-        return `<div class="pin-media contain-mode">${playTag}<img src="${item.cover}" alt="${item.name}" loading="lazy" /></div>`;
+        return `<div class="pin-media contain-mode">${playTag}<img src="${imageSource(item.cover, 'card')}" alt="${item.name}" loading="lazy" decoding="async" /></div>`;
       }
       if (item.mediaType === 'phone') {
         return `
           <div class="pin-media phone-mode">
             ${playTag}
-            ${item.phoneScreens.map(s => `<div class="small-phone"><img src="${s}" alt="${item.name}" loading="lazy" /></div>`).join('')}
+            ${item.phoneScreens.map(s => `<div class="small-phone"><img src="${imageSource(s, 'card')}" alt="${item.name}" loading="lazy" decoding="async" /></div>`).join('')}
           </div>
         `;
       }
@@ -811,7 +742,7 @@
         return `
           <div class="pin-media phone-mode">
             ${playTag}
-            <div class="small-phone"><div class="mini-iframe-wrap"><iframe src="${item.demoUrl}" title="${item.name}" loading="lazy" tabindex="-1"></iframe></div></div>
+            <div class="small-phone app-preview"><img src="${item.preview}" alt="${item.name}首页" loading="lazy" decoding="async" /></div>
             <div class="phone-note"><strong>${item.sideTitle}</strong><span>${item.sideNote}</span></div>
           </div>
         `;
@@ -819,7 +750,7 @@
       if (item.mediaType === 'portrait') {
         return `
           <div class="pin-media portrait-mode">
-            ${item.portraitSheets.map(s => `<div class="small-sheet"><img src="${s}" alt="${item.name}" loading="lazy" /></div>`).join('')}
+            ${item.portraitSheets.map(s => `<div class="small-sheet"><img src="${imageSource(s, 'card')}" alt="${item.name}" loading="lazy" decoding="async" /></div>`).join('')}
           </div>
         `;
       }
@@ -868,7 +799,7 @@
                 <div class="honors-wide-grid">
                   ${AWARDS.filter(a => a.orient === 'wide').map(a => `
                     <div class="honor-tile">
-                      <div class="honor-pic is-wide"><img src="${a.img}" alt="${a.work}" loading="lazy" /></div>
+                      <div class="honor-pic is-wide"><img src="${imageSource(a.img, 'card')}" alt="${a.work}" loading="lazy" decoding="async" /></div>
                       <strong>${a.work}</strong>
                       <span>${a.award}</span>
                       ${a.playUrl ? `<div style="margin-top:12px;"><a class="btn btn-red" style="padding:7px 16px; font-size:12.5px;" href="${a.playUrl}" target="_blank" rel="noopener">▶ 观看全片 ↗</a></div>` : ''}
@@ -878,7 +809,7 @@
                 <div class="honors-portrait-grid">
                   ${AWARDS.filter(a => a.orient !== 'wide').map(a => `
                     <div class="honor-tile">
-                      <div class="honor-pic is-portrait ${a.fitContain ? 'fit-contain' : ''}"><img src="${a.img}" alt="${a.work}" loading="lazy" /></div>
+                      <div class="honor-pic is-portrait ${a.fitContain ? 'fit-contain' : ''}"><img src="${imageSource(a.img, 'card')}" alt="${a.work}" loading="lazy" decoding="async" /></div>
                       <strong>${a.work}</strong>
                       <span>${a.award}</span>
                       ${a.playUrl ? `<div style="margin-top:12px;"><a class="btn btn-red" style="padding:7px 16px; font-size:12.5px;" href="${a.playUrl}" target="_blank" rel="noopener">▶ 观看全片 ↗</a></div>` : ''}
@@ -899,7 +830,7 @@
           <div class="v12-team-index">
             ${Object.entries(PROFILES).map(([route, profile]) => `
               <a href="#${route}" class="v12-team-link">
-                <img src="${profile.portrait}" alt="" loading="lazy" decoding="async" />
+                <img src="${imageSource(profile.portrait, 'card')}" alt="" loading="lazy" decoding="async" />
                 <div><strong>${profile.name}</strong><span>${profile.role}</span></div>
               </a>`).join('')}
           </div>
@@ -1068,7 +999,7 @@
         modalBox.innerHTML = `
           <button class="modal-close" type="button" onclick="closeModal()">×</button>
           <div class="modal-pad">
-            <div class="modal-wide-pic"><img src="${item.cover}" alt="${item.name}" /></div>
+            <div class="modal-wide-pic"><img src="${imageSource(item.cover, 'detail')}" alt="${item.name}" decoding="async" fetchpriority="high" /></div>
             <div style="font-family:var(--mono); font-size:11px; color:var(--red); letter-spacing:0.12em;">SELF-DEVELOPED SKILL SUITE</div>
             <h2 style="font-size:30px; margin:8px 0 12px;">${item.name}</h2>
             <p style="font-size:15px; color:var(--ink-soft); line-height:1.8; margin:0;">${item.detail}</p>
@@ -1114,9 +1045,9 @@
           <button class="modal-close" type="button" onclick="closeModal()">×</button>
           <div class="modal-vert">
             <div>
-              <div class="modal-phone-pic"><img id="mImg" src="${item.gallery[0].src}" alt="${item.name}" /></div>
+              <div class="modal-phone-pic"><img id="mImg" src="${imageSource(item.gallery[0].src, 'detail')}" alt="${item.name}" decoding="async" fetchpriority="high" /></div>
               <div id="mCap" style="text-align:center; font-size:12.5px; color:var(--ink-mute); margin-top:8px;">${item.gallery[0].cap}</div>
-              <div class="thumbs">${item.gallery.map((g, i) => `<button class="thumb ${i === 0 ? 'active' : ''}" type="button" onclick="swapImg('${g.src}', '${g.cap}', this)"><img src="${g.src}" alt="${g.cap}" /></button>`).join('')}</div>
+              <div class="thumbs">${renderGalleryThumbs(item.gallery)}</div>
             </div>
             <div style="padding-top:10px;">
               <h2 style="font-size:30px; margin:0 0 12px;">${item.name}</h2>
@@ -1130,7 +1061,7 @@
           <button class="modal-close" type="button" onclick="closeModal()">×</button>
           <div class="modal-pad">
             <div class="poster-stage">
-              <div class="poster-frame"><img id="mImg" src="${item.gallery[0].src}" alt="${item.name}" /></div>
+              <div class="poster-frame"><img id="mImg" src="${imageSource(item.gallery[0].src, 'detail')}" alt="${item.name}" decoding="async" fetchpriority="high" /></div>
               <div id="mCap" style="text-align:center; font-size:13px; color:var(--ink-soft); margin-top:14px; font-weight:600;">${item.gallery[0].cap}</div>
             </div>
             <div class="poster-pills">
@@ -1148,10 +1079,10 @@
           <button class="modal-close" type="button" onclick="closeModal()">×</button>
           <div class="modal-pad">
             ${hasGal ? `
-              <div class="modal-wide-pic"><img id="mImg" src="${item.gallery[0].src}" alt="${item.name}" /></div>
+              <div class="modal-wide-pic"><img id="mImg" src="${imageSource(item.gallery[0].src, 'detail')}" alt="${item.name}" decoding="async" fetchpriority="high" /></div>
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
                 <span id="mCap" style="font-size:13px; color:var(--ink-mute);">${item.gallery[0].cap}</span>
-                <div class="thumbs" style="margin-top:0;">${item.gallery.map((g, i) => `<button class="thumb ${i === 0 ? 'active' : ''}" type="button" onclick="swapImg('${g.src}', '${g.cap}', this)"><img src="${g.src}" alt="${g.cap}" /></button>`).join('')}</div>
+                <div class="thumbs" style="margin-top:0;">${renderGalleryThumbs(item.gallery)}</div>
               </div>
             ` : ''}
             <h2 style="font-size:30px; margin:0 0 12px;">${item.name}</h2>
@@ -1164,7 +1095,7 @@
     }
 
     function swapImg(src, cap, btn) {
-      document.getElementById('mImg').src = src;
+      document.getElementById('mImg').src = imageSource(src, 'detail');
       document.getElementById('mCap').textContent = cap;
       btn.parentElement.querySelectorAll('.thumb, .poster-pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -1179,13 +1110,11 @@
     }
 
 
-    /* ====== V9 自动进场与滚动逐字点亮引擎 ====== */
-
     /* ====== V10 三维空间蛛网 + 真实获奖作品 360° 环绕悬浮交互引擎 ====== */
     const BUSINESS_WINDOWS = [
       { route:'films', title:'影视与 AIGC', img:'generated_posters/fast/home_real_film_wall.webp' },
       { route:'platforms', title:'自研平台', img:'generated_posters/fast/home_hub_01.webp' },
-      { route:'miniapps', title:'小程序', img:'generated_posters/fast/home_xianguo_real.webp' },
+      { route:'miniapps', title:'小程序', img:'assets/v12-media/pigai-screen.webp' },
       { route:'games', title:'互动游戏', img:'generated_posters/fast/home_chuncheng_seagull.webp' },
       { route:'tools', title:'创作工具', img:'generated_posters/fast/home_poster_skills.webp' },
       { route:'accounts', title:'内容账号', img:'generated_posters/fast/home_hub_25.webp' },
@@ -1269,15 +1198,16 @@
         if (i % 4 === 0) edges.push([i, (i + 11) % N_NODES]);
       }
 
-      // Create 8 real floating film monitor DOM elements
+      // Create one orbiting window per business.
       const winEls = BUSINESS_WINDOWS.map(f => {
         const el = document.createElement('div');
         el.className = 'v10-film-win';
+        el.classList.toggle('v12-miniapp-window', f.route === 'miniapps');
         el.setAttribute('role', 'button');
         el.setAttribute('aria-label', f.title);
         el.tabIndex = 0;
         el.innerHTML = `
-          <div class="v10-win-screen"><img src="${f.img}" alt="" decoding="async" draggable="false" /></div>
+          <div class="v10-win-screen"><img src="${f.img}" alt="${f.route === 'miniapps' ? '批改统计小助手的完整首页' : ''}" decoding="async" draggable="false" /></div>
           <div class="v10-win-foot"><span class="v10-win-title">${f.title}</span></div>
         `;
         listen(el, 'click', e => {
@@ -1468,59 +1398,6 @@
       }
 
       frame = requestAnimationFrame(tick);
-    }
-
-    function initV9Motion() {
-      initV10SpaceStage();
-      const lazyFrames = document.querySelectorAll('iframe[data-lazy-src]');
-      if (lazyFrames.length && 'IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach(en => {
-            if (en.isIntersecting) {
-              const fr = en.target;
-              if (fr.dataset.lazySrc) { fr.src = fr.dataset.lazySrc; fr.removeAttribute('data-lazy-src'); }
-              io.unobserve(fr);
-            }
-          });
-        }, { rootMargin: '500px 0px' });
-        lazyFrames.forEach(fr => io.observe(fr));
-      } else {
-        lazyFrames.forEach(fr => { fr.src = fr.dataset.lazySrc; });
-      }
-      const hero = document.getElementById('mfHero');
-      if (hero) {
-        requestAnimationFrame(() => setTimeout(() => hero.classList.add('is-ready'), 80));
-      }
-      const revealEl = document.getElementById('mfRevealText');
-      let chars = [];
-      if (!mobileEdition && revealEl && !revealEl.dataset.split) {
-        revealEl.dataset.split = '1';
-        const txt = revealEl.textContent;
-        revealEl.innerHTML = Array.from(txt).map(ch => `<span class="mf-ch">${ch}</span>`).join('');
-        chars = Array.from(revealEl.querySelectorAll('.mf-ch'));
-      }
-      function onScroll() {
-        const y = window.scrollY || 0;
-        if (hero) {
-          const shift = Math.min(34, y * 0.08);
-          hero.style.setProperty('--scroll-converge', shift.toFixed(1) + 'px');
-        }
-        if (revealEl && chars.length) {
-          const rect = revealEl.getBoundingClientRect();
-          const vh = window.innerHeight || 800;
-          const progress = Math.max(0.18, Math.min(1, (vh * 0.86 - rect.top) / (vh * 0.62)));
-          const litCount = Math.floor(progress * chars.length);
-          chars.forEach((el, i) => {
-            el.classList.toggle('lit', i < litCount);
-          });
-        }
-      }
-      window.removeEventListener('scroll', window._v9Scroll);
-      window._v9Scroll = onScroll;
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.removeEventListener('scroll', syncHeaderTheme);
-      window.addEventListener('scroll', syncHeaderTheme, { passive: true });
-      onScroll();
     }
 
     go(routeFromHash(),{updateUrl:false});
