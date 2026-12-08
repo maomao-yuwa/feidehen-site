@@ -1621,3 +1621,22 @@ body.route-home:not(.v11-mobile) .v10-space-hero {
   padding-block: 3px;
 }
 .small-phone.app-preview img { object-fit: contain; background: #f8f9fc; }
+
+/* First paint for both entrances while the interactive scene initializes. */
+.v12-opening-preview {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: 76px clamp(18px, 5vw, 70px) 24px;
+  background: #080a0d;
+  color: #fff;
+}
+.v12-opening-preview h1 { margin: 0 0 12px; font: 800 clamp(29px, 6vw, 48px)/1.14 var(--serif); }
+.v12-opening-preview img { display: block; width: 100%; max-height: 56vh; object-fit: contain; background: #000; border-radius: 10px; }
+.v12-opening-preview a { text-decoration: none; }
+.v11-mobile .v12-opening-preview { min-height: 0; padding: 25px var(--phone-gutter) 28px; }
+@media (min-width:600px) and (orientation:landscape) {
+  .v11-mobile .v12-opening-preview-content { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 14px; align-items: center; }
+  .v11-mobile .v12-opening-preview nav { grid-column: 1 / -1; }
+}

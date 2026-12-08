@@ -6,9 +6,9 @@
   <title>云南飞得很文化传媒有限公司｜不止于影像，让想象在手里发生 · 手机版</title>
   <link rel="icon" type="image/svg+xml" href="assets/hub_00.svg" />
   <link rel="preload" as="image" href="generated_posters/fast/hero_A_fast.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="v12-shared.css?rev=media1" />
+  <link rel="stylesheet" href="v12-shared.css?rev=scan1" />
 </head>
-<body class="v11-mobile">
+<body class="v11-mobile route-home">
 <header class="top-header">
     <div class="header-inner">
       <button class="brand" onclick="go('home')" type="button">
@@ -25,7 +25,23 @@
     </div>
   </header>
 
-  <main id="app"></main>
+  <main id="app">
+    <section class="v12-opening-preview" aria-label="七大业务">
+      <div class="v12-opening-preview-content">
+        <h1>不止于影像，<br />让想象在手里发生<span class="mf-dot"></span></h1>
+        <img src="generated_posters/fast/hero_A_fast.webp" fetchpriority="high" alt="影像创作者与未来机械伙伴指尖相触" />
+        <nav class="v12-phone-business-nav" aria-label="七大业务">
+          <a class="v10-dock-pill" href="#films">影视与 AIGC</a>
+          <a class="v10-dock-pill" href="#platforms">自研平台</a>
+          <a class="v10-dock-pill" href="#miniapps">小程序</a>
+          <a class="v10-dock-pill" href="#games">互动游戏</a>
+          <a class="v10-dock-pill" href="#tools">创作工具</a>
+          <a class="v10-dock-pill" href="#accounts">内容账号</a>
+          <a class="v10-dock-pill" href="#training">培训课程</a>
+        </nav>
+      </div>
+    </section>
+  </main>
 
   <footer>
     <div class="container">
@@ -41,6 +57,6 @@
     <div class="modal" id="modalBox"></div>
   </div>
 
-  <script src="v12-shared.js?rev=copy1" defer></script>
+  <script src="v12-shared.js?rev=copy1" defer onerror="const retry = document.createElement('script'); retry.src = 'v12-shared.js'; document.head.appendChild(retry);"></script>
 </body>
 </html>
