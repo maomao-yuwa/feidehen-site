@@ -394,7 +394,7 @@
         {
           id: 'tr-opc',
           name: '望见云 AIGC 实战培训 & OPC 孵化营',
-          short: '高校报告厅与线下沙龙场场满座——不讲空理论，小班准 1v1 带教，帮小老板、个人工作室与高校师生跑通真实 AI 业务。',
+          short: '高校报告厅与线下沙龙场场满座——不讲空理论，小班准 1v1 带教，帮老板、个人工作室与高校师生跑通真实 AI 业务。',
           mediaType: 'cover',
           cover: 'generated_posters/opc_hall.jpg',
           gallery: [
@@ -449,7 +449,7 @@
       tools:     { num: '创作工具', title: '创作工具', desc: '剧作工作台与 AI 创作 Skill 套件。' },
       games:     { num: '04 · 互动游戏', title: '互动游戏', desc: '《春城搭子 / 念想春城》《记忆里的炸鸡店》《出气擂台》《瓦猫夜行》。' },
       accounts:  { num: '05 · 内容账号', title: '自营内容账号', desc: '《花主任调解现场》竖屏短视频与中高端品牌 AIGC 视觉企划公众号。' },
-      training:  { num: '06 · AIGC 实战培训', title: 'AIGC 实战培训', desc: '望见云 AIGC 实战课：面向小老板、个人工作室、企业与高校的手把手实战带教，以及瓦猫主题品牌共创。' }
+      training:  { num: '06 · AIGC 实战培训', title: 'AIGC 实战培训', desc: '望见云 AIGC 实战课：面向老板、个人工作室、企业与高校的手把手实战带教，以及瓦猫主题品牌共创。' }
     };
 
     const PROFILES = {
