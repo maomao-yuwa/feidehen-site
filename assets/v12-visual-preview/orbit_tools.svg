@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <defs>
+    <linearGradient id="base" x2="0" y2="1">
+      <stop stop-color="#101520"/><stop offset=".66" stop-color="#141620"/><stop offset="1" stop-color="#3e3025"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#827369" stop-opacity=".29"/><stop offset="1" stop-color="#1c1b22" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#base)" d="M0 0h960v600H0z"/>
+  <ellipse cx="680" cy="270" rx="340" ry="270" fill="url(#light)"/>
+  <g fill="none" stroke="#c3c8d6" opacity=".15" stroke-width="1.2">
+    <path d="m349 86 83 108 149-94 71 157 152-143 66 289-209-50-138 111-91-270-83-108m83 108 220 63 9 96m-138 111 281-350m-152 143 218 146M324 406l328-149 221 257"/>
+    <circle cx="653" cy="257" r="225" opacity=".35"/><circle cx="653" cy="257" r="165" opacity=".5"/>
+  </g>
+  <g fill="none" stroke="#d1cbd1" stroke-opacity=".55" stroke-width="1.6">
+    <path d="M23 44V24h20m874 0h20v20m0 512v20h-20m-874 0H23v-20"/>
+  </g>
+  <g font-family="Georgia, Songti SC, SimSun, serif">
+    <text x="55" y="196" fill="#f7f4ef" font-size="58">创作工具</text>
+    <text x="56" y="253" fill="#d6aa6e" font-size="24">剧作工作台 · AI 创作 Skill</text>
+  </g>
+  <g transform="translate(478 120)">
+    <rect width="344" height="320" rx="23" fill="#10151e" stroke="#aba8ae" stroke-opacity=".5" stroke-width="2"/>
+    <path d="M0 55h344" stroke="#a29ba4" stroke-opacity=".28"/>
+    <circle cx="23" cy="28" r="5" fill="#d62828"/>
+    <circle cx="42" cy="28" r="5" fill="#a6abb8" opacity=".6"/>
+    <g fill="#202632">
+      <rect x="23" y="81" width="191" height="146" rx="10"/>
+      <rect x="236" y="81" width="85" height="37" rx="8"/>
+      <rect x="236" y="133" width="85" height="37" rx="8"/>
+      <rect x="236" y="185" width="85" height="42" rx="8"/>
+    </g>
+    <g stroke-linecap="round" stroke-width="6">
+      <path stroke="#d6aa6e" d="M40 107h110m100-7h39"/>
+      <path stroke="#9fa8ba" d="M40 131h131m-131 21h154m-154 21h105m105-22h47m-47 55h42" opacity=".65"/>
+      <path d="M30 253h281m-281 30h281" stroke="#8591a1" opacity=".3"/>
+      <path d="M45 253h92m18 0h75m-146 30h100m17 0h91" stroke="#d6aa6e" opacity=".7"/>
+      <path d="M196 240v58" stroke="#d62828"/>
+    </g>
+  </g>
+</svg>

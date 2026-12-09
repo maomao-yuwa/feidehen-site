@@ -1,0 +1,1421 @@
+    const mobileEdition = document.body.classList.contains('v11-mobile');
+    const AERA_DIR = 'assets/';
+
+    const ITEMS = {
+      // 01 影视与 AIGC（100% 真实影片海报与剧照，绝无游戏画面）
+      films: [
+        {
+          id: 'f-aigc',
+          name: 'AIGC',
+          short: '用导演级镜头语言做 AIGC 影像创作，涵盖《没用的东西》《低头魔》《西西山山游昆明》《逍遥仙》官方第 3 版 MV 共创、《云南十八怪》《七侠归位》等。',
+          mediaType: 'cover',
+          cover: 'generated_posters/real_aigc_wall.jpg',
+          gallery: [
+            { src: 'generated_posters/real_aigc_1.jpg', cap: '《西西山山游昆明》AIGC 文旅短片' },
+            { src: 'generated_posters/real_aigc_2.jpg', cap: '筷子兄弟《逍遥仙》官方第 3 版 MV AIGC 共创' },
+            { src: 'generated_posters/real_aigc_3.jpg', cap: '《云南十八怪》AIGC 原创视觉短片' },
+            { src: 'generated_posters/real_aigc_4.jpg', cap: '《低头魔》AIGC 创意短片' }
+          ],
+          watchLinks: [
+            { title: '《没用的东西》AIGC 短片（04:11）', url: 'https://mdl.ink/ITmqh0' },
+            { title: '《低头魔》AIGC 创意短片（04:53）', url: 'https://mdl.ink/S77qO7' }
+          ],
+          accessType: 'contact',
+          accessLabel: '联系影像合作',
+          accessNote: '品牌概念片、原创剧集与文旅宣传。',
+          detail: '飞得很核心重点业务之一。从美术圣经、角色三视图锁脸到导演级镜头调度与后期调色，已交付《没用的东西》《低头魔》《西西山山游昆明》《逍遥仙》官方第 3 版 MV 共创、《云南十八怪》《七侠归位》《本草奇缘》等作品，并储备《未观测之人》《火调技术处》等自持原创 IP。'
+        },
+        {
+          id: 'f-traditional',
+          name: '传统影视',
+          short: '近二十年导演、编剧与制片班底，覆盖政企宣传片、品牌 TVC、微电影与院线参与履历，手握 8 项国家级与省部级荣誉。',
+          mediaType: 'cover',
+          posterGallery: true,
+          cover: 'generated_posters/real_film_wall.jpg',
+          gallery: [
+            { src: 'generated_posters/award_fangsheng.jpg', label: '《放生》', cap: '《放生》金鸡手机电影计划最佳实验影片荣誉' },
+            { src: 'generated_posters/award_shaju.jpg', label: '《杀局》', cap: '《杀局》全国电视金麒麟奖最佳影片、最佳摄影' },
+            { src: 'generated_posters/award_dashan.jpg', label: '《大山小事》', cap: '《大山小事》公安部微电影大赛一等奖（18:11 · 可直看全片）' },
+            { src: 'generated_posters/award_zhentu.jpg', label: '《针途》', cap: '《针途》系列 · 云南省公安厅三微大赛一等奖（29:50 · 可直看全片）' },
+            { src: 'generated_posters/award_nuanyang.jpg', label: '《暖阳》', cap: '《暖阳》省级公益与主旋律微电影获奖作品（28:51 · 可直看全片）' },
+            { src: 'generated_posters/award_pengci.jpg', label: '《时光机》', cap: '《时光机》（原《为爱“碰瓷”》）云南消防公益微电影（04:24 · 可直看全片）' },
+            { src: 'generated_posters/award_elephant.jpg', label: '《我的宠物是大象》', cap: '《我的宠物是大象》（剪辑作品）院线电影海报' },
+            { src: 'generated_posters/award_yuanshi.jpg', label: '《农民院士》', cap: '《农民院士》（编剧作品）主旋律院线电影海报' }
+          ],
+          watchLinks: [
+            { title: '《大山小事》全片（18:11）', url: 'https://mdl.ink/MIdTR4' },
+            { title: '《针途》全片（29:50）', url: 'https://mdl.ink/GgVTRy' },
+            { title: '《暖阳》官方正式版（28:51）', url: 'https://mdl.ink/UlZN5Y' },
+            { title: '《时光机》全片（04:24）', url: 'https://mdl.ink/Kg2N60' }
+          ],
+          accessType: 'contact',
+          accessLabel: '联系影视制作合作',
+          accessNote: '宣传片、微电影与品牌影像。',
+          detail: '代表作包括《放生》（金鸡手机电影计划最佳实验影片荣誉）、《杀局》（全国电视金麒麟奖最佳影片/最佳摄影）、《大山小事》（公安部微电影大赛一等奖）、《针途》（云南省公安厅三微大赛一等奖）、《暖阳》《时光机》（原《为爱“碰瓷”》）、《我的宠物是大象》（剪辑作品）、《农民院士》（编剧作品）、《忘川客栈》等。'
+        }
+      ],
+
+      // 02 自研平台（平台前置：ÆRA 橙境 / 望见云 / 毛事发生）
+      platforms: [
+        {
+          id: 'p-aera',
+          name: 'ÆRA（橙境）无限画布工作站',
+          short: '面向影视导演与 AIGC 团队的无限节点画布与 48 项内置多轨剪辑工作站（官网 aereai.cn）。',
+          mediaType: 'cover',
+          cover: 'assets/hub_01.jpg',
+          gallery: [
+            { src: 'assets/hub_01.jpg', cap: '白色画布 · 明亮浅色创作模式' },
+            { src: 'assets/hub_02.jpg', cap: '无限节点画布 · 深色全景工作流' },
+            { src: 'assets/hub_03.jpg', cap: '内置全屏横屏多轨剪辑工作台' },
+            { src: 'assets/hub_04.jpg', cap: '9:16 竖屏剧集布局与 LUT 调色' },
+            { src: 'assets/hub_05.jpg', cap: '多模态 @图N 资产引用与批注' }
+          ],
+          accessType: 'link',
+          accessLabel: '访问 ÆRA 官方网站（aereai.cn）',
+          accessUrl: 'https://aereai.cn',
+          accessNote: '已完成工信部备案（滇ICP备2026019176号-2），点击直达官网了解并预约内测。',
+          detail: '将剧本拆解、多模态 AI 生成、分镜连线、版本审片与 48 项内置多轨非线性剪辑融于同一画布；高阶会员聚焦「剪辑可视化」与「自动剪辑」。'
+        },
+        {
+          id: 'p-wangjianyun',
+          name: '望见云（新版前台 · OPC 共创平台）',
+          short: '「你的小事业，从这里启程」——聚合瓦猫 AI 视频设计大赛、灵感场 40 个故事种子、合作入驻与活动进度追踪。',
+          mediaType: 'phone',
+          phoneScreens: [
+            'assets/hub_15.jpg',
+            'assets/hub_16.jpg'
+          ],
+          gallery: [
+            { src: 'assets/hub_15.jpg', cap: '01 发现页 · 瓦猫 AI 视频设计大赛招募' },
+            { src: 'assets/hub_16.jpg', cap: '02 灵感场 · 40 个故事种子与创作案例' },
+            { src: 'assets/hub_19.jpg', cap: '05 活动详情 · 赛程规则与报名入口' },
+            { src: 'assets/hub_20.jpg', cap: '06 活动灵感 · 在地文化创作参考' },
+            { src: 'assets/hub_21.jpg', cap: '07 合作与入驻 · 创作者与品牌通道' },
+            { src: 'assets/hub_23.jpg', cap: '09 活动进度 · 投稿与评审追踪' },
+            { src: 'assets/hub_17.jpg', cap: '03 我的 · 个人中心' },
+            { src: 'assets/hub_18.jpg', cap: '04 客服 · 在线答疑支持' },
+            { src: 'assets/hub_22.jpg', cap: '08 设置与合规' }
+          ],
+          accessType: 'qr',
+          qrImg: 'generated_posters/qr_wjy_miniapp.jpg',
+          accessLabel: '微信扫一扫进入「望见云」正式小程序',
+          accessNote: '扫码直达望见云小程序发现页、灵感场 40 个故事种子与瓦猫 AI 视频设计大赛报名入口。',
+          detail: '云南飞得很文化传媒有限公司旗下平台品牌，串联发现活动、灵感场 40 个故事种子、合作入驻、AI 实战培训与区域文化品牌共创赛事。'
+        },
+        {
+          id: 'p-maoshi',
+          name: '毛事发生 · 宠物上门照护平台',
+          short: '昆明上门喂猫遛狗与全宠照护平台（微信小程序端 v1.8.0），用双向留痕「守护单」让入户透明可追溯。',
+          mediaType: 'phone',
+          phoneScreens: [
+            'assets/hub_06.jpg',
+            'assets/hub_07.jpg'
+          ],
+          gallery: [
+            { src: 'assets/hub_06.jpg', cap: '手作绘本风竖屏主界面' },
+            { src: 'assets/hub_07.jpg', cap: '双向留痕守护单总览' },
+            { src: 'assets/hub_08.jpg', cap: '照护工作台与隐私边界' }
+          ],
+          accessType: 'qr',
+          qrImg: 'generated_posters/qr_maoshi.png',
+          accessLabel: '微信扫码体验《毛事发生》小程序（体验版 v1.8.0）',
+          accessNote: '微信扫描右侧小程序码即可进入体验版；正式版上架后无缝衔接。',
+          detail: '面向临时离家养宠人的昆明本地上门照护服务平台，配「经典邮局」「暖阳邮票」「蓝绿星球」三套手作绘本视觉。'
+        },
+        {
+          id: 't-skills',
+          isSkillSuite: true,
+          name: '剧作工作台 & AI 创作 Skill 套件',
+          short: '融入 20 年一线编剧方法论的本地剧作台 V2.13.5、中文去 AI 化改写引擎与影视资产交付册。',
+          mediaType: 'cover',
+          cover: 'generated_posters/poster_skills.jpg',
+          skillModules: [
+            {
+              title: '剧本创作工作台 V2.13.5 / Skill V1.33.51',
+              desc: '覆盖点子 → 梗概审核 → 十五拍结构 → 分场与连续分集写作。内置「连续分集知情链」（跨集回查人物所知、时间、身份与待回收悬念）、「出场压力」检查门与「剧本医生诊断」，原稿只读保护、修订稿独立交付。'
+            },
+            {
+              title: '中文去 AI 化改写引擎',
+              desc: '专门治 AI 文案的翻译腔、套话与空洞排比，把生硬文本改写成自然、克制、有分寸的人话，广泛用于剧本台词润色、品牌推文与公众号长文。'
+            },
+            {
+              title: 'AI 影视资产交付册 Skill',
+              desc: '从剧本和美术圣经出发，一步步协同完成角色三视图锁脸、场景概念、关键道具审定与多轮修订，归整为标准化 AI 影视资产交付包。'
+            }
+          ],
+          accessType: 'contact',
+          accessLabel: '支持影视团队部署示范与望见云 AIGC 实战课带教',
+          accessNote: '已用于公司日常影视生产与实战培训课程示范，欢迎预约现场演示。',
+          detail: '把二十年编剧与制片手艺沉淀为可复用的本地工作台与规则套件，与 ÆRA 可视化剪辑平台共同组成飞得很核心创作底座。'
+        }
+      ],
+
+      // 03 小程序与轻应用（放平台后面：批改作业、作业闯关游戏、视频点单）
+      miniapps: [
+        {
+          id: 't-pigai',
+          playable: true,
+          name: '批改统计小助手（极简新版）',
+          short: '离线拍照初批选择题与判断题。',
+          mediaType: 'mini-phone-live',
+          preview: 'assets/v12-media/pigai-screen.webp',
+          sideTitle: '极简离线批改',
+          sideNote: '手机本地批改',
+          demoUrl: 'demos/pigai/index.html',
+          highlights: [
+            '识别和批改都在你的手机里完成，不接外部接口，也不会收集或上传学生信息',
+            '五步完成初批与统计',
+            '只批选择和判断，不认涂卡；识别后须对照原件校对，支持红笔批改卷导出'
+          ],
+          detail: '为一线教师设计的离线批改与统计工具。'
+        },
+        {
+          id: 't-guaishou',
+          playable: true,
+          name: '怪兽课代表（作业闯关小程序）',
+          short: '家长投喂资料、孩子闯关打怪复习作业，内置听写语境与手写判题交互，点开直接闯关。',
+          mediaType: 'mini-phone-live',
+          preview: 'assets/v12-media/guaishou-screen.webp',
+          sideTitle: '作业打怪闯关',
+          sideNote: '听写语境 · 手写判题 · 离线可玩',
+          demoUrl: 'demos/guaishou/index.html',
+          highlights: [
+            '把枯燥的单元字词与错题复习变成打怪闯关，孩子愿意主动多刷两关',
+            '支持听写语境与手写判题交互（V9 版），单文件离线即可运行',
+          ],
+          detail: '飞得很「学习支持轻应用」代表产品之一（配套还有《小菜刀错题整理器》），让家庭日常作业复习更轻松有趣。'
+        },
+        {
+          id: 't-xianguo',
+          name: '鲜果造物 · 视频点单轻应用',
+          short: '顾客刷短视频点单、吧台连 58mm 热敏杯贴极速出单的茶饮双端 H5 轻应用。',
+          mediaType: 'phone',
+          phoneScreens: [
+            'generated_posters/xianguo_real.jpg'
+          ],
+          gallery: [
+            { src: 'generated_posters/xianguo_real.jpg', cap: '鲜果造物 · 竖屏短视频点单真实界面（滇橄榄气泡）' }
+          ],
+          accessType: 'contact',
+          accessLabel: '预约门店演示',
+          accessNote: '适用于茶饮、咖啡与景区轻餐饮门店。',
+          detail: '面向新中式茶饮、咖啡与景区轻餐饮的双端点单轻应用，支持老客配方一键抄作业与吧台语音叫单。'
+        }
+      ],
+
+      // 04 剧作台与 Skill 套件
+      tools: [
+        {
+          id: 't-skills',
+          isSkillSuite: true,
+          name: '剧作工作台 & AI 创作 Skill 套件',
+          short: '融入 20 年一线编剧方法论的本地剧作台 V2.13.5、中文去 AI 化改写引擎与影视资产交付册。',
+          mediaType: 'cover',
+          cover: 'generated_posters/poster_skills.jpg',
+          skillModules: [
+            {
+              title: '剧本创作工作台 V2.13.5 / Skill V1.33.51',
+              desc: '覆盖点子 → 梗概审核 → 十五拍结构 → 分场与连续分集写作。内置「连续分集知情链」（跨集回查人物所知、时间、身份与待回收悬念）、「出场压力」检查门与「剧本医生诊断」，原稿只读保护、修订稿独立交付。'
+            },
+            {
+              title: '中文去 AI 化改写引擎',
+              desc: '专门治 AI 文案的翻译腔、套话与空洞排比，把生硬文本改写成自然、克制、有分寸的人话，广泛用于剧本台词润色、品牌推文与公众号长文。'
+            },
+            {
+              title: 'AI 影视资产交付册 Skill',
+              desc: '从剧本和美术圣经出发，一步步协同完成角色三视图锁脸、场景概念、关键道具审定与多轮修订，归整为标准化 AI 影视资产交付包。'
+            }
+          ],
+          accessType: 'contact',
+          accessLabel: '支持影视团队部署示范与望见云实战课带教',
+          accessNote: '已用于公司日常影视生产与实战培训课程示范，欢迎预约现场演示。',
+          detail: '把二十年编剧与制片手艺沉淀为可复用的本地工作台与规则套件，经过几十轮真实剧本回测。'
+        }
+      ],
+
+      // 05 互动游戏（春城搭子开放首段试玩切片）
+      games: [
+        {
+          id: 'g-chuncheng',
+          playable: true,
+          mobileDirect: true,
+          name: '春城搭子 / 念想春城（试玩版）',
+          short: '手绘水彩风昆明老城文旅互动游戏，从红嘴鸥小铺出发。',
+          mediaType: 'cover',
+          cover: 'generated_posters/chuncheng_seagull.jpg',
+          demoUrl: 'demos/chuncheng/index.html',
+          highlights: [
+            '漫步手绘昆明老城，探访红嘴鸥小铺',
+            '沿街欣赏手绘街巷与春日风景',
+          ],
+          detail: '将昆明实景与奇幻手绘结合的文旅互动影游。走进红嘴鸥小铺，在春日树影里逛逛。'
+        },
+        {
+          id: 'g-zhajidian',
+          playable: true,
+          name: '记忆里的炸鸡店',
+          short: '手绘温情经营小游戏，切料、下锅、控火，听街坊语音点单。',
+          mediaType: 'cover',
+          cover: 'generated_posters/poster_zhajidian.jpg',
+          demoUrl: 'demos/zhajidian/index.html',
+          highlights: [
+            '手机竖屏手绘档口，真实可点按切料、下锅、捞起与装袋出餐',
+            '自带原声配乐与顾客语音点单，感受四分钟烟火日常与温柔反转',
+          ],
+          detail: '飞得很自研竖屏手绘经营叙事小游戏。在忙碌的炸鸡摊、照护孩子与现实账单的交错里，讲一个关于体谅与烟火气的真实故事。'
+        },
+        {
+          id: 'g-chouqitai',
+          playable: true,
+          name: '出气擂台',
+          short: '潮流讽刺漫画风手机解压连击互动，内置完整三关与夸张受击反馈，点开直接开打。',
+          mediaType: 'contain',
+          cover: 'demos/chouqitai/assets/hero_idle.png',
+          demoUrl: 'demos/chouqitai/出气擂台_三关试玩版_20261008.html',
+          highlights: [
+            '三关递进挑战，包含手脚连击、夸张漫画表情与幽默收尾',
+            '专为手机竖屏触控打造的轻解压互动，适合年轻品牌快闪定制',
+          ],
+          detail: '面向年轻群体的轻量化解压连击游戏，探索快节奏受击反馈与幽默收尾，可快速定制为品牌线下扫码互动 H5。'
+        },
+        {
+          id: 'g-wamao',
+          name: '瓦猫夜行（云南文化互动小游戏）',
+          short: '以云南屋脊神兽瓦猫为主角的在地文化探索小游戏，手绘地图串联昆明老城夜巡与互动关卡。',
+          mediaType: 'portrait',
+          portraitSheets: [
+            'assets/hub_11.jpg',
+            'assets/hub_12.jpg'
+          ],
+          gallery: [
+            { src: 'assets/hub_11.jpg', cap: '瓦猫夜行游戏主视觉' },
+            { src: 'assets/hub_12.jpg', cap: '云南在地文化手绘探索地图' }
+          ],
+          accessType: 'contact',
+          accessLabel: '正式版持续打磨中 · 欢迎商务与文旅定制咨询',
+          accessNote: '以云南非遗瓦猫文化为灵感的互动小游戏。',
+          detail: '以云南屋脊神兽瓦猫为起点打造的在地文化互动小游戏，带玩家沿着手绘云南地图展开夜行探索。'
+        }
+      ],
+
+      // 06 自营内容账号（含张小黑 2026-12-07 新入库的 3 个公司账号与配图）
+      accounts: [
+        {
+          id: 'a-chuangzuoju',
+          name: '望见云·创作局（小红书）',
+          short: '拿 AI 做传统文化新作品的小红书账号，按「作品首发 → 操作录屏 → 教程复盘」展示真实制作过程。',
+          mediaType: 'portrait',
+          portraitSheets: [
+            'assets/hub_25.jpg',
+            'assets/hub_24.jpg'
+          ],
+          gallery: [
+            { src: 'assets/hub_25.jpg', cap: '瓦猫穆夏线描手机主题锁屏' },
+            { src: 'assets/hub_24.jpg', cap: '望见云·创作局官方视觉头像' }
+          ],
+          accessType: 'search',
+          accessLabel: '小红书搜索「望见云·创作局」',
+          accessNote: '围绕真实传统文化题材产出瓦猫手机主题 5 件套、形制考据笔记与古画视觉奇观。',
+          detail: '「望见云」品牌旗下传统文化 AI 创作小红书账号。账号简介：「拿 AI 做点和传统文化有关的新东西。短片、游戏画面，先做给你看；怎么做的，也会录下来。」'
+        },
+        {
+          id: 'a-lingganchang',
+          name: '望见云·灵感场（小红书）',
+          short: '讲云南老招牌、老物件与非遗手艺来历的故事长卷账号，同步为望见云小程序灵感场供稿。',
+          mediaType: 'portrait',
+          portraitSheets: [
+            'assets/hub_27.jpg',
+            'assets/hub_28.jpg'
+          ],
+          gallery: [
+            { src: 'assets/hub_27.jpg', cap: '《瓦猫见过世面》无分格纵向长卷漫画定稿首图' },
+            { src: 'assets/hub_28.jpg', cap: '《瓦猫也想当龙子》纵向长卷漫画样张' },
+            { src: 'assets/hub_26.jpg', cap: '望见云·灵感场官方视觉头像' }
+          ],
+          accessType: 'search',
+          accessLabel: '小红书搜索「望见云·灵感场」',
+          accessNote: '已完成《瓦猫见过世面》（7 张全卷）与《瓦猫也想当龙子》（6 张全卷）两部纵向长卷漫画。',
+          detail: '通过严谨的器物形制考据与无分格纵向长卷漫画，把云南老招牌、老物件与手艺活讲出趣味与烟火气。'
+        },
+        {
+          id: 'a-ruixiaoxi',
+          name: '瑞小熙的工作室（公司数字人账号）',
+          short: '电影影棚女导演数字人出镜的公司级 AI 实战与企业管理提效短视频号，专讲零代码落地工作流。',
+          mediaType: 'cover',
+          cover: 'assets/hub_29.jpg',
+          gallery: [
+            { src: 'assets/hub_29.jpg', cap: '瑞小熙数字人电影影棚出镜主视觉' }
+          ],
+          accessType: 'contact',
+          accessLabel: '公司自研数字人 IP · 筹备上线中',
+          accessNote: '聚焦「AI 专属小助理」与企业管理提效硬核实操，面向企业老板与团队负责人提供可照做的工作流示范。',
+          detail: '采用电影级暗调影棚实景搭配高辨识度女导演数字人形象，针对企业真实管理与业务痛点，拆解照着点就能跑通的自动化工作流。'
+        },
+        {
+          id: 'a-huazhuren',
+          videoUrl: 'videos/huazhuren_top.mp4',
+          videoLabel: '在线正片点播 · 55 秒竖屏爆款《新猫到家》',
+          name: '花主任调解现场（置顶正片可点播）',
+          short: '三花猫主持挥爪让猫开口辩论的宠物日常喜剧竖屏栏目，点开直接播放 55 秒置顶爆款正片。',
+          mediaType: 'portrait',
+          portraitSheets: [
+            'assets/hub_13.jpg',
+            'assets/hub_14.jpg'
+          ],
+          accessType: 'qr',
+          qrImg: 'generated_posters/qr_huazhuren.png',
+          accessLabel: '抖音扫码直达《花主任调解现场》主页',
+          accessNote: '点击左侧播放器即可直接观看《新猫到家》正片，抖音扫右侧二维码看全部期数。',
+          detail: '固定三花猫角色「花主任」坐镇猫耳拱门演播室，在主人与猫咪的喜剧交锋中自然传递养宠日常知识。'
+        },
+        {
+          id: 'a-brand',
+          name: '望见云（官方认证公众号）',
+          short: '云南飞得很文化传媒有限公司蓝标认证公众号（关联视频号「望见云创作」），持续发布 AI 沙龙回顾、品牌企划与深度原创长文。',
+          mediaType: 'phone',
+          phoneScreens: [
+            'generated_posters/wjy_official_account.jpg'
+          ],
+          gallery: [
+            { src: 'generated_posters/wjy_official_account.jpg', cap: '望见云官方认证公众号主页（关联视频号：望见云创作）' },
+            { src: 'generated_posters/opc_salon_head.jpg', cap: '精选推文 · 望见云首场线下 AI 沙龙回顾' },
+            { src: 'generated_posters/opc_campus_head.jpg', cap: '精选推文 · 望见云高校交流活动纪实' }
+          ],
+          accessType: 'qr',
+          qrImg: 'generated_posters/qr_wjy_mp.jpg',
+          accessLabel: '微信扫码关注「望见云」官方公众号',
+          accessNote: '已持续输出 14 篇深度原创长文，涵盖望见云线下 AI 沙龙回顾、高校交流与 AIGC 实战企划。',
+          detail: '「望见云——文化创作活动平台。办创作大赛，免费报名，来者不拒；灵感场常备故事与素材。」蓝标认证主体为云南飞得很文化传媒有限公司，持续输出原创长文与线下沙龙纪实。'
+        }
+      ],
+
+      // 07 培训课程（高校报告厅与线下沙龙满座实拍 + 瓦猫赛事）
+      training: [
+        {
+          id: 'tr-opc',
+          name: '望见云 AIGC 实战培训 & OPC 孵化营',
+          short: '高校报告厅与线下沙龙场场满座——不讲空理论，小班准 1v1 带教，帮老板、个人工作室与高校师生跑通真实 AI 业务。',
+          mediaType: 'cover',
+          cover: 'generated_posters/opc_hall.jpg',
+          gallery: [
+            { src: 'generated_posters/opc_hall.jpg', cap: '高校交流报告厅满座大场景实拍' },
+            { src: 'generated_posters/opc_salon.jpg', cap: '望见云线下 AI 实战沙龙满座现场' },
+            { src: 'generated_posters/opc_salon_head.jpg', cap: '望见云线下沙龙活动专题' },
+            { src: 'generated_posters/opc_campus_head.jpg', cap: '高校进校路演与交流专题' }
+          ],
+          accessType: 'qr',
+          qrImg: 'generated_posters/qr_business_wechat.png',
+          accessLabel: '微信扫码咨询近期开班与企业内训定制',
+          accessNote: '由公司核心导演、编剧与产品合伙人联合主讲，结合真实商业项目和 ÆRA / Skill 套件现场演练。',
+          detail: '覆盖 AI 视觉内容生产、个人助手搭建、本地生活轻工具实战及企业降本增效定制内训，不堆概念，结课带走能直接用的成品与工作流。'
+        },
+        {
+          id: 'tr-contest',
+          name: '瓦猫 AI 创作大赛与品牌共创',
+          short: '以云南非遗瓦猫为母题的 AI 创作赛事，微信扫码即可进入望见云小程序查看赛程与报名。',
+          mediaType: 'phone',
+          phoneScreens: [
+            'assets/hub_15.jpg',
+            'assets/hub_19.jpg'
+          ],
+          gallery: [
+            { src: 'assets/hub_15.jpg', cap: '望见云发现页 · 瓦猫 AI 视频设计大赛' },
+            { src: 'assets/hub_19.jpg', cap: '活动详情 · 赛程与免费报名入口' }
+          ],
+          accessType: 'qr',
+          qrImg: 'generated_posters/qr_wjy_miniapp.jpg',
+          accessLabel: '微信扫码进入望见云小程序报名参赛',
+          accessNote: '微信扫码进入望见云小程序，查看赛程及报名。',
+          detail: '将云南在地文化与 AI 创作赛事结合，帮文旅目的地与本土品牌收获高质量共创内容与年轻群体声量。'
+        }
+      ]
+    };
+
+    const AWARDS = [
+      { work: '《大山小事》', award: '公安部微电影大赛一等奖（18:11）', card: 'assets/v12-visual-preview/card_01_dashan.webp', img: 'generated_posters/award_dashan.jpg', thumb: 'generated_posters/fast/thumb_award_dashan.webp', playUrl: 'https://mdl.ink/MIdTR4', orient: 'wide' },
+      { work: '《我的宠物是大象》', award: '剪辑作品 · 院线电影项目参与', card: 'assets/v12-visual-preview/card_02_elephant.webp', img: 'generated_posters/award_elephant.jpg', orient: 'wide' },
+      { work: '《放生》', award: '金鸡手机电影计划最佳实验影片荣誉', card: 'assets/v12-visual-preview/card_03_fangsheng.webp', img: 'generated_posters/award_fangsheng.jpg', orient: 'portrait' },
+      { work: '《针途》系列', award: '云南省公安厅三微大赛一等奖（29:50）', card: 'assets/v12-visual-preview/card_04_zhentu.webp', img: 'generated_posters/award_zhentu.jpg', thumb: 'generated_posters/fast/thumb_award_zhentu.webp', playUrl: 'https://mdl.ink/GgVTRy', orient: 'portrait' },
+      { work: '《暖阳》', award: '省级公益与主旋律微电影获奖作品（28:51）', card: 'assets/v12-visual-preview/card_05_nuanyang.webp', img: 'generated_posters/award_nuanyang.jpg', thumb: 'generated_posters/fast/thumb_award_nuanyang.webp', playUrl: 'https://mdl.ink/UlZN5Y', orient: 'portrait' },
+      { work: '《杀局》', award: '全国电视金麒麟奖最佳影片、最佳摄影', card: 'assets/v12-visual-preview/card_06_shaju.webp', img: 'generated_posters/award_shaju.jpg', thumb: 'generated_posters/fast/thumb_award_shaju.webp', orient: 'portrait' },
+      { work: '《时光机》', award: '云南消防公益微电影（原名《为爱“碰瓷”》 · 04:24）', card: 'assets/v12-visual-preview/card_07_shiguangji.webp', img: 'generated_posters/award_pengci.jpg', thumb: 'generated_posters/fast/thumb_award_pengci.webp', playUrl: 'https://mdl.ink/Kg2N60', orient: 'portrait', fitContain: true },
+      { work: '《农民院士》', award: '编剧作品 · 主旋律院线电影参与', card: 'assets/v12-visual-preview/card_08_yuanshi.webp', img: 'generated_posters/award_yuanshi.jpg', orient: 'portrait' }
+    ];
+
+    const CAT_META = {
+      films:     { num: '01 · 影视与 AIGC', title: '影视与 AIGC', desc: '两大主线：AIGC 影像创作，以及传统影视（8 项经核验获奖作品与代表作）。' },
+      platforms: { num: '02 · 自研平台', title: '自研平台', desc: 'ÆRA（橙境）无限画布与可视化剪辑平台、剧作工作台 & Skill 套件、望见云共创平台，以及毛事发生宠物上门照护平台。' },
+      miniapps:  { num: '03 · 小程序', title: '小程序与轻应用', desc: '开箱即用的实用小程序：批改统计小助手、怪兽课代表（作业闯关可直接玩）与鲜果造物视频点单。' },
+      tools:     { num: '创作工具', title: '创作工具', desc: '剧作工作台与 AI 创作 Skill 套件。' },
+      games:     { num: '04 · 互动游戏', title: '互动游戏', desc: '《春城搭子 / 念想春城》《记忆里的炸鸡店》《出气擂台》《瓦猫夜行》。' },
+      accounts:  { num: '05 · 内容账号', title: '自营内容账号', desc: '《花主任调解现场》竖屏短视频与中高端品牌 AIGC 视觉企划公众号。' },
+      training:  { num: '06 · AIGC 实战培训', title: 'AIGC 实战培训', desc: '望见云 AIGC 实战课：面向老板、个人工作室、企业与高校的手把手实战带教，以及瓦猫主题品牌共创。' }
+    };
+
+    const PROFILES = {
+  "team-yang": {
+    "name": "杨光",
+    "role": "制片人",
+    "summary": "2010年毕业于云南大学艺术与设计学院。先后从事摄影、编导、后期、灯光等岗位；2014—2022年长期参与剧组制片、灯光与摄影工作；2022年注册云南飞得很文化传媒有限公司，负责公司经营及各类型影片的制片统筹。",
+    "notes": [
+      "参与电影项目：《屋顶足球》；《笙声》；平遥国际电影节开幕影片《你在远方》；",
+      "制片作品：",
+      "网剧《污龙客栈》",
+      "电影：《午夜大劫案》《江湖夜店》",
+      "微电影 / 短剧：《放生》《大山小事》《暖阳》《针途》系列《洋芋花开》《心弦》《最后一天》《云深之处是故乡》",
+      "参与作品《放生》获金鸡手机电影计划最佳实验影片奖；《大山小事》获公安部微电影大赛一等奖；《针途Ⅰ》获“平安昆明”三微大赛一等奖。"
+    ],
+    "portrait": "assets/v12-team/yang.jpg"
+  },
+  "team-chen": {
+    "name": "陈耀辉（尘要灰）",
+    "role": "总导演",
+    "summary": "毕业于云南师范大学艺术学院。2007—2013年任职云南电视台相关制作公司，担任影视剧导演；2014—2021年从事独立导演工作；2022年加入云南飞得很文化传媒有限公司，负责导演、摄影、后期制作及AIGC影像创作。曾担任2026年北京国际电影节AIGC单元评委。即梦AI、LibTV、海螺AI、PixVerse AI超级创作者。",
+    "notes": [
+      "电影 / 长片：《我的宠物是大象》（剪辑）《无冕之王》《杀局》《无法调头》《想往》《狂野惊途》《安魂曲》",
+      "网络影视：《污龙客栈》《江湖夜店》",
+      "政企项目：《大山小事》《暖阳》《针途》系列《洋芋花开》《心弦》",
+      "AIGC项目:《筷子兄弟之逍遥仙》第三版mv（共创）",
+      "《杀局》获2014年全国电视金麒麟奖最佳影片、最佳摄影奖；《大山小事》获公安部微电影大赛一等奖；《放生》获金鸡手机电影计划最佳实验影片奖。《我不是梨》获眉澜国际电影节最佳影片奖"
+    ],
+    "portrait": "assets/v12-team/chen.jpg"
+  },
+  "team-xu": {
+    "name": "徐瑞",
+    "role": "编剧",
+    "summary": "笔名余小山，云南省电视艺术家协会会员、毕业于云南民族大学文学院。2009-2014云南电视台《迷途》栏目剧编剧；2014年底任陈翔六点半编剧；2016-2026年担任于荣光团队签约编剧；现任公司总编剧、创意总监。",
+    "notes": [
+      "独立编剧作品：",
+      "院线电影：《农民院士》；",
+      "网络大电影：《乌龙客栈》《龙虾小姐爱上我》《48支枪》《接触》",
+      "网剧：《陈祥六点半之心动幻境》《江湖夜店》",
+      "短剧：《忘川客栈》",
+      "政企作品：《大山小事》《暖阳》《针途》系列《最后一天》《心弦》",
+      "参与项目：",
+      "网络电影：《陈翔六点半之拳王妈妈》",
+      "电视剧 ：《蜂巢》《版纳风云》于荣光版《天龙八部》",
+      "《放生》获金鸡手机电影计划最佳实验影片奖；《大山小事》获公安部微电影大赛一等奖；《星星的妈妈》入选北京国际电影节优秀影片，并获中国广播电视新媒体最佳纪录片。"
+    ],
+    "portrait": "assets/v12-team/xu.jpg"
+  },
+  "team-zhang": {
+    "name": "张熙",
+    "role": "后期制作",
+    "summary": "2021年进入影视后期行业，拥有视频剪辑与内容创作经验。参与公安、检察题材微电影、微短剧，以及多部宣传片和新媒体视频制作，单部作品全网播放量超过3000万。2025年开始探索AI技术与影视创作融合。",
+    "notes": [
+      "负责创意梳理、素材组织、叙事搭建、剪辑节奏及后期成片；逐步将AI应用于创意策划、画面生成、AI广告与AI短视频制作。",
+      "AI广告作品获“安慕希×即梦整颗蓝莓酸奶AI创作大赛”整颗蓝莓荣耀奖；AI短视频《身边的光》获云南福彩征文、短视频大赛优秀奖。"
+    ],
+    "portrait": "assets/v12-team/zhang.jpg"
+  }
+};
+    const COMPANY_INTRO = '扎根云南昆明——既有近二十年传统影视导演、编剧与制片实战班底，又亲手把 AI 做成可用平台、实用小程序与互动游戏的跨界创作团队。';
+
+    let currentRoute = 'home';
+    function hasRoute(table,route) { return Object.prototype.hasOwnProperty.call(table,route); }
+    function routeFromHash() {
+      const route = location.hash.slice(1);
+      return route === 'about' || route === 'contact' || hasRoute(CAT_META,route) || hasRoute(PROFILES,route) ? route : 'home';
+    }
+
+    function go(route,{updateUrl=true}={}) {
+      if (updateUrl) {
+        const url = new URL(location.href);
+        url.hash = route === 'home' ? '' : route;
+        if (url.href !== location.href) history.pushState(null,'',url);
+      }
+      closeModal();
+      if (window._v10Stop) window._v10Stop();
+      currentRoute = route;
+      syncHeaderTheme();
+      document.querySelectorAll('.nav-bar button').forEach(b => b.classList.toggle('active', b.dataset.route === (hasRoute(PROFILES,route) ? 'about' : route)));
+      render();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      syncHeaderTheme();
+    }
+    document.querySelectorAll('[data-route]').forEach(el => el.addEventListener('click', () => go(el.dataset.route)));
+    window.addEventListener('hashchange', () => {
+      const route = routeFromHash();
+      if (route !== currentRoute) go(route,{updateUrl:false});
+    });
+
+    function renderOrbitLayers() {
+      return `
+        <canvas class="v10-canvas" id="v10CanvasBack" aria-hidden="true"></canvas>
+        <div class="v10-cards-layer" id="v10CardsBack"></div>
+        <div class="v10-centerpiece">
+          <div class="v10-art-wrap" id="v10ArtWrap">
+            <img class="v10-art-img" src="generated_posters/fast/hero_A_fast.webp" fetchpriority="high" decoding="async" alt="影像创作者与未来机械伙伴指尖相触" draggable="false" />
+            <div class="v10-spark" aria-hidden="true"></div>
+          </div>
+        </div>
+        <canvas class="v10-canvas" id="v10CanvasFront" aria-hidden="true"></canvas>
+        <div class="v10-cards-layer" id="v10CardsFront"></div>`;
+    }
+
+    function renderBusinessNav(className) {
+      return `
+        <nav class="${className}" aria-label="七大业务">
+          ${BUSINESS_WINDOWS.map(({route,title}) => `<button class="v10-dock-pill" type="button" onclick="go('${route}')">${title}</button>`).join('')}
+        </nav>`;
+    }
+
+    function renderDesktopOpening() {
+      return `
+        <section class="v10-space-hero" id="v10SpaceHero" aria-label="七大业务星轨">
+          ${renderOrbitLayers()}
+          <div class="v10-copy-box">
+            <h1 class="v10-h1">不止于影像，<br />让想象在手里发生<span class="mf-dot"></span></h1>
+          </div>
+          ${renderBusinessNav('v10-bottom-dock')}
+        </section>`;
+    }
+
+    function renderPhoneOpening() {
+      return `
+        <section class="v11-phone-hero">
+          <div class="container">
+            <div class="v11-phone-opening">
+              <h1 class="v11-phone-title">不止于影像，<br />让想象在手里发生<span class="mf-dot"></span></h1>
+              <div class="v10-space-hero v12-phone-orbit" id="v10SpaceHero" role="group" aria-label="七大业务星轨">
+                ${renderOrbitLayers()}
+              </div>
+            </div>
+            ${renderBusinessNav('v12-phone-business-nav')}
+          </div>
+        </section>`;
+    }
+
+    function renderHome() {
+      document.getElementById('app').innerHTML = mobileEdition ? renderPhoneOpening() : renderDesktopOpening();
+      initV10SpaceStage();
+    }
+
+    const IMAGE_VARIANTS = {
+      card: new Set(`        assets/hub_01.jpg
+        assets/hub_06.jpg
+        assets/hub_07.jpg
+        assets/hub_11.jpg
+        assets/hub_12.jpg
+        assets/hub_13.jpg
+        assets/hub_14.jpg
+        assets/hub_15.jpg
+        assets/hub_16.jpg
+        assets/hub_19.jpg
+        assets/hub_24.jpg
+        assets/hub_25.jpg
+        assets/hub_27.jpg
+        assets/hub_28.jpg
+        assets/hub_29.jpg
+        assets/v12-team/chen.jpg
+        assets/v12-team/xu.jpg
+        assets/v12-team/yang.jpg
+        assets/v12-team/zhang.jpg
+        demos/chouqitai/assets/hero_idle.png
+        generated_posters/award_dashan.jpg
+        generated_posters/award_elephant.jpg
+        generated_posters/award_fangsheng.jpg
+        generated_posters/award_nuanyang.jpg
+        generated_posters/award_pengci.jpg
+        generated_posters/award_shaju.jpg
+        generated_posters/award_yuanshi.jpg
+        generated_posters/award_zhentu.jpg
+        generated_posters/chuncheng_seagull.jpg
+        generated_posters/opc_hall.jpg
+        generated_posters/poster_skills.jpg
+        generated_posters/poster_zhajidian.jpg
+        generated_posters/real_aigc_wall.jpg
+        generated_posters/real_film_wall.jpg
+        generated_posters/wjy_official_account.jpg
+        generated_posters/xianguo_real.jpg`.trim().split(/\s+/)),
+      detail: new Set(`        assets/hub_01.jpg
+        assets/hub_02.jpg
+        assets/hub_03.jpg
+        assets/hub_04.jpg
+        assets/hub_05.jpg
+        assets/hub_06.jpg
+        assets/hub_07.jpg
+        assets/hub_08.jpg
+        assets/hub_11.jpg
+        assets/hub_12.jpg
+        assets/hub_15.jpg
+        assets/hub_16.jpg
+        assets/hub_17.jpg
+        assets/hub_18.jpg
+        assets/hub_19.jpg
+        assets/hub_20.jpg
+        assets/hub_21.jpg
+        assets/hub_22.jpg
+        assets/hub_23.jpg
+        assets/hub_24.jpg
+        assets/hub_25.jpg
+        assets/hub_26.jpg
+        assets/hub_27.jpg
+        assets/hub_28.jpg
+        assets/hub_29.jpg
+        generated_posters/award_elephant.jpg
+        generated_posters/award_fangsheng.jpg
+        generated_posters/award_nuanyang.jpg
+        generated_posters/award_pengci.jpg
+        generated_posters/award_shaju.jpg
+        generated_posters/award_yuanshi.jpg
+        generated_posters/award_zhentu.jpg
+        generated_posters/opc_campus_head.jpg
+        generated_posters/opc_hall.jpg
+        generated_posters/opc_salon.jpg
+        generated_posters/opc_salon_head.jpg
+        generated_posters/poster_skills.jpg
+        generated_posters/real_aigc_1.jpg
+        generated_posters/real_aigc_2.jpg
+        generated_posters/real_aigc_3.jpg
+        generated_posters/real_aigc_4.jpg
+        generated_posters/wjy_official_account.jpg
+        generated_posters/xianguo_real.jpg`.trim().split(/\s+/)),
+      thumb: new Set(`        assets/hub_01.jpg
+        assets/hub_02.jpg
+        assets/hub_03.jpg
+        assets/hub_04.jpg
+        assets/hub_05.jpg
+        assets/hub_06.jpg
+        assets/hub_07.jpg
+        assets/hub_08.jpg
+        assets/hub_11.jpg
+        assets/hub_12.jpg
+        assets/hub_15.jpg
+        assets/hub_16.jpg
+        assets/hub_17.jpg
+        assets/hub_18.jpg
+        assets/hub_19.jpg
+        assets/hub_20.jpg
+        assets/hub_21.jpg
+        assets/hub_22.jpg
+        assets/hub_23.jpg
+        assets/hub_24.jpg
+        assets/hub_25.jpg
+        assets/hub_26.jpg
+        assets/hub_27.jpg
+        assets/hub_28.jpg
+        assets/hub_29.jpg
+        generated_posters/opc_campus_head.jpg
+        generated_posters/opc_hall.jpg
+        generated_posters/opc_salon.jpg
+        generated_posters/opc_salon_head.jpg
+        generated_posters/real_aigc_1.jpg
+        generated_posters/real_aigc_2.jpg
+        generated_posters/real_aigc_3.jpg
+        generated_posters/real_aigc_4.jpg
+        generated_posters/wjy_official_account.jpg
+        generated_posters/xianguo_real.jpg`.trim().split(/\s+/)),
+    };
+
+    function imageSource(src, size) {
+      return IMAGE_VARIANTS[size].has(src)
+        ? `assets/v12-media/${size}/${src.replaceAll('/', '--')}.webp`
+        : src;
+    }
+
+    function renderGalleryThumbs(gallery) {
+      return gallery.map((photo, index) => `
+        <button class="thumb ${index === 0 ? 'active' : ''}" type="button" onclick="swapImg('${photo.src}', '${photo.cap}', this)">
+          <img src="${imageSource(photo.src, 'thumb')}" alt="${photo.cap}" decoding="async" />
+        </button>
+      `).join('');
+    }
+
+    function renderMediaCard(item) {
+      const playTag = item.playable ? `<span class="live-pill">试玩</span>` : (item.videoUrl ? `<span class="live-pill">观看</span>` : '');
+      if (item.mediaType === 'cover') {
+        return `<div class="pin-media">${playTag}<img src="${imageSource(item.cover, 'card')}" alt="${item.name}" loading="lazy" decoding="async" /></div>`;
+      }
+      if (item.mediaType === 'contain') {
+        return `<div class="pin-media contain-mode">${playTag}<img src="${imageSource(item.cover, 'card')}" alt="${item.name}" loading="lazy" decoding="async" /></div>`;
+      }
+      if (item.mediaType === 'phone') {
+        return `
+          <div class="pin-media phone-mode">
+            ${playTag}
+            ${item.phoneScreens.map(s => `<div class="small-phone"><img src="${imageSource(s, 'card')}" alt="${item.name}" loading="lazy" decoding="async" /></div>`).join('')}
+          </div>
+        `;
+      }
+      if (item.mediaType === 'mini-phone-live') {
+        return `
+          <div class="pin-media phone-mode">
+            ${playTag}
+            <div class="small-phone app-preview"><img src="${item.preview}" alt="${item.name}首页" loading="lazy" decoding="async" /></div>
+            <div class="phone-note"><strong>${item.sideTitle}</strong><span>${item.sideNote}</span></div>
+          </div>
+        `;
+      }
+      if (item.mediaType === 'portrait') {
+        return `
+          <div class="pin-media portrait-mode">
+            ${item.portraitSheets.map(s => `<div class="small-sheet"><img src="${imageSource(s, 'card')}" alt="${item.name}" loading="lazy" decoding="async" /></div>`).join('')}
+          </div>
+        `;
+      }
+      return `
+        <div class="pin-media editorial-mode">
+          <span style="font-family:var(--mono); font-size:10.5px; letter-spacing:0.14em; color:var(--red);">${item.edKicker || ''}</span>
+          <div>
+            <div class="ed-t">${item.edTitle || item.name}</div>
+            <div style="font-size:13px; color:rgba(255,255,255,0.68); margin-top:6px;">${item.edSub || ''}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCategory(catKey) {
+      const meta = CAT_META[catKey];
+      const list = ITEMS[catKey] || [];
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        <section class="cat-hero ${meta.dark ? 'dark-hero' : ''} reveal">
+          <div class="container">
+            <button class="btn btn-outline" style="padding:8px 18px; font-size:13px; margin-bottom:22px;" type="button" onclick="go('home')">← 返回首页</button>
+            <div style="font-family:var(--mono); font-size:12px; letter-spacing:0.16em; color:var(--red);">${meta.num}</div>
+            <h1>${meta.title}</h1>
+            <p>${meta.desc}</p>
+          </div>
+        </section>
+
+        <section class="cat-body reveal">
+          <div class="container">
+            <div class="item-grid ${list.length <= 2 ? 'cols-2' : ''}">
+              ${list.map(item => `
+                <article class="pin-item" onclick="openModal('${catKey}', '${item.id}')">
+                  ${renderMediaCard(item)}
+                  <h3>${item.name}</h3>
+                  <p>${item.short}</p>
+                  <span class="pin-link">${item.playable ? '试玩 →' : '查看详情与入口 →'}</span>
+                </article>
+              `).join('')}
+            </div>
+
+            ${catKey === 'films' ? `
+              <div class="honors-wrap">
+                <div style="font-family:var(--mono); font-size:11px; letter-spacing:0.16em; color:var(--red);">8 VERIFIED HONORS</div>
+                <h2 style="margin:8px 0 0; font-size:30px;">经核验的传统影视获奖与代表作品</h2>
+                <div class="v12-visual-film-grid">
+                  ${AWARDS.map((a,index) => `
+                    <article class="v12-visual-film">
+                      <button class="v12-visual-card" type="button" aria-label="${a.work} 原版海报" onclick="openOriginalPoster(${index}, this)">
+                        <img src="${a.card}" alt="${a.work}" width="800" height="1200" loading="lazy" decoding="async" />
+                        <span>查看原版海报</span>
+                      </button>
+                      ${a.playUrl ? `<a class="v12-visual-watch" href="${a.playUrl}" target="_blank" rel="noopener">观看全片 ↗</a>` : ''}
+                    </article>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTeamIndex() {
+      return `
+        <section class="v12-team" aria-labelledby="team-title">
+          <h2 id="team-title">主创团队</h2>
+          <div class="v12-team-index">
+            ${Object.entries(PROFILES).map(([route, profile]) => `
+              <a href="#${route}" class="v12-team-link">
+                <img src="${imageSource(profile.portrait, 'card')}" alt="" loading="lazy" decoding="async" />
+                <div><strong>${profile.name}</strong><span>${profile.role}</span></div>
+              </a>`).join('')}
+          </div>
+        </section>`;
+    }
+
+    function renderAbout() {
+      document.getElementById('app').innerHTML = `
+        <section class="cat-hero dark-hero reveal">
+          <div class="container">
+            <a class="v12-back" href="#">返回首页</a>
+            <h1>云南飞得很文化传媒有限公司</h1>
+            <p>${COMPANY_INTRO}</p>
+          </div>
+        </section>
+        <section class="cat-body">
+          <div class="container">
+            <p class="v12-company-intro">用影视叙事和画面把控做传统影像与 AIGC 创作。也做能直接使用的工具和互动产品，并以云南在地文化开展创作与实战培训。</p>
+            ${renderTeamIndex()}
+          </div>
+        </section>`;
+    }
+
+    function renderProfile(route) {
+      const profile = PROFILES[route];
+      document.getElementById('app').innerHTML = `
+        <article class="container v12-profile" aria-labelledby="profile-name">
+          <a class="v12-back" href="#about">返回主创团队</a>
+          <div class="v12-profile-layout">
+            <figure class="v12-profile-portrait">
+              <img src="${profile.portrait}" alt="${profile.name}" decoding="async" />
+            </figure>
+            <div class="v12-profile-copy">
+              <h1 id="profile-name">${profile.name}</h1>
+              <p class="v12-profile-role">${profile.role}</p>
+              <p>${profile.summary}</p>
+              <div class="v12-profile-notes">
+                <h2>作品与经历</h2>
+                ${profile.notes.map(note => note.endsWith('：') ? `<h3>${note.slice(0,-1)}</h3>` : `<p>${note}</p>`).join('')}
+              </div>
+            </div>
+          </div>
+          <nav class="v12-profile-nav" aria-label="主创团队">
+            ${Object.entries(PROFILES).map(([teamRoute,member]) => `<a href="#${teamRoute}" ${teamRoute === route ? 'aria-current="page"' : ''}>${member.name}</a>`).join('')}
+          </nav>
+        </article>`;
+    }
+
+    function renderContact() {
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        <section class="cat-hero dark-hero reveal">
+          <div class="container">
+            <button class="btn btn-outline" style="padding:8px 18px; font-size:13px; margin-bottom:22px;" type="button" onclick="go('home')">← 返回首页</button>
+            <div style="font-size:12px; font-weight:700; letter-spacing:0.14em; color:var(--red);">商务合作 · 唯一总对接入口</div>
+            <h1>联系合作</h1>
+            <p>云南飞得很文化传媒有限公司（云南昆明）。欢迎影视制片、AIGC 影像、小程序开发、文旅互动游戏与望见云实战培训合作。</p>
+          </div>
+        </section>
+        <section class="cat-body reveal">
+          <div class="container">
+            <div style="max-width:780px; margin:0 auto; background:var(--off-white); border:1px solid var(--line); border-radius:28px; padding:40px 44px; display:flex; align-items:center; justify-content:space-between; gap:36px; flex-wrap:wrap;">
+              <div style="flex:1; min-width:260px;">
+                <span style="display:inline-block; font-size:12px; font-weight:700; color:var(--red); letter-spacing:0.1em; margin-bottom:10px;">直接联系我们</span>
+                <h2 style="margin:0 0 12px; font-size:30px; line-height:1.25;">商务合作 · 微信直连</h2>
+                <p style="margin:0 0 18px; font-size:15px; color:var(--ink-soft); line-height:1.8;">
+                  使用微信扫一扫（手机端长按识别右侧二维码），即可直接添加商务对接微信「望见云」，一对一沟通需求与档期。
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+                  <span style="background:#fff; border:1px solid var(--line); padding:6px 14px; border-radius:999px; font-size:12.5px; color:var(--ink);">传统影视 &amp; 宣传片</span>
+                  <span style="background:#fff; border:1px solid var(--line); padding:6px 14px; border-radius:999px; font-size:12.5px; color:var(--ink);">AIGC 商业短片</span>
+                  <span style="background:#fff; border:1px solid var(--line); padding:6px 14px; border-radius:999px; font-size:12.5px; color:var(--ink);">小程序 / 互动游戏</span>
+                  <span style="background:#fff; border:1px solid var(--line); padding:6px 14px; border-radius:999px; font-size:12.5px; color:var(--ink);">AIGC 实战培训</span>
+                </div>
+                <div style="font-size:13px; color:var(--ink-mute);">主体：云南飞得很文化传媒有限公司 · 云南昆明</div>
+              </div>
+              <div style="flex:0 0 auto; margin:0 auto; text-align:center;">
+                <div style="width:220px; height:220px; background:#fff; border-radius:20px; padding:12px; border:1px solid var(--line); box-shadow:0 16px 36px rgba(0,0,0,0.08);">
+                  <img src="generated_posters/qr_business_wechat.png" alt="云南飞得很商务合作微信二维码" style="width:100%; height:100%; object-fit:contain; display:block; border-radius:10px;" />
+                </div>
+                <div style="margin-top:12px; font-size:13px; font-weight:700; color:var(--ink);">微信扫码 / 长按识别添加好友</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      if (currentRoute === 'home') renderHome();
+      else if (currentRoute === 'about') renderAbout();
+      else if (currentRoute === 'contact') renderContact();
+      else if (hasRoute(PROFILES,currentRoute)) renderProfile(currentRoute);
+      else if (CAT_META[currentRoute]) renderCategory(currentRoute);
+    }
+
+    /* ====== 弹窗系统 ====== */
+    const modalMask = document.getElementById('modalMask');
+    const modalBox = document.getElementById('modalBox');
+    let originalPosterTrigger = null;
+    function closeModal() {
+      modalMask.classList.remove('open');
+      modalBox.innerHTML = '';
+      document.body.style.overflow = '';
+      if (originalPosterTrigger) {
+        originalPosterTrigger.focus({preventScroll:true});
+        originalPosterTrigger = null;
+      }
+    }
+    function openOriginalPoster(index, trigger) {
+      const award = AWARDS[index];
+      if (!award) return;
+      originalPosterTrigger = trigger;
+      document.body.style.overflow = 'hidden';
+      modalBox.innerHTML = `
+        <button class="modal-close" type="button" onclick="closeModal()" aria-label="关闭原版海报">×</button>
+        <div class="modal-pad v12-visual-original">
+          <h2>${award.work}</h2>
+          <p>${award.award}</p>
+          <figure>
+            <img src="${imageSource(award.img, 'detail')}" alt="${award.work} 原版海报" decoding="async" fetchpriority="high" />
+            <figcaption>原版海报</figcaption>
+          </figure>
+          ${award.playUrl ? `<a class="btn btn-red" href="${award.playUrl}" target="_blank" rel="noopener">观看全片 ↗</a>` : ''}
+        </div>`;
+      modalMask.classList.add('open');
+      modalBox.querySelector('.modal-close').focus();
+    }
+    modalMask.addEventListener('click', e => { if (e.target === modalMask) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalMask.classList.contains('open')) closeModal(); });
+
+    function openModal(catKey, id) {
+      const item = (ITEMS[catKey] || []).find(x => x.id === id);
+      if (!item) return;
+      if (item.mobileDirect && mobileEdition) {
+        location.assign(item.demoUrl);
+        return;
+      }
+      document.body.style.overflow = 'hidden';
+      modalMask.classList.add('open');
+
+      if (item.videoUrl) {
+        const vRight = item.qrImg
+          ? `<div class="qr-mini" style="border:1px solid var(--line); padding:4px;"><img src="${item.qrImg}" alt="扫码关注" style="width:100%; height:100%; object-fit:contain; border-radius:8px;" /></div>`
+          : `<button class="btn btn-red" style="padding:10px 20px; font-size:13.5px;" type="button" onclick="closeModal(); go('contact');">扫码联系 →</button>`;
+        modalBox.innerHTML = `
+          <button class="modal-close" type="button" onclick="closeModal()">×</button>
+          <div class="playable-grid">
+            <div>
+              <div class="live-phone" style="height:auto; aspect-ratio:9/16; max-height:76vh; display:flex; align-items:center; justify-content:center; background:#000;">
+                <video src="${item.videoUrl}" controls playsinline preload="metadata" style="width:100%; height:100%; border-radius:28px; object-fit:contain; background:#000;"></video>
+              </div>
+            </div>
+            <div style="padding-top:10px;">
+              <div style="font-size:12px; font-weight:700; color:var(--red); letter-spacing:0.1em;">${item.videoLabel || '在线视频试看'}</div>
+              <h2 style="font-size:30px; margin:8px 0 14px;">${item.name}</h2>
+              <p style="font-size:15px; color:var(--ink-soft); line-height:1.8; margin:0 0 20px;">${item.detail}</p>
+              <div class="access-bar">
+                <div style="flex:1;"><strong style="display:block; margin-bottom:4px;">${item.accessLabel}</strong><span style="font-size:13px; color:var(--ink-soft);">${item.accessNote}</span></div>
+                ${vRight}
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (item.playable && item.demoUrl) {
+        modalBox.innerHTML = `
+          <button class="modal-close" type="button" onclick="closeModal()">×</button>
+          <div class="playable-grid">
+            <div>
+              <div class="live-phone">
+                <div class="live-phone-notch"></div>
+                <iframe id="liveFrame" src="${item.demoUrl}" title="${item.name}" allow="autoplay; microphone"></iframe>
+              </div>
+              <div class="phone-tools">
+                <button class="tool-chip" type="button" onclick="document.getElementById('liveFrame').src='${item.demoUrl}'">↻ 重新开始</button>
+                <a class="tool-chip" href="${item.demoUrl}" target="_blank" rel="noopener">独立打开</a>
+              </div>
+            </div>
+            <div style="padding-top:10px;">
+              <div style="font-family:var(--mono); font-size:11px; color:var(--red); letter-spacing:0.12em;">LIVE PLAYABLE DEMO</div>
+              <h2 style="font-size:32px; margin:8px 0 14px;">${item.name}</h2>
+              <p style="font-size:15px; color:var(--ink-soft); line-height:1.8; margin:0 0 20px;">${item.detail}</p>
+              <ul class="scope-ul">${item.highlights.map(h => `<li>${h}</li>`).join('')}</ul>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (item.isSkillSuite) {
+        modalBox.innerHTML = `
+          <button class="modal-close" type="button" onclick="closeModal()">×</button>
+          <div class="modal-pad">
+            <div class="modal-wide-pic"><img src="${imageSource(item.cover, 'detail')}" alt="${item.name}" decoding="async" fetchpriority="high" /></div>
+            <div style="font-family:var(--mono); font-size:11px; color:var(--red); letter-spacing:0.12em;">SELF-DEVELOPED SKILL SUITE</div>
+            <h2 style="font-size:30px; margin:8px 0 12px;">${item.name}</h2>
+            <p style="font-size:15px; color:var(--ink-soft); line-height:1.8; margin:0;">${item.detail}</p>
+            <div class="skill-tabs">
+              ${item.skillModules.map((m, i) => `<button class="skill-tab ${i === 0 ? 'active' : ''}" type="button" onclick="switchSkill(${i}, this)">${m.title}</button>`).join('')}
+            </div>
+            <div class="skill-box" id="skillBoxText">${item.skillModules[0].desc}</div>
+            <div class="access-bar">
+              <div style="flex:1;"><strong style="display:block; margin-bottom:4px;">${item.accessLabel}</strong><span style="font-size:13px; color:var(--ink-soft);">${item.accessNote}</span></div>
+              <button class="btn btn-black" style="padding:10px 20px; font-size:13.5px;" type="button" onclick="closeModal(); go('contact');">预约演示 →</button>
+            </div>
+          </div>
+        `;
+        window._skillMods = item.skillModules;
+        return;
+      }
+
+      const watchLinksHtml = (item.watchLinks && item.watchLinks.length) ? `
+        <div style="margin:18px 0 4px; padding:16px 18px; border-radius:14px; background:var(--surface); border:1px solid var(--line);">
+          <div style="font-size:12px; font-weight:700; color:var(--red); letter-spacing:0.08em; margin-bottom:10px;">▶ 在线免密观看全片</div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            ${item.watchLinks.map(w => `<a class="btn btn-red" style="padding:9px 16px; font-size:13px;" href="${w.url}" target="_blank" rel="noopener">▶ ${w.title} ↗</a>`).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const accessHtml = `
+        <div class="access-bar">
+          <div style="flex:1; min-width:210px;">
+            <strong style="display:block; margin-bottom:4px;">${item.accessLabel || '联系获取完整体验'}</strong>
+            <span style="font-size:13px; color:var(--ink-soft);">${item.accessNote || ''}</span>
+          </div>
+          ${item.accessUrl ? `<a class="btn btn-black" style="padding:10px 20px; font-size:13.5px;" href="${item.accessUrl}" target="_blank" rel="noopener">立即直达 ↗</a>`
+            : item.qrImg ? `<div class="qr-mini" style="border:1px solid var(--line); padding:4px;"><img src="${item.qrImg}" alt="扫码进入" style="width:100%; height:100%; object-fit:contain; border-radius:8px;" /></div>`
+            : item.accessType === 'search' ? ''
+            : `<button class="btn btn-black" style="padding:10px 20px; font-size:13.5px;" type="button" onclick="closeModal(); go('contact');">联系获取 →</button>`}
+        </div>
+      `;
+
+      const isVert = item.mediaType === 'phone' || item.mediaType === 'portrait';
+      if (isVert && item.gallery && item.gallery.length) {
+        modalBox.innerHTML = `
+          <button class="modal-close" type="button" onclick="closeModal()">×</button>
+          <div class="modal-vert">
+            <div>
+              <div class="modal-phone-pic"><img id="mImg" src="${imageSource(item.gallery[0].src, 'detail')}" alt="${item.name}" decoding="async" fetchpriority="high" /></div>
+              <div id="mCap" style="text-align:center; font-size:12.5px; color:var(--ink-mute); margin-top:8px;">${item.gallery[0].cap}</div>
+              <div class="thumbs">${renderGalleryThumbs(item.gallery)}</div>
+            </div>
+            <div style="padding-top:10px;">
+              <h2 style="font-size:30px; margin:0 0 12px;">${item.name}</h2>
+              <p style="font-size:15px; color:var(--ink-soft); line-height:1.8;">${item.detail}</p>
+              ${accessHtml}
+            </div>
+          </div>
+        `;
+      } else if (item.posterGallery && item.gallery && item.gallery.length) {
+        modalBox.innerHTML = `
+          <button class="modal-close" type="button" onclick="closeModal()">×</button>
+          <div class="modal-pad">
+            <div class="poster-stage">
+              <div class="poster-frame"><img id="mImg" src="${imageSource(item.gallery[0].src, 'detail')}" alt="${item.name}" decoding="async" fetchpriority="high" /></div>
+              <div id="mCap" style="text-align:center; font-size:13px; color:var(--ink-soft); margin-top:14px; font-weight:600;">${item.gallery[0].cap}</div>
+            </div>
+            <div class="poster-pills">
+              ${item.gallery.map((g, i) => `<button class="poster-pill ${i === 0 ? 'active' : ''}" type="button" onclick="swapImg('${g.src}', '${g.cap}', this)">${g.label || g.cap}</button>`).join('')}
+            </div>
+            <h2 style="font-size:30px; margin:0 0 12px;">${item.name}</h2>
+            <p style="font-size:15px; color:var(--ink-soft); line-height:1.8;">${item.detail}</p>
+            ${watchLinksHtml}
+            ${accessHtml}
+          </div>
+        `;
+      } else {
+        const hasGal = item.gallery && item.gallery.length;
+        modalBox.innerHTML = `
+          <button class="modal-close" type="button" onclick="closeModal()">×</button>
+          <div class="modal-pad">
+            ${hasGal ? `
+              <div class="modal-wide-pic"><img id="mImg" src="${imageSource(item.gallery[0].src, 'detail')}" alt="${item.name}" decoding="async" fetchpriority="high" /></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+                <span id="mCap" style="font-size:13px; color:var(--ink-mute);">${item.gallery[0].cap}</span>
+                <div class="thumbs" style="margin-top:0;">${renderGalleryThumbs(item.gallery)}</div>
+              </div>
+            ` : ''}
+            <h2 style="font-size:30px; margin:0 0 12px;">${item.name}</h2>
+            <p style="font-size:15px; color:var(--ink-soft); line-height:1.8;">${item.detail}</p>
+            ${watchLinksHtml}
+            ${accessHtml}
+          </div>
+        `;
+      }
+    }
+
+    function swapImg(src, cap, btn) {
+      document.getElementById('mImg').src = imageSource(src, 'detail');
+      document.getElementById('mCap').textContent = cap;
+      btn.parentElement.querySelectorAll('.thumb, .poster-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function switchSkill(i, btn) {
+      const m = (window._skillMods || [])[i];
+      if (!m) return;
+      document.getElementById('skillBoxText').textContent = m.desc;
+      btn.parentElement.querySelectorAll('.skill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+
+    /* ====== V10 三维空间蛛网 + 真实获奖作品 360° 环绕悬浮交互引擎 ====== */
+    const BUSINESS_WINDOWS = [
+      { route:'films', title:'影视与 AIGC', img:'assets/v12-visual-preview/orbit_01_films.webp' },
+      { route:'platforms', title:'自研平台', img:'assets/v12-visual-preview/orbit_02_platforms.webp' },
+      { route:'miniapps', title:'小程序', img:'assets/v12-visual-preview/orbit_03_miniapps.webp' },
+      { route:'games', title:'互动游戏', img:'assets/v12-visual-preview/orbit_04_games.webp' },
+      { route:'tools', title:'创作工具', img:'assets/v12-visual-preview/orbit_tools.svg' },
+      { route:'accounts', title:'内容账号', img:'assets/v12-visual-preview/orbit_05_accounts.webp' },
+      { route:'training', title:'培训课程', img:'assets/v12-visual-preview/orbit_06_training.webp' }
+    ].map((business,index) => ({
+      ...business, angle:0.15 + index * Math.PI * 2 / 7,
+      y:[.18,-.24,.23,-.14,.22,-.23,.14][index],
+      r:[1,1.06,.94,1.02,1.04,1.07,.95][index]
+    }));
+
+    function syncHeaderTheme() {
+      const hdr = document.querySelector('.top-header');
+      if (!hdr) return;
+      document.body.classList.toggle('route-home', currentRoute === 'home');
+      if (mobileEdition || currentRoute !== 'home') {
+        hdr.classList.remove('on-dark');
+        return;
+      }
+      const hero = document.getElementById('v10SpaceHero');
+      const threshold = hero ? (hero.offsetHeight - 76) : 640;
+      hdr.classList.toggle('on-dark', (window.scrollY || 0) < threshold);
+    }
+
+    function initV10SpaceStage() {
+      if (window._v10Stop) window._v10Stop();
+      syncHeaderTheme();
+      const stage = document.getElementById('v10SpaceHero');
+      const cBack = document.getElementById('v10CanvasBack');
+      const cFront = document.getElementById('v10CanvasFront');
+      const lBack = document.getElementById('v10CardsBack');
+      const lFront = document.getElementById('v10CardsFront');
+      if (!stage || !cBack || !cFront || !lBack || !lFront) return;
+
+      const ctxBack = cBack.getContext('2d');
+      const ctxFront = cFront.getContext('2d');
+      let W = 0, H = 0;
+      let frame = 0;
+      const controller = new AbortController();
+      const signal = controller.signal;
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      function listen(target, type, handler) { target.addEventListener(type, handler, { signal }); }
+
+      function resize() {
+        syncHeaderTheme();
+        W = stage.offsetWidth;
+        H = stage.offsetHeight;
+        if (!W || !H) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, mobileEdition ? 1.5 : 2);
+        cBack.width = Math.max(1, W * dpr); cBack.height = Math.max(1, H * dpr);
+        cFront.width = Math.max(1, W * dpr); cFront.height = Math.max(1, H * dpr);
+        ctxBack.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctxFront.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window._v10Resize = resize;
+      listen(window, 'resize', resize);
+      window._v10Stop = () => {
+        controller.abort();
+        cancelAnimationFrame(frame);
+        window._v10Resize = null;
+        window._v10Stop = null;
+      };
+
+      // Build 3D spatial spiderweb nodes & edges (TouchDesigner topology)
+      const nodes = [];
+      const N_NODES = mobileEdition ? 40 : 58;
+      for (let i = 0; i < N_NODES; i++) {
+        const ring = i % 3;
+        const a = (i / N_NODES) * Math.PI * 2 + (ring * 0.41);
+        const rad = (ring === 0 ? 1.12 : ring === 1 ? 0.84 : 1.34) * (0.9 + 0.2 * Math.sin(i * 2.7));
+        const y = ((i * 37 % 100) / 100 - 0.5) * (ring === 2 ? 0.92 : 0.68);
+        nodes.push({
+          a, rad, y,
+          label: (!mobileEdition && i % 9 === 0) ? ((i * 0.137).toFixed(3)) : ''
+        });
+      }
+      const edges = [];
+      for (let i = 0; i < N_NODES; i++) {
+        edges.push([i, (i + 1) % N_NODES]);
+        if (i % 2 === 0) edges.push([i, (i + 5) % N_NODES]);
+        if (i % 4 === 0) edges.push([i, (i + 11) % N_NODES]);
+      }
+
+      // Create one orbiting window per business.
+      const winEls = BUSINESS_WINDOWS.map(f => {
+        const el = document.createElement('div');
+        el.className = 'v10-film-win';
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', f.title);
+        el.tabIndex = 0;
+        el.innerHTML = `
+          <div class="v10-win-screen"><img src="${f.img}" alt="" decoding="async" draggable="false" /></div>
+          <div class="v10-win-foot"><span class="v10-win-title">${f.title}</span></div>
+        `;
+        listen(el, 'click', e => {
+          e.stopPropagation();
+          if (performance.now() < suppressClickUntil && e.detail !== 0) return;
+          go(f.route);
+        });
+        listen(el, 'keydown', e => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          go(f.route);
+        });
+        lFront.appendChild(el);
+        return { el, data: f, curSide: 'front' };
+      });
+
+      let rotY = -0.22;
+      let rotX = 0.08;
+      let targetRotX = 0.08;
+      let velY = 0.0024;
+      let activePointer = null;
+      let lastX = 0, lastY = 0, dragMoved = 0;
+      let suppressClickUntil = 0;
+
+      listen(stage, 'pointerdown', e => {
+        if (!e.isPrimary || e.button !== 0 || e.target.closest('button, a') || activePointer !== null) return;
+        activePointer = e.pointerId;
+        dragMoved = 0;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        velY = 0;
+      });
+      listen(window, 'pointermove', e => {
+        if (e.pointerId !== activePointer) return;
+        const rawDX = e.clientX - lastX;
+        const rawDY = e.clientY - lastY;
+        dragMoved += Math.hypot(rawDX, rawDY);
+        if (dragMoved < 7) return;
+        if (!stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId);
+        stage.classList.add('is-dragging');
+        lastX = e.clientX;
+        lastY = e.clientY;
+        rotY += rawDX * 0.0062;
+        velY = Math.max(-0.08, Math.min(0.08, rawDX * 0.0038));
+        targetRotX = Math.max(-0.26, Math.min(0.32, targetRotX + rawDY * 0.0022));
+      });
+      function endPointer(e) {
+        if (activePointer === null || (e.type !== 'blur' && e.pointerId !== activePointer)) return;
+        if (dragMoved >= 7) suppressClickUntil = performance.now() + 300;
+        activePointer = null;
+        stage.classList.remove('is-dragging');
+      }
+      listen(window, 'pointerup', endPointer);
+      listen(window, 'pointercancel', endPointer);
+      listen(window, 'blur', endPointer);
+      const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+
+      function project3D(x, y, z, rxRadius, ryRadius) {
+        // Rotate around Y then tilt around X
+        const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+        const y1 = y * cosX - z * sinX;
+        const z1 = y * sinX + z * cosX;
+        const fov = 2.65;
+        const scale = fov / (fov - z1 * 0.72);
+        return {
+          sx: W * (mobileEdition ? 0.5 : 0.58) + x * rxRadius * scale,
+          sy: H * 0.54 + y1 * ryRadius * scale,
+          z: z1,
+          scale
+        };
+      }
+
+      let previousFrame = 0;
+      function tick(now) {
+        if (!stage.isConnected) return;
+        const step = previousFrame ? Math.min((now - previousFrame) / (1000 / 60), 2) : 1;
+        previousFrame = now;
+        frame = requestAnimationFrame(tick);
+        if (!W || !H || !stage.offsetWidth) return;
+
+        const isDragging = stage.classList.contains('is-dragging');
+        const hovered = finePointer.matches && !!lFront.querySelector('.v10-film-win:hover');
+        const focused = lFront.contains(document.activeElement);
+        const paused = !isDragging && (hovered || focused || modalMask.classList.contains('open') || reducedMotion.matches || activePointer !== null);
+        if (paused) {
+          velY = 0;
+          targetRotX = rotX;
+        } else {
+          if (!isDragging) {
+            velY += ((mobileEdition ? 0.004 : 0.0018) - velY) * 0.05;
+            rotY += velY * (mobileEdition ? step : 1);
+            targetRotX += (0.08 - targetRotX) * 0.06;
+          }
+          rotX += (targetRotX - rotX) * 0.12;
+        }
+
+        ctxBack.clearRect(0, 0, W, H);
+        ctxFront.clearRect(0, 0, W, H);
+
+        const rxR = Math.min(W * (mobileEdition ? 0.36 : 0.43), 590);
+        const ryR = Math.min(H * 0.36, 310);
+
+        const pNodes = nodes.map(n => {
+          const ang = n.a + rotY;
+          const x = Math.cos(ang) * n.rad;
+          const z = Math.sin(ang) * n.rad;
+          return { ...project3D(x, n.y, z, rxR, ryR), label: n.label };
+        });
+
+        // Draw 3D spatial spiderweb lines split between back (z < 0) and front (z >= 0)
+        for (let i = 0; i < edges.length; i++) {
+          const a = pNodes[edges[i][0]];
+          const b = pNodes[edges[i][1]];
+          const midZ = (a.z + b.z) * 0.5;
+          const ctx = midZ < 0 ? ctxBack : ctxFront;
+          const alpha = midZ < 0 ? 0.085 : 0.18;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+          ctx.lineWidth = midZ < 0 ? 0.65 : 0.85;
+          ctx.beginPath();
+          ctx.moveTo(a.sx, a.sy);
+          ctx.lineTo(b.sx, b.sy);
+          ctx.stroke();
+        }
+
+        // Draw node crosshairs & micro coordinates
+        ctxBack.font = '9px "SF Mono", Menlo, monospace';
+        ctxFront.font = '9px "SF Mono", Menlo, monospace';
+        for (let i = 0; i < pNodes.length; i++) {
+          const p = pNodes[i];
+          const isBack = p.z < 0;
+          const ctx = isBack ? ctxBack : ctxFront;
+          const al = isBack ? 0.22 : 0.52;
+          ctx.fillStyle = `rgba(255, 255, 255, ${al})`;
+          ctx.fillRect(p.sx - 1.2, p.sy - 1.2, 2.4, 2.4);
+          if (p.label) {
+            ctx.fillStyle = `rgba(255, 255, 255, ${isBack ? 0.16 : 0.36})`;
+            ctx.fillText(p.label, p.sx + 6, p.sy - 4);
+          }
+        }
+
+        // Project & update the 8 orbiting real film monitor windows!
+        const cardRx = mobileEdition ? Math.min(W * 0.32, 190) : Math.min(W * 0.36, 485);
+        const cardRy = mobileEdition ? Math.min(H * 0.72, 170) : Math.min(H * 0.23, 195);
+        for (let i = 0; i < winEls.length; i++) {
+          const item = winEls[i];
+          const f = item.data;
+          const ang = f.angle + rotY;
+          const x = Math.cos(ang) * f.r;
+          const z = Math.sin(ang) * f.r;
+          const p = project3D(x, f.y, z, cardRx, cardRy);
+          const isBack = p.z < -0.05;
+          if (mobileEdition) {
+            const inset = W >= 450 ? 68 : 61;
+            p.sx = Math.max(inset, Math.min(W - inset, p.sx));
+            p.sy = Math.max(48, Math.min(H - 44, p.sy));
+          }
+
+          // Move DOM node between back layer (occluded behind creator/android!) and front layer
+          if (isBack && item.curSide !== 'back') {
+            lBack.appendChild(item.el);
+            item.el.classList.add('is-back');
+            item.el.tabIndex = -1;
+            item.curSide = 'back';
+          } else if (!isBack && item.curSide !== 'front') {
+            lFront.appendChild(item.el);
+            item.el.classList.remove('is-back');
+            item.el.tabIndex = 0;
+            item.curSide = 'front';
+          }
+
+          // Tether line connecting film window to nearest constellation node
+          const anchor = pNodes[(i * 7) % pNodes.length];
+          const tCtx = isBack ? ctxBack : ctxFront;
+          tCtx.strokeStyle = isBack ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.26)';
+          tCtx.lineWidth = 0.75;
+          tCtx.beginPath();
+          tCtx.moveTo(anchor.sx, anchor.sy);
+          tCtx.lineTo(p.sx, p.sy);
+          tCtx.stroke();
+
+          const sc = Math.max(mobileEdition ? 0.68 : 0.56, Math.min(mobileEdition ? 1.08 : 1.16, p.scale * 0.88));
+          const op = isBack ? Math.max(0.24, 0.58 + p.z * 0.3) : Math.min(1, 0.76 + p.z * 0.35);
+          item.el.style.transform = `translate3d(${(p.sx - W * 0.5).toFixed(1)}px, ${(p.sy - H * 0.5).toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+          item.el.style.opacity = op.toFixed(3);
+          item.el.style.zIndex = String(Math.round((p.z + 2) * 10));
+        }
+
+      }
+
+      frame = requestAnimationFrame(tick);
+    }
+
+    go(routeFromHash(),{updateUrl:false});
