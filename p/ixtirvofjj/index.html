@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
 <meta name="referrer" content="no-referrer" />
 
-<title>望见云 × ÆRA（橙境）｜项目介绍与年度运营专项投资方案｜试阅稿</title>
+<title>望见云 × ÆRA（橙境）｜项目介绍与专项投资收益方案｜修订试阅稿</title>
 <style>
   :root {
     --bg: #FAF7F2;
@@ -599,54 +599,42 @@
     .calc-panel, .print-bar { display: none !important; }
   }
 
-  .scenario-note { color: var(--muted); font-size: 14px; }
-  .section a { color: var(--brand); overflow-wrap: anywhere; }
-
-  .calc-panel { scroll-margin-top: 20px; }
-  .calc-panel .c-btn { min-height: 40px; }
-  .calc-panel :is(button, input, summary):focus-visible,
-  .calc-link:focus-visible { outline: 2px solid #f8c4a6; outline-offset: 3px; }
-  .calc-panel label { display: block; color: #f7f0ed; margin-bottom: 6px; }
-  .calc-panel input {
-    width: 100%; min-width: 0; min-height: 42px; box-sizing: border-box;
-    color: #fff; background: #171c24; border: 1px solid #77818e;
-    border-radius: 6px; padding: 7px 10px; font: inherit; font-variant-numeric: tabular-nums;
+  .calc-panel label { display:block; color:#fcf6f0; margin-bottom:6px }
+  .calc-panel input { width:100%; min-width:0; min-height:42px; box-sizing:border-box; padding:7px 10px; background:#131820; color:#fff; border:1px solid #848c97; border-radius:6px; font:inherit }
+  .calc-panel input:focus-visible { outline:2px solid #ffc89f; outline-offset:3px }
+  .calc-panel input[aria-invalid="true"] { border-color:#ffc89f }
+  .calc-panel [hidden] { display:none!important }
+  .calc-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:0 0 15px; gap:12px }
+  .calc-formula { background:#fff7ec; color:#241b15; border-radius:8px; padding:12px 16px; margin-top:13px }
+  .calc-formula p { color:#241b15; margin:7px 0; line-height:1.55; overflow-wrap:anywhere }
+  .calc-formula strong { display:block }
+  .calc-formula strong { color:#743115 }
+  .calc-help { color:#e3e8ef; font-size:14px; margin:0 0 13px }
+  .part-note { color:var(--muted); font-size:14px }
+  .print-example {display:none}
+  @media (max-width:480px) {
+    .calc-panel {padding:17px 13px}
+    .calc-fields,.calc-results {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .calc-fields .ctrl-box,.calc-results .res-item {padding:8px; min-width:0; overflow-wrap:anywhere}
+    .calc-results .rv {font-size:17px}
   }
-  .calc-panel input[aria-invalid="true"] { border-color: #ffc0a2; }
-  .calc-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .calc-settings { margin-bottom: 18px; border-block: 1px solid #555d68; padding-block: 10px; }
-  .calc-settings summary { cursor: pointer; padding: 4px 0; }
-  .calc-setting-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 12px; }
-  .calc-trace { margin: 16px 0 10px; padding: 4px 16px; background: #fff7ec; color: #241b15; border: 1px solid #e2d0be; border-radius: 8px; }
-  .calc-trace p { padding: 10px 0; margin: 0; color: #241b15; border-bottom: 1px solid #e2d0be; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-  .calc-trace strong { color: #743115; display: block; margin-bottom: 3px; }
-  .calc-trace span { color: #241b15; }
-  .calc-trace p:last-child { border-bottom: none; }
-  .calc-panel [hidden] { display: none !important; }
-  .calc-link { display: inline-block; color: #fff; margin-top: 14px; text-underline-offset: 4px; }
-  @media (max-width: 480px) {
-    .calc-panel { padding: 18px 14px; }
-    .calc-panel .calc-results { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .calc-panel .res-item { padding: 9px; min-width: 0; overflow-wrap: anywhere; }
-    .calc-panel .res-item .rv { font-size: 16px; }
-  }
-  .calc-panel .scenario-note { color: #DCE1E7; margin-bottom: 0; }
+  @media print { .section {break-inside:auto} .print-example {display:block} }
 </style>
 </head>
 <body>
 <div class="page">
 
   <div class="print-bar">
-    <span>定向洽谈试阅稿 · 金额、销量及分配比例均为测算示例</span>
+    <span>专项合作试阅稿 · 金额与收益比例为结算演示</span>
     <button class="print-btn" onclick="window.print()">导出 / 另存为 PDF</button>
   </div>
 
-
+  <!-- HERO -->
   <header class="hero">
-    <div class="eyebrow">云南飞得很文化传媒有限公司 · 年度运营专项投资方案 · 试阅稿</div>
-    <h1>望见云 × ÆRA（橙境）<br/>项目介绍与年度运营专项投资方案</h1>
+    <div class="eyebrow">云南飞得很文化传媒有限公司 · 专项合作试阅稿</div>
+    <h1>望见云 × ÆRA（橙境）<br/>项目介绍与专项投资收益方案</h1>
     <p class="sub">
-      依托已上线运营的「望见云」展示共创平台与自主研发的「ÆRA（橙境）」AI 影视无限画布与可视化智能自动剪辑平台，拟开展年度运营专项合作。资金重点用于模型算力与市场推广，并配置云服务和项目执行支出。专项独立建账，本金结算与收益分配依据实际经营回款、资金留存及双方协议执行。
+      望见云连接创作者，橙境提供 AI 影视制作与剪辑工具。本期资金主要用于算力和市场推广。
     </p>
     <div class="hero-pills">
       <div class="hero-pill">
@@ -655,54 +643,51 @@
       </div>
       <div class="hero-pill">
         <div class="k">专项资金配置结构</div>
-        <div class="v">算力与市场推广合计占示例预算 70%</div>
+        <div class="v">70% 算力资源储备 + 30% 定向市场推广</div>
       </div>
       <div class="hero-pill">
-        <div class="k">本金回流与阶梯分红</div>
-        <div class="v">专项现金独立核算 · 按约结算本金与收益</div>
+        <div class="k">本金与收益结算</div>
+        <div class="v">根据经营回款及协议结算</div>
       </div>
     </div>
-    <a class="calc-link" href="#investment-calculator">查看投资回报测算</a>
   </header>
 
   <!-- EXECUTIVE SUMMARY -->
   <section class="summary-card">
-    <h2>投资概要：产品基础与专项合作结构</h2>
+    <h2>投资概要</h2>
     <ul class="summary-list">
-      <li><strong>前期重资产研发已由团队自有资金完成：</strong>「望见云」微信小程序已正式上线并启动近 200 人规模的瓦猫 AI 创作赛事；「ÆRA（橙境）」无限画布与可视化智能自动剪辑平台（兼备 48 项多轨精剪能力）已完成核心引擎开发及工信部网站备案（<code>aereai.cn</code>，滇ICP备2026019176号-2）。本轮小额融资无需承担前期软件研发沉没成本，直接投向商业化运营放大环节。</li>
-      <li><strong>专项资金用途与财务边界：</strong>以算力采购和市场推广为主要投向，配套云服务和增量人力。按同一合作周期建立专项台账，单独归集订单收入、实际支出及可用资金。</li>
-      <li><strong>本金结算与收益分配：</strong>预留履约及必要周转资金后，按照协议约定办理本金结算。根据专项可分配利润及实际可用现金确定收益分配。出资规模、分配方式及回款不足时的处理，以双方书面约定为准。</li>
+      <li><strong>现有基础。</strong>望见云小程序已上线，瓦猫 AI 创作赛事招募近 200 人。橙境已有可演示的无限画布及剪辑工作台，网站已备案。</li>
+      <li><strong>专项资金用途。</strong>本期拟支付模型算力、推广和相关运维费用。每笔订单、到账和支出单独记账。</li>
+      <li><strong>本金与收益结算。</strong>先留足退款、交付和待付费用，再按协议返还本金。收益看实际赚了多少，以及账上还剩多少钱。</li>
     </ul>
   </section>
+
 
   <section class="section">
     <div class="sec-head">
       <span class="sec-num">PART 01</span>
       <h2 class="sec-title">项目概况：产品体系、内容能力与业务进展</h2>
     </div>
-    <p class="sec-lead">面向 AI 影视与商业内容生产痛点，构建「前端赛事与培训获客 + 后端可视化智能自动剪辑制片变现」的双平台架构。</p>
+    <p class="sec-lead">望见云通过赛事和培训触达创作者，橙境提供从分镜、生成到成片的工具，并通过会员和机构服务取得收入。</p>
 
-    <p>
-      当前生成式 AI 视频需求快速增长，但商业落地普遍面临两大瓶颈：其一，广大个体创作者与中小企业仅停留在“单次图像或短镜头抽卡”，缺乏产出完整商用成片的方法；其二，现有工具在剧本拆解、多模型生成与后期成片剪辑之间严重割裂，缺乏可视化的全链路资产统筹与智能自动成片能力。<strong>云南飞得很文化传媒有限公司</strong>结合近二十年影视工业化经验，已完成两大核心载体布局：
-    </p>
 
     <div class="dual-grid">
       <div class="box highlight-forest">
         <span class="tag tag-forest">前端获客与商单入口 · 已正式上线运营</span>
         <h3 style="margin-top:4px;">望见云（内容展示、主题赛事与实战孵化平台）</h3>
         <ul class="bullet">
-          <li><strong>主题赛事精准获客：</strong>首场「瓦猫 AI 视频与设计大赛」已上线招募近 200 名参赛者，预计产出 100+ 件原创作品，高频带动平台创作与算力消耗。</li>
-          <li><strong>标准化编剧内容库：</strong>平台「灵感场」内置专业编剧团队研发的 40 个完整故事种子与商业创作范例，显著降低创作者启动门槛。</li>
-          <li><strong>实战培训持续转化：</strong>配套「699 元 4 天线下实战班」及「OPC 创业孵化课程」，定向培养零基础学员产出商用成品，结业后无缝转化为软件平台付费用户。</li>
+          <li><strong>主题赛事。</strong>瓦猫 AI 视频与设计大赛已招募近 200 名参赛者，预计形成 100 余件原创作品。</li>
+          <li><strong>创作资源。</strong>「灵感场」有 40 个故事种子及商业创作范例。</li>
+          <li><strong>实战课程。</strong>配套 699 元四天线下实战班和 OPC 孵化课程，学员在课程中体验工具，后续可自选会员。</li>
         </ul>
       </div>
       <div class="box highlight-brand">
         <span class="tag tag-brand">后端生产与变现中枢 · 核心已成型并备案</span>
         <h3 style="margin-top:4px;">ÆRA（橙境）—— AI 影视无限画布与可视化智能自动剪辑平台</h3>
         <ul class="bullet">
-          <li><strong>一体化无限节点画布：</strong>秉持「让想象　有地方发生」的产品理念，在同一可视化画布内贯通剧本导入、提示词编排、角色/场景资产管理与多模态生成（官网 <code>aereai.cn</code>，已备案 滇ICP备2026019176号-2）。</li>
-          <li><strong><code>@图N</code> 资产一致性与导演审片：</strong>支持行内缩略图稳定绑定角色与场景资产，内置影视级 <code>过了 / 保留 / 没过</code> 三态场记标注与版本批注。</li>
-          <li><strong>可视化 · 智能 · 自动剪辑（兼备多轨精剪）：</strong>核心主打<strong>「可视化编排、智能化匹配、自动化成片剪辑」</strong>三大卖点，将画布生成的分镜与音频智能串联、自动组装成片；同时内置 48 项全屏多轨精剪功能（原生支持 16:9 横屏影视与 9:16 竖屏短剧双布局及 LUT 调色），构建差异化高阶会员收费壁垒。</li>
+          <li><strong>无限画布。</strong>在一张画布上导入剧本、管理角色场景、编排分镜和调用模型。官网 <code>aereai.cn</code>，备案号滇ICP备2026019176号-2。</li>
+          <li><strong>资产引用与审片。</strong>用 <code>@图N</code> 引用角色、场景等参考素材，支持场记录入和版本批注。</li>
+          <li><strong>可视化智能自动剪辑。</strong>分镜和音频可自动组接，另提供 48 项多轨精剪能力，支持横竖屏剪辑和 LUT 调色。</li>
         </ul>
       </div>
     </div>
@@ -710,19 +695,19 @@
     <h3>产品实机界面一：「望见云」已上线小程序端（支持微信扫码核验）</h3>
     <div class="phone-showcase">
       <div class="phone-card">
-        <img src="assets/img1.webp" alt="望见云发现页·瓦猫AI视频设计大赛" width="591" height="1280" loading="lazy" decoding="async">
+        <img src="assets-v2/img1.webp" alt="望见云发现页·瓦猫AI视频设计大赛" / width="591" height="1280" loading="lazy" decoding="async">
         <div class="cap">① 发现页：瓦猫 AI 大赛实时招募</div>
       </div>
       <div class="phone-card">
-        <img src="assets/img2.webp" alt="望见云灵感场·40个故事种子" width="591" height="1280" loading="lazy" decoding="async">
+        <img src="assets-v2/img2.webp" alt="望见云灵感场·40个故事种子" / width="591" height="1280" loading="lazy" decoding="async">
         <div class="cap">② 灵感场：40 个完整故事种子与案例</div>
       </div>
       <div class="phone-card">
-        <img src="assets/img3.webp" alt="望见云合作与入驻通道" width="591" height="1280" loading="lazy" decoding="async">
+        <img src="assets-v2/img3.webp" alt="望见云合作与入驻通道" / width="591" height="1280" loading="lazy" decoding="async">
         <div class="cap">③ 合作与入驻：承接品牌与高校共建</div>
       </div>
       <div class="qr-card">
-        <img src="assets/img4-qr.webp" alt="望见云微信小程序码" width="264" height="264" loading="lazy" decoding="async">
+        <img src="assets-v2/img4-qr.webp" alt="望见云微信小程序码" / width="264" height="264" loading="lazy" decoding="async">
         <div class="qr-title">微信扫码体验线上产品</div>
         <div class="qr-sub">「望见云」小程序已正式发布运营，扫码即可查看实时活动与创作体系</div>
       </div>
@@ -731,329 +716,182 @@
     <h3 style="margin-top:28px;">产品实机界面二：「ÆRA（橙境）」无限画布与可视化智能自动剪辑工作台（aereai.cn）</h3>
     <div class="desktop-showcase">
       <div class="screen-card">
-        <img src="assets/img5.webp" alt="ÆRA（橙境）无限节点画布全景工作流" width="1200" height="750" loading="lazy" decoding="async">
-        <div class="cap">▲ 无限节点可视化画布：实现从《分场剧本大纲》到场景、角色、音频资产与成片导出的全链路可视化编排，后端已打通火山方舟 Seedream/Seedance、可灵 4.0、通义万相 Wan 3.0、MiniMax 等主流商用模型接口。</div>
+        <img src="assets-v2/img5.webp" alt="ÆRA（橙境）无限节点画布全景工作流" / width="1200" height="750" loading="lazy" decoding="async">
+        <div class="cap">无限画布。统一编排剧本、分镜与素材，支持多模型接入。</div>
       </div>
       <div class="desktop-row-2">
         <div class="screen-card">
-          <img src="assets/img6.webp" alt="ÆRA（橙境）多模态@图N引用与节点控制" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="cap">▲ 多模态智能资产绑定：提示词内直接引用 <code>@图片1</code> <code>@音频1</code> 实体资产锁定角色一致性，支持视频超分、片段重拍、续写与精确截帧。</div>
+          <img src="assets-v2/img6.webp" alt="ÆRA（橙境）多模态@图N引用与节点控制" / width="1200" height="750" loading="lazy" decoding="async">
+          <div class="cap">参考素材管理。支持图片、音频引用，以及超分、重拍、续写与截帧。</div>
         </div>
         <div class="screen-card">
-          <img src="assets/img7.webp" alt="ÆRA（橙境）可视化智能自动剪辑与多轨精剪工作台" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="cap">▲ 高阶会员核心卖点：主打「可视化、智能化、自动化」成片剪辑，支持画布镜头智能衔接自动成片，并可无缝切入内置 48 项多轨精剪台（支持横竖屏短剧切换、SRT 字幕、LUT 调色与成片回写），形成显著的软件溢价能力。</div>
+          <img src="assets-v2/img7.webp" alt="ÆRA（橙境）可视化智能自动剪辑与多轨精剪工作台" / width="1200" height="750" loading="lazy" decoding="async">
+          <div class="cap">剪辑工作台。支持多轨精剪、横竖屏切换、SRT 字幕、调色与成片回写。</div>
         </div>
       </div>
     </div>
 
     <h3 style="margin-top:24px;">核心团队背景与已验证业务基础</h3>
     <ul class="bullet">
-      <li><strong>近二十年资深影视主创团队：</strong>母公司主创班底深耕政企宣传片、微电影与商业短片制作，代表作包括《放生》（金鸡手机电影计划最佳实验影片荣誉）、《杀局》（全国电视金麒麟奖最佳影片/最佳摄影）、《大山小事》（公安部微电影大赛一等奖）、《针途》（云南省公安厅三微大赛一等奖）等，具备成熟的审美标准与政企品牌客户基础。</li>
-      <li><strong>全栈自研产品工程能力：</strong>ÆRA（橙境）无限画布与可视化智能自动剪辑引擎（含 WebGL/FFmpeg 多轨渲染管线）由核心技术合伙人自主研发完成（通过 173 项服务端单元测试），研发迭代自主可控。</li>
-      <li><strong>高校渠道与商业化样板就绪：</strong>目前已与 <strong>3–5 所本地高校</strong>达成合作推进意向（辐射相关专业学生基数 3–5 万人），并已跑通零基础创作者经 100 天孵化实训后独立承接 <strong>10 万元级商业订单</strong>的标杆案例。</li>
+      <li><strong>影视团队。</strong>近二十年从业经验，覆盖政企宣传片、微电影与商业短片。</li>
+      <li><strong>代表作品。</strong>《放生》获金鸡手机电影计划最佳实验影片荣誉，《杀局》获全国电视金麒麟奖最佳影片及最佳摄影。</li>
+      <li><strong>行业荣誉。</strong>《大山小事》获公安部微电影大赛一等奖，《针途》获云南省公安厅三微大赛一等奖。</li>
+      <li><strong>研发能力。</strong>核心技术团队自研画布与剪辑引擎，支持 WebGL 和 FFmpeg 渲染。项目资料记录了 173 项通过的服务端单元测试。</li>
+      <li><strong>高校渠道。</strong>已对接 <strong>3–5 所本地高校</strong>并有推进意向，相关专业学生规模约 3–5 万人。</li>
+      <li><strong>实训案例。</strong>原项目资料记载，零基础创作者经 100 天实训后独立承接了 <strong>10 万元级商业订单</strong>。</li>
     </ul>
-    <p class="scenario-note">高校合作以对接及推进意向呈现，相关学生规模用于说明渠道覆盖。项目案例及赛事规模按项目记录核对，收入测算另按实际订单和回款确认。</p>
   </section>
 
-  <section class="section">
-    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">年度资金用途与预算</h2></div>
-    <p class="sec-lead">以下以 100 万元演示年度预算。模型算力和市场推广合计占 70%。算力随实际用量采购，推广按渠道转化结果分阶段拨付。人员支出按本项目新增工作量与交付核定。</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th scope="col">用途</th><th scope="col">示例预算</th><th scope="col">核算依据</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">模型算力</th><td><strong>42 万元</strong></td><td>用于会员履约、算力加购与机构项目的模型调用，并预留开发测试、体验及必要重做的用量。按订单进度和实耗分批采购。</td></tr>
-          <tr><th scope="row">市场推广</th><td><strong>28 万元</strong></td><td>线上投流 13 万元，线下讲座、体验场与机构拓展 10 万元，推广素材和渠道转化跟踪 5 万元。按试用、付费和实际回款复盘投放。</td></tr>
-          <tr><th scope="row">增量项目人力</th><td>15 万元</td><td>用于专项技术支持、运营与客户服务等新增工作，按岗位、工时和交付结算。飞得很既有团队投入单独列示，活动执行费用在对应活动预算中归集。</td></tr>
-          <tr><th scope="row">云服务</th><td>8 万元</td><td>用于存储、带宽、渲染和平台运行，按云服务账单与项目归属核对。</td></tr>
-          <tr><th scope="row">财税与项目管理</th><td>2 万元</td><td>用于专项对账、合同审阅及必要管理支出。</td></tr>
-          <tr><th scope="row">项目预备费</th><td>5 万元</td><td>用于经确认的预算偏差，按实际发生记账。</td></tr>
-          <tr class="tr-strong"><th scope="row">年度支出示例</th><td><strong>100 万元</strong></td><td>以逐月预算和已确认报价重新汇总。</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="box highlight-brand">
-      <h3>100 万元年度预算测算依据</h3>
-      <p><strong>42 万元算力</strong>依据会员、加购与机构订单的示例用量测算，预计调用成本 39.74 万元，另预留测试与使用波动 2.26 万元。<strong>28 万元推广</strong>由线上投流 13 万元、线下活动与机构拓展 10 万元、推广制作与渠道跟踪 5 万元组成。<strong>其余 30 万元</strong>用于增量项目人力 15 万元、云服务 8 万元、财税与项目管理 2 万元及预备费 5 万元。</p>
-    </div>
-    <p><strong>募集规模测算依据。</strong>结合项目可动用资金、订单回款计划和各月支出，编制 12 个月现金流预算。以月末资金余额相对最低周转需求的最大缺口，测算募集规模及分批拨付安排。</p>
-    <p class="scenario-note">融资额演算：若年支出为 100 万元，月度现金流显示回款前累计缺口峰值为 80 万元，另需保留 20 万元最低周转资金，拟募额才为 100 万元。提前到账或已有可用资金时，按实际缺口重算。下文计算器的 100 万元是出资情景示例。</p>
-  </section>
 
   <section class="section">
-    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">经营收入与成本测算</h2></div>
-    <h3>商业模式与主要收入渠道</h3>
-    <div class="rev-grid">
-      <div class="rev-card">
-        <div>
-          <span class="tag tag-gold">变现渠道一 · 软件溢价订阅</span>
-          <h4>ÆRA（橙境）会员订阅与增量算力包</h4>
-          <p style="font-size:14px;">
-            采用「会员月卡 + 按量加购」模式：标准会员（¥39–59/月）覆盖基础创作；主力利润源自<strong>导演/漫剧高阶会员（¥128–198/月，独享可视化智能自动剪辑、多轨精剪与跨项目角色库）</strong>及超额算力加购包。
-          </p>
-        </div>
-        <div class="profit-pill">
-          盈利逻辑：依托可视化画布与智能自动剪辑形成软件附加值，<strong>终端价格按会员权益及实际用量测算，软件和算力分别核算</strong>。
-        </div>
-      </div>
-
-      <div class="rev-card">
-        <div>
-          <span class="tag tag-gold">变现渠道二 · B 端集采核销</span>
-          <h4>品牌与校企「共创赛事算力包」</h4>
-          <p style="font-size:14px;">
-            合作商家或高校在望见云发起主题内容共创活动，以「A/B/C 分级算力扶持额度」替代传统单一现金大奖，由活动预算直接向专项池集中采购参赛算力包并发放予创作者。
-          </p>
-        </div>
-        <div class="profit-pill">
-          盈利逻辑：<strong>B 端整包预付采购、批量核销库存</strong>，活动规模、采购额度及到账节点以项目合同约定为准。
-        </div>
-      </div>
-
-      <div class="rev-card">
-        <div>
-          <span class="tag tag-gold">变现渠道三 · 培训联动转化</span>
-          <h4>线下实战课程「配套会员权益」</h4>
-          <p style="font-size:14px;">
-            望见云常态化开展的「699 元 4 天线下实战班」及进阶孵化营，将 ÆRA（橙境）会员与算力额度纳入课程实操及结业标准配置，推动结业学员在日常商业接单中持续复购续费。
-          </p>
-        </div>
-        <div class="profit-pill">
-          盈利逻辑：自有培训体系持续输送高粘性付费用户，<strong>可作为产品体验和复购渠道，按实际会员转化及使用量复盘</strong>。
-        </div>
-      </div>
-    </div>
-
-
-    <p class="sec-lead">下表以年度经营收入 120 万元为基准情景，列示各收入渠道的价格和销量假设。实际确认以订单、履约及退款记录为依据，回款另按到账进度核对。</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th scope="col">收入来源</th><th scope="col">示例均价</th><th scope="col">示例年销量</th><th scope="col">对应收入</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">标准会员</th><td>56 元／会员月</td><td>4,500 个会员月</td><td>25.2 万元</td></tr>
-          <tr><th scope="row">高阶会员</th><td>168 元／会员月</td><td>2,000 个会员月</td><td>33.6 万元</td></tr>
-          <tr><th scope="row">算力加购</th><td>120 元／单</td><td>600 单</td><td>7.2 万元</td></tr>
-          <tr><th scope="row">机构与赛事采购</th><td>9 万元／项目</td><td>6 个项目</td><td>54 万元</td></tr>
-          <tr class="tr-strong"><th scope="row">合计</th><td>—</td><td>6,500 个会员月，另计加购及机构项目</td><td><strong>120 万元</strong></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="scenario-note">一人连续付费三个月记为三个会员月。机构采购在示例中占收入 45%，实际方案需逐笔区分已签、在谈和待开发。课程费用只有按约定归属专项、并有对应合同和履约记录时才进入专项收入。</p>
+    <div class="sec-head"><span class="sec-num">PART 02</span><h2 class="sec-title">资金用途与算力依据</h2></div>
+    <p class="sec-lead">本期暂按算力 70%、推广及相关云服务 30%安排。首笔款根据产品用量和推广计划确定，之后随实际订单和消耗分批补充。</p>
     <div class="dual-grid">
-      <div class="box highlight-forest">
-        <h3>标准会员单位成本测算</h3>
-        <p>假设一份会员使用 10 张 Seedream 5.0 Lite 图片、4 条 Seedance 2.0 视频。按公开刊例，图片约 2.20 元，视频约 19.88 元，模型支出合计 <strong>22.08 元</strong>。视频按 5 秒、720p、16:9、无视频输入估算。</p>
-      </div>
-      <div class="box highlight-brand">
-        <h3>单位收入与费用构成</h3>
-        <p>56 元扣掉模型费后剩约 <strong>33.92 元</strong>，还要承担支付、退款、存储、渲染及获客等成本。会员权益和扣分以模型规格组合计价，并用实际用量校订。</p>
-      </div>
+      <div class="box highlight-brand"><h3>商用模型算力</h3><p>用于会员、加购及机构服务的模型调用。对照供应商报价、账户余额与实际用量归集成本。</p></div>
+      <div class="box highlight-forest"><h3>市场推广与云服务</h3><p>用于高校及创作者活动、首单体验、有效推荐奖励，以及存储、带宽、渲染等支出。投放按实际付费转化分阶段安排。</p></div>
     </div>
-    <p><strong>42 万元算力预算的测算口径。</strong>按上表的销量示例，标准会员 4,500 个会员月 × 22.08 元，高阶会员 2,000 个会员月 × 65 元，加购 600 单 × 60 元，机构采购 6 个项目 × 2.2 万元，合计约 39.74 万元。另预留约 2.26 万元用于测试、体验及重做。其中高阶会员、加购和机构项目的单位算力均为预算假设，实际采购按套餐规格和订单需求执行。</p>
-    <p class="scenario-note">采购价格参照 <a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh">火山方舟模型定价</a>。带视频参考、更高分辨率或不同模型需单独估算。</p>
+    <h3>预算编制与资金拨付</h3>
+    <p>算力预算以火山方舟公开报价为基准，按会员、加购和赛事各自承诺的用量测算。赛事项目同时核对参与团队数、配额和采购计划。首期按确认的用量和推广计划拨付，后续采购随订单和实际用量安排。供应商折扣以报价及合同为准。</p>
   </section>
 
   <section class="section">
-    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">出资结构与收益分配</h2></div>
-    <p class="sec-lead">拟按同一期年度专项建一套账。约定纳入的会员、加购和机构订单进入同一专项台账，项目收入、实际成本、未完成交付和可动用现金分别核对。</p>
+    <div class="sec-head"><span class="sec-num">PART 03</span><h2 class="sec-title">商业模式与创作者推荐</h2></div>
+    <div class="rev-grid">
+      <div class="rev-card"><span class="tag tag-gold">个人创作者</span><h4>会员订阅与算力加购</h4><p>通过标准会员、高阶创作会员和按需加购提供生成、画布与剪辑服务。以实际付费和续费核对收入。</p></div>
+      <div class="rev-card"><span class="tag tag-gold">高校与品牌</span><h4>赛事与机构采购</h4><p>高校或品牌按项目购买创作额度、账号或工具服务。交付范围与回款节点以订单约定为准。</p></div>
+      <div class="rev-card"><span class="tag tag-gold">线下实训</span><h4>体验与付费转化</h4><p>通过望见云实战班和主题活动完成作品，引导学员体验橙境、开通会员或加购算力。课程收入与会员订单分别对账。</p></div>
+    </div>
+    <h3>创作者推荐与首单转化</h3>
+    <ol class="bullet">
+      <li><strong>首批创作者完成作品。</strong>从瓦猫赛事、实战班和创作者社群招募，提供包含作品、同款工作流与专属邀请链接的分享卡。</li>
+      <li><strong>新用户体验并完成首单。</strong>新用户通过专属链接体验，首次实付订单过退款期后，向直接推荐人发放现金奖励。新用户也可以独立分享自己的链接。</li>
+      <li><strong>按实际成交核对推广费用。</strong>无需买会员或缴费即可参与推荐。只按本人直接带来的有效首单计奖。跟踪有效体验、实付首单、退款和次月续费，依据实际获客成本决定是否扩大。</li>
+    </ol>
+    <p class="part-note">首单奖励及体验补贴列入专项市场推广费用。公司根据实际支付、退款及复购记录核对获客成本，并据此决定后续投放及奖励预算。</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><span class="sec-num">PART 04</span><h2 class="sec-title">经营回款与收益结算</h2></div>
+    <p class="sec-lead">每次对账看三件事：本期收了多少钱，本期赚了多少钱，账上还有多少钱可以还本或分收益。</p>
     <div class="steps-3">
-      <div class="step-box"><strong>专项现金核算</strong>核对经营到账、退款、税费及应付款，预留履约和下一阶段必要周转资金。</div>
-      <div class="step-box"><strong>本金结算</strong>依据协议约定与可动用现金办理返还，列示已返本金和未返余额。</div>
-      <div class="step-box"><strong>收益分配</strong>依据本期可分配利润和返本后可用现金确定派发金额，按协议约定的比例分配。</div>
+      <div class="step-box"><strong>实际回款</strong>会员、加购和机构订单已经到账多少钱。</div>
+      <div class="step-box"><strong>项目利润</strong>本期经营收入扣除归属本期的成本和费用后，实际赚了多少钱。</div>
+      <div class="step-box"><strong>本次能付多少</strong>从专项账上余额扣除必须留下的钱，先按约定返还本金，再根据利润与剩余现金分收益。</div>
     </div>
 
-    <h3>出资结构与分配比例示例</h3>
-    <p>假设本期实收外部资金 <strong>100 万元</strong>，其中一位投资人投入 <strong>20 万元</strong>，占该期外部出资的 20%。若外部投资人合计分享本期可分配利润的 <strong>30%</strong>，并按实缴比例拆分，该投资人对应利润的 <strong>6%</strong>。若只有一位投资人或公司也参与出资，须在本期协议里重新明确分配基数。</p>
-    <section class="calc-panel" id="investment-calculator" aria-labelledby="calc-title">
-      <div class="calc-head"><h4 id="calc-title">专项投资回报测算</h4></div>
-      <form id="calc-form" novalidate>
-        <div class="calc-controls">
-          <div class="ctrl-box">
-            <label for="investor-funding">单笔出资金额（万元）</label>
-            <input id="investor-funding" type="number" inputmode="decimal" min="0.01" max="100" step="0.01" value="20" required>
-            <div class="calc-presets" role="group" aria-label="常用出资金额">
-              <button type="button" class="c-btn" data-funding="5" aria-pressed="false">5 万</button>
-              <button type="button" class="c-btn" data-funding="8" aria-pressed="false">8 万</button>
-              <button type="button" class="c-btn" data-funding="10" aria-pressed="false">10 万</button>
-              <button type="button" class="c-btn" data-funding="15" aria-pressed="false">15 万</button>
-              <button type="button" class="c-btn active" data-funding="20" aria-pressed="true">20 万</button>
-            </div>
-          </div>
-          <div class="ctrl-box">
-            <label for="cash-receipts">结算日累计经营回款（万元）</label>
-            <input id="cash-receipts" type="number" inputmode="decimal" min="0" step="0.01" value="160" required>
-            <div class="calc-presets" role="group" aria-label="选择回款情景">
-              <button type="button" class="c-btn" data-receipts="80" aria-pressed="false">80 万 · 回款承压</button>
-              <button type="button" class="c-btn" data-receipts="120" aria-pressed="false">120 万 · 基准情景</button>
-              <button type="button" class="c-btn active" data-receipts="160" aria-pressed="true">160 万 · 回款改善</button>
-            </div>
-          </div>
+    <div class="calc-panel" aria-labelledby="return-example">
+      <div class="calc-head"><h4 id="return-example">专项投资回报测算</h4></div>
+      <p class="calc-help">这笔演算可以改数字。「账上余额」填写付款前项目实际还有多少钱，已支付的费用已反映在余额里。</p>
+      <form id="review-calc" novalidate>
+        <div class="calc-fields">
+          <div class="ctrl-box"><label for="unreturned">还有多少本金未返还（万元）</label><input type="number" inputmode="decimal" step="0.01" min="0" id="unreturned" value="5" required></div>
+          <div class="ctrl-box"><label for="available">项目账上余额（万元）</label><input type="number" inputmode="decimal" step="0.01" min="0" id="available" value="8.5" required></div>
+          <div class="ctrl-box"><label for="reserve">必须留下的钱（万元）</label><input type="number" inputmode="decimal" step="0.01" min="0" id="reserve" value="2" required></div>
+          <div class="ctrl-box"><label for="profit">本期项目利润（万元）</label><input type="number" inputmode="decimal" step="0.01" id="profit" value="3.5" required></div>
+          <div class="ctrl-box"><label for="share">约定分成比例（%）</label><input type="number" inputmode="decimal" step="0.01" min="0" max="100" id="share" value="20" required></div>
         </div>
-        <details class="calc-settings">
-          <summary id="calc-assumptions">本期外部出资 100 万 · 专项支出 100 万 · 现金留存 20 万 · 投资人合计分成 30%</summary>
-          <div class="calc-setting-grid">
-            <div><label for="total-funding">本期外部出资合计（万元）</label><input id="total-funding" type="number" inputmode="decimal" min="0.01" step="0.01" value="100" required></div>
-            <div><label for="operating-cost">截至结算日的专项支出（万元）</label><input id="operating-cost" type="number" inputmode="decimal" min="0" step="0.01" value="100" required></div>
-            <div><label for="retained-cash">期末运营及履约预留（万元）</label><input id="retained-cash" type="number" inputmode="decimal" min="0" step="0.01" value="20" required></div>
-            <div><label for="profit-share">投资人合计收益分配比例（%）</label><input id="profit-share" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="30" required></div>
-          </div>
-        </details>
       </form>
-      <p class="scenario-note" id="calc-error" role="status" hidden></p>
-      <div id="calc-output">
+      <p id="calc-error" class="calc-help" role="status" hidden>请检查输入。收益分配比例须为 0% 至 100%，金额最多保留两位小数。</p>
+      <div id="calc-answer">
         <div class="calc-results" aria-live="polite">
-          <div class="res-item"><div class="rk">本次预计结算金额</div><div class="rv" id="received">23.6 万元</div></div>
-          <div class="res-item"><div class="rk">其中返还本金</div><div class="rv" id="returned">20 万元</div></div>
-          <div class="res-item"><div class="rk">其中派发收益</div><div class="rv" id="distribution">3.6 万元</div></div>
-          <div class="res-item"><div class="rk">尚未返还本金</div><div class="rv" id="outstanding">0 万元</div></div>
+          <div class="res-item"><div class="rk">投资人本次收到</div><div class="rv" id="result-total">5.7 万元</div></div>
+          <div class="res-item"><div class="rk">本次返还本金</div><div class="rv" id="result-principal">5 万元</div></div>
+          <div class="res-item"><div class="rk">本次分到的收益</div><div class="rv" id="result-profit">0.7 万元</div></div>
+          <div class="res-item"><div class="rk">尚未返还本金</div><div class="rv" id="result-unreturned">0 万元</div></div>
         </div>
-        <div class="calc-trace" aria-label="计算过程">
-          <p><strong>出资占比与收益权重　</strong><span id="calc-fraction">20 ÷ 100 = 20% 的外部出资。按 30% 分成，其对应收益权重为本期可分配利润的 6%。</span></p>
-          <p><strong>可用于结算的现金　</strong><span id="calc-cash">100 万出资 + 160 万实收 − 100 万支出 − 20 万留存 = 140 万元可用于结算。</span></p>
-          <p><strong>当期可派收益　</strong><span id="calc-profit">示例利润 60 万 × 30% = 全体投资人 18 万。返本后还有 40 万可用，当期可派 18 万元。该投资人按 20% 的出资占比获派 3.6 万元。</span></p>
+        <div class="calc-formula">
+          <p><strong>这次能拿出多少钱。</strong> <span id="trace-cash">账上 8.5 万元，留 2 万元，可以拿出 6.5 万元。</span></p>
+          <p><strong>先返多少本金。</strong> <span id="trace-principal">本次可返还本金 5 万元。</span></p>
+          <p><strong>再分多少收益。</strong> <span id="trace-profit">本期利润 3.5 万元，按 20% 算是 0.7 万元。返本后还剩 1.5 万元可付，本次可以分 0.7 万元。</span></p>
         </div>
       </div>
-      <p class="scenario-note">本例采用同一期外部投资人按实缴比例分配的假设，已履约收入与经营实收、已付支出与本期成本分别按同额测算。实际结算以当期财务数据及协议约定为准。</p>
-    </section>
-
-    <p class="scenario-note">下表单位为万元。简化假设同一期收到外部出资 100、实际支付并计入本期的全部支出 100，期末保留 20 万现金用于后续履约和必要周转。经营回款按已履约收入与到账相等演示，费用税费已纳入此例。可用于返本和派发的现金为期末现金扣除留存。该表仅说明核算顺序。</p>
-    <div class="table-wrap">
-      <table id="scenario-table">
-        <thead><tr><th scope="col">核算项</th><th scope="col">回款承压</th><th scope="col">基准情景</th><th scope="col">回款改善</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">已履约且到账收入</th><td>80</td><td>120</td><td>160</td></tr>
-          <tr><th scope="row">本期损益</th><td>−20</td><td>20</td><td>60</td></tr>
-          <tr><th scope="row">全体本次可返本金</th><td>60</td><td>100</td><td>100</td></tr>
-          <tr><th scope="row">全体本次可派收益</th><td>0</td><td>0</td><td>18</td></tr>
-          <tr><th scope="row">该投资人本次返本 / 未返</th><td>12 / 8</td><td>20 / 0</td><td>20 / 0</td></tr>
-          <tr class="tr-strong"><th scope="row">该投资人当期派发收益</th><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>3.6</strong></td></tr>
-        </tbody>
-      </table>
     </div>
-    <p>中间情景下，项目虽有 20 万元利润，但返本并保留运营资金后，本次可派发现金为零。未派发部分的后续处理、回款不足时的未返本金及剩余资源，均由协议明确。</p>
 
+    <p class="print-example">示例账上有 8.5 万元，留 2 万元后可拿出 6.5 万元。先返本金 5 万元。本期利润 3.5 万元，按 20% 分 0.7 万元，投资人这次共收到 5.7 万元。</p>
+    <div class="box highlight-forest">
+      <h3>本金什么时候能还完</h3>
+      <p>到双方约定的付款日，账上扣除必须预留的钱后，足够支付剩余本金，才能还清。</p>
+      <p>预计哪月能还，要把客户预计付款和项目支出排到每个月再测算。</p>
+    </div>
+  </section>
 
-    <h3>披露、期满与退出</h3>
+  <section class="section">
+    <div class="sec-head"><span class="sec-num">PART 05</span><h2 class="sec-title">财务披露、经营风险与退出机制</h2></div>
+    <h3>专项台账及披露边界</h3>
     <ul class="bullet">
-      <li><strong>定期对账。</strong>按季度提供专项实际收入、成本、欠款、未履约金额、可动用余额及本次款项明细。材料以合同、订单、供应商账单和收付款凭证为基础。</li>
-      <li><strong>期满盘点。</strong>拟以 12 个月为首期。期满列示剩余算力、待履约权益、未返本金及未派发金额。协议明确亏损承担、剩余款项的处理、延长的条件和期限。</li>
-      <li><strong>续期确认。</strong>续投由双方书面确认，按下一期的用款、出资与分配约定执行。</li>
+      <li><strong>专项独立核算。</strong>记录出资、订单到账、退款、算力、推广和期末余额。每项留存对应凭证。</li>
+      <li><strong>定期向投资人披露。</strong>拟在每季度结束后十个工作日内提供专项简报。投资人可查本项目的收支、预留、返本记录及对应凭证。</li>
+    </ul>
+
+    <h3>经营风险与应对</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">主要风险</th><th scope="col">对收支的影响及管理方式</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">销量和回款低于预期</th><td>会员续费、机构签约或付款慢于预期，可能推迟回款或造成资金损失。按订单回款和转化分批投入，并在季度简报中列示欠款和调整情况。</td></tr>
+        <tr><th scope="row">算力采购与实际用量波动</th><td>供应商调价、用户使用较高规格或余额到期，会影响成本和收益。按订单采购，记录余额及有效期，并依据实际用量调整套餐和推广额度。</td></tr>
+        <tr><th scope="row">履约、退款及本金风险</th><td>先预留退款、尚未交付和必要应付款所需资金。余额不足时可能只能返还部分本金。项目没有可分配利润时，当期收益为零。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>合作期满、退出及续期</h3>
+    <ul class="bullet">
+      <li><strong>期满共同对账。</strong>按约定结算日核对已返与未返本金、未到账订单、剩余算力、待履约费用和可分配收益。现金不足时，按协议约定确定未返本金及剩余资源的处理方式。</li>
+      <li><strong>退出或续期由双方书面确认。</strong>下一期的资金规模、用途及分配条件另行约定。终止新增投入后，双方仍按既定安排结清已产生的账款。</li>
     </ul>
   </section>
 
   <section class="section">
-    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">投资执行与协议确认</h2></div>
-    <ol class="bullet">
-      <li>确认年度预算、逐月现金缺口、首笔拨付金额及后续拨付条件。</li>
-      <li>确认出资主体、合作性质、可纳入专项的订单和支出，以及台账查阅范围。</li>
-      <li>确认本金结算顺序、收益分配比例、回款不足和期满退出时的处理，由财务和法律人员核对后写入协议。</li>
-    </ol>
+    <div class="sec-head"><span class="sec-num">PART 06</span><h2 class="sec-title">投资执行安排</h2></div>
+    <div class="steps-3">
+      <div class="step-box"><strong>产品演示与资料核查</strong>体验望见云小程序和橙境工作台，核对初期采购计划和拟纳入的业务订单。</div>
+      <div class="step-box"><strong>确认专项合作协议</strong>由云南飞得很文化传媒有限公司与合作方书面确认金额、资金用途、披露、结算及退出条件。</div>
+      <div class="step-box"><strong>按需拨付与定期披露</strong>按约定的采购和推广节点拨款，以实际订单、采购凭证及回款记录对账。</div>
+    </div>
   </section>
 
   <footer class="footer">
     项目主体 <strong>云南飞得很文化传媒有限公司</strong> ｜ 望见云 × ÆRA（橙境）<br/>
-    2026 年 12 月 · 定向洽谈试阅稿 · 具体金额及合作条件以双方最终书面约定为准
+    2026 年 12 月 · 定向洽谈修订试阅稿 · 实际出资与分配以双方书面约定为准
   </footer>
 </div>
-
-
 <script>
-  (() => {
-    const get = id => document.getElementById(id);
-    const fields = [
-      "investor-funding", "cash-receipts", "total-funding",
-      "operating-cost", "retained-cash", "profit-share"
-    ].map(get);
-    const [investor, receiptsInput, total, costInput, reserveInput, rateInput] = fields;
-    const fundingButtons = Array.from(document.querySelectorAll("[data-funding]"));
-    const receiptButtons = Array.from(document.querySelectorAll("[data-receipts]"));
-    const format = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 4 });
-    const n = value => format.format(Math.abs(value) < 1e-9 ? 0 : value);
-    const amount = value => n(value) + " 万元";
-    const pct = value => n(value * 100) + "%";
+(() => {
+  const get = id => document.getElementById(id);
+  const inputs = ["unreturned","available","reserve","profit","share"].map(get);
+  const format = new Intl.NumberFormat("zh-CN",{maximumFractionDigits:4});
+  const money = value => format.format(Math.abs(value)<1e-9 ? 0 : value) + " 万元";
 
-    function markSelection(buttons, datasetKey, value) {
-      for (const button of buttons) {
-        const selected = Number(button.dataset[datasetKey]) === value;
-        button.classList.toggle("active", selected);
-        button.setAttribute("aria-pressed", String(selected));
-      }
-    }
-
-    function render() {
-      const [investment, receipts, totalFunding, cost, reserve, rate] = fields.map(field => field.valueAsNumber);
-      investor.max = Number.isFinite(totalFunding) && totalFunding > 0 ? totalFunding : "";
-      const invalid = fields.filter(field => !field.validity.valid);
-      for (const field of fields) {
-        field.setAttribute("aria-invalid", String(invalid.includes(field)));
-      }
-      markSelection(fundingButtons, "funding", investment);
-      markSelection(receiptButtons, "receipts", receipts);
-
-      const error = get("calc-error");
-      const output = get("calc-output");
-      output.hidden = invalid.length > 0;
-      error.hidden = invalid.length === 0;
-      if (invalid.length) {
-        const first = invalid[0];
-        error.textContent = first === investor && investor.validity.rangeOverflow
-          ? "单笔出资金额不得超过本期外部出资合计，请调整后重新测算。"
-          : "请检查「" + first.labels[0].textContent + "」的金额或比例。金额最多两位小数，分成比例在 0% 至 100% 之间。";
-        return;
-      }
-
-      const fraction = investment / totalFunding;
-      const poolShare = rate / 100;
-      const profit = receipts - cost;
-      const cashBeforeReserve = totalFunding + receipts - cost;
-      const cash = Math.max(0, cashBeforeReserve - reserve);
-      const poolPrincipal = Math.min(totalFunding, cash);
-      const afterPrincipal = Math.max(0, cash - poolPrincipal);
-      const theoreticalShare = Math.max(0, profit) * poolShare;
-      const poolDistribution = Math.min(theoreticalShare, afterPrincipal);
-      const principal = poolPrincipal * fraction;
-      const distribution = poolDistribution * fraction;
-
-      const results = {
-        received: principal + distribution,
-        returned: principal,
-        distribution,
-        outstanding: investment - principal
-      };
-      for (const [id, value] of Object.entries(results)) {
-        get(id).textContent = amount(value);
-      }
-      get("calc-assumptions").textContent = "本期外部出资 " + n(totalFunding) + " 万 · 专项支出 " + n(cost)
-        + " 万 · 现金留存 " + n(reserve) + " 万 · 投资人合计分成 " + pct(poolShare);
-      get("calc-fraction").textContent = n(investment) + " ÷ " + n(totalFunding) + " = " + pct(fraction)
-        + " 的外部出资。外部投资人合计分配比例为 " + pct(poolShare) + "，该笔出资对应本期可分配利润的 " + pct(fraction * poolShare) + "。";
-      get("calc-cash").textContent = n(totalFunding) + " 万出资 + " + n(receipts) + " 万实收 − " + n(cost)
-        + " 万支出 − " + n(reserve) + " 万留存，得到 " + amount(cash) + "可用于结算。全体本次先返 " + amount(poolPrincipal) + "。";
-      get("calc-profit").textContent = profit <= 0
-        ? (profit < 0 ? "示例经营亏损 " + amount(-profit) : "示例经营损益为零") + "，本次无收益可派。"
-        : "示例利润 " + n(profit) + " 万 × " + pct(poolShare) + " = 全体投资人 " + amount(theoreticalShare)
-          + "。返本后可用 " + amount(afterPrincipal) + "，本次实际可派 " + amount(poolDistribution)
-          + "。该投资人按 " + pct(fraction) + " 的出资占比获派 " + amount(distribution) + "。";
-    }
-
-    for (const button of fundingButtons) {
-      button.addEventListener("click", () => {
-        investor.value = button.dataset.funding;
-        render();
-      });
-    }
-    for (const button of receiptButtons) {
-      button.addEventListener("click", () => {
-        receiptsInput.value = button.dataset.receipts;
-        render();
-      });
-    }
-    get("calc-form").addEventListener("submit", event => event.preventDefault());
-    for (const field of fields) {
-      field.addEventListener("input", render);
-    }
-    render();
-  })();
+  function render() {
+    const invalid = inputs.filter(input => !input.validity.valid);
+    for (const input of inputs) input.setAttribute("aria-invalid",String(invalid.includes(input)));
+    get("calc-error").hidden = invalid.length === 0;
+    get("calc-answer").hidden = invalid.length !== 0;
+    if (invalid.length) return;
+    const [principal,balance,reserve,profit,share] = inputs.map(input => input.valueAsNumber);
+    const cash = Math.max(0,balance-reserve);
+    const returned = Math.min(principal,cash);
+    const outstanding = principal-returned;
+    const cashRemaining = Math.max(0,cash-returned);
+    const calculated = Math.max(0,profit)*share/100;
+    const distribution = Math.min(calculated,cashRemaining);
+    const values = {"result-total":returned+distribution,"result-principal":returned,
+                    "result-profit":distribution,"result-unreturned":outstanding};
+    for (const [id,value] of Object.entries(values)) get(id).textContent=money(value);
+    get("trace-cash").textContent="账上 "+money(balance)+"，须留 "+money(reserve)
+      +"，这次能拿出 "+money(cash)+"。";
+    get("trace-principal").textContent="本次可返还本金 "+money(returned)
+      +(outstanding>0 ? "，尚有 "+money(outstanding)+"未返还。" : "。");
+    get("trace-profit").textContent=outstanding>0
+      ? "本金尚未结清，本次不派发收益。"
+      : profit<=0
+        ? "本期没有可分配专项利润，本次不派发收益。"
+        : "本期利润 "+money(profit)+"，按 "+format.format(share)+"% 算是 "+money(calculated)
+          +"。返本后还剩 "+money(cashRemaining)+"可付，本次可以分 "+money(distribution)+"。";
+  }
+  for (const input of inputs) input.addEventListener("input",render);
+  get("review-calc").addEventListener("submit",event=>event.preventDefault());
+  render();
+})();
 </script>
 </body>
 </html>
