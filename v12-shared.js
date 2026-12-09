@@ -9,7 +9,7 @@
           name: 'AIGC',
           short: '用导演级镜头语言做 AIGC 影像创作，涵盖《没用的东西》《低头魔》《西西山山游昆明》《逍遥仙》官方第 3 版 MV 共创、《云南十八怪》《七侠归位》等。',
           mediaType: 'cover',
-          cover: 'generated_posters/real_aigc_wall.jpg',
+          cover: 'assets/v12-visual-preview/cover_01_aigc.webp',
           gallery: [
             { src: 'generated_posters/real_aigc_1.jpg', cap: '《西西山山游昆明》AIGC 文旅短片' },
             { src: 'generated_posters/real_aigc_2.jpg', cap: '筷子兄弟《逍遥仙》官方第 3 版 MV AIGC 共创' },
@@ -31,7 +31,7 @@
           short: '近二十年导演、编剧与制片班底，覆盖政企宣传片、品牌 TVC、微电影与院线参与履历，手握 8 项国家级与省部级荣誉。',
           mediaType: 'cover',
           posterGallery: true,
-          cover: 'generated_posters/real_film_wall.jpg',
+          cover: 'assets/v12-visual-preview/cover_02_traditional.webp',
           gallery: [
             { src: 'generated_posters/award_fangsheng.jpg', label: '《放生》', cap: '《放生》金鸡手机电影计划最佳实验影片荣誉' },
             { src: 'generated_posters/award_shaju.jpg', label: '《杀局》', cap: '《杀局》全国电视金麒麟奖最佳影片、最佳摄影' },
@@ -432,14 +432,14 @@
     };
 
     const AWARDS = [
-      { work: '《大山小事》', award: '公安部微电影大赛一等奖（18:11）', img: 'generated_posters/award_dashan.jpg', thumb: 'generated_posters/fast/thumb_award_dashan.webp', playUrl: 'https://mdl.ink/MIdTR4', orient: 'wide' },
-      { work: '《我的宠物是大象》', award: '剪辑作品 · 院线电影项目参与', img: 'generated_posters/award_elephant.jpg', orient: 'wide' },
-      { work: '《放生》', award: '金鸡手机电影计划最佳实验影片荣誉', img: 'generated_posters/award_fangsheng.jpg', orient: 'portrait' },
-      { work: '《针途》系列', award: '云南省公安厅三微大赛一等奖（29:50）', img: 'generated_posters/award_zhentu.jpg', thumb: 'generated_posters/fast/thumb_award_zhentu.webp', playUrl: 'https://mdl.ink/GgVTRy', orient: 'portrait' },
-      { work: '《暖阳》', award: '省级公益与主旋律微电影获奖作品（28:51）', img: 'generated_posters/award_nuanyang.jpg', thumb: 'generated_posters/fast/thumb_award_nuanyang.webp', playUrl: 'https://mdl.ink/UlZN5Y', orient: 'portrait' },
-      { work: '《杀局》', award: '全国电视金麒麟奖最佳影片、最佳摄影', img: 'generated_posters/award_shaju.jpg', thumb: 'generated_posters/fast/thumb_award_shaju.webp', orient: 'portrait' },
-      { work: '《时光机》', award: '云南消防公益微电影（原名《为爱“碰瓷”》 · 04:24）', img: 'generated_posters/award_pengci.jpg', thumb: 'generated_posters/fast/thumb_award_pengci.webp', playUrl: 'https://mdl.ink/Kg2N60', orient: 'portrait', fitContain: true },
-      { work: '《农民院士》', award: '编剧作品 · 主旋律院线电影参与', img: 'generated_posters/award_yuanshi.jpg', orient: 'portrait' }
+      { work: '《大山小事》', award: '公安部微电影大赛一等奖（18:11）', card: 'assets/v12-visual-preview/card_01_dashan.webp', img: 'generated_posters/award_dashan.jpg', playUrl: 'https://mdl.ink/MIdTR4' },
+      { work: '《我的宠物是大象》', award: '剪辑作品 · 院线电影项目参与', card: 'assets/v12-visual-preview/card_02_elephant.webp', img: 'generated_posters/award_elephant.jpg' },
+      { work: '《放生》', award: '金鸡手机电影计划最佳实验影片荣誉', card: 'assets/v12-visual-preview/card_03_fangsheng.webp', img: 'generated_posters/award_fangsheng.jpg' },
+      { work: '《针途》系列', award: '云南省公安厅三微大赛一等奖（29:50）', card: 'assets/v12-visual-preview/card_04_zhentu.webp', img: 'generated_posters/award_zhentu.jpg', playUrl: 'https://mdl.ink/GgVTRy' },
+      { work: '《暖阳》', award: '省级公益与主旋律微电影获奖作品（28:51）', card: 'assets/v12-visual-preview/card_05_nuanyang.webp', img: 'generated_posters/award_nuanyang.jpg', playUrl: 'https://mdl.ink/UlZN5Y' },
+      { work: '《杀局》', award: '全国电视金麒麟奖最佳影片、最佳摄影', card: 'assets/v12-visual-preview/card_06_shaju.webp', img: 'generated_posters/award_shaju.jpg' },
+      { work: '《时光机》', award: '云南消防公益微电影（原名《为爱“碰瓷”》 · 04:24）', card: 'assets/v12-visual-preview/card_07_shiguangji.webp', img: 'generated_posters/award_pengci.jpg', playUrl: 'https://mdl.ink/Kg2N60' },
+      { work: '《农民院士》', award: '编剧作品 · 主旋律院线电影参与', card: 'assets/v12-visual-preview/card_08_yuanshi.webp', img: 'generated_posters/award_yuanshi.jpg' }
     ];
 
     const CAT_META = {
@@ -554,9 +554,11 @@
     }
 
     function renderBusinessNav(className) {
+      const links = BUSINESS_WINDOWS.filter(({route}) => route !== 'about');
+      links.splice(4, 0, {route:'tools', title:'创作工具'});
       return `
         <nav class="${className}" aria-label="七大业务">
-          ${BUSINESS_WINDOWS.map(({route,title}) => `<button class="v10-dock-pill" type="button" onclick="go('${route}')">${title}</button>`).join('')}
+          ${links.map(({route,title}) => `<button class="v10-dock-pill" type="button" onclick="go('${route}')">${title}</button>`).join('')}
         </nav>`;
     }
 
@@ -624,8 +626,6 @@
         generated_posters/opc_hall.jpg
         generated_posters/poster_skills.jpg
         generated_posters/poster_zhajidian.jpg
-        generated_posters/real_aigc_wall.jpg
-        generated_posters/real_film_wall.jpg
         generated_posters/wjy_official_account.jpg
         generated_posters/xianguo_real.jpg`.trim().split(/\s+/)),
       detail: new Set(`        assets/hub_01.jpg
@@ -796,24 +796,15 @@
               <div class="honors-wrap">
                 <div style="font-family:var(--mono); font-size:11px; letter-spacing:0.16em; color:var(--red);">8 VERIFIED HONORS</div>
                 <h2 style="margin:8px 0 0; font-size:30px;">经核验的传统影视获奖与代表作品</h2>
-                <div class="honors-wide-grid">
-                  ${AWARDS.filter(a => a.orient === 'wide').map(a => `
-                    <div class="honor-tile">
-                      <div class="honor-pic is-wide"><img src="${imageSource(a.img, 'card')}" alt="${a.work}" loading="lazy" decoding="async" /></div>
-                      <strong>${a.work}</strong>
-                      <span>${a.award}</span>
-                      ${a.playUrl ? `<div style="margin-top:12px;"><a class="btn btn-red" style="padding:7px 16px; font-size:12.5px;" href="${a.playUrl}" target="_blank" rel="noopener">▶ 观看全片 ↗</a></div>` : ''}
-                    </div>
-                  `).join('')}
-                </div>
-                <div class="honors-portrait-grid">
-                  ${AWARDS.filter(a => a.orient !== 'wide').map(a => `
-                    <div class="honor-tile">
-                      <div class="honor-pic is-portrait ${a.fitContain ? 'fit-contain' : ''}"><img src="${imageSource(a.img, 'card')}" alt="${a.work}" loading="lazy" decoding="async" /></div>
-                      <strong>${a.work}</strong>
-                      <span>${a.award}</span>
-                      ${a.playUrl ? `<div style="margin-top:12px;"><a class="btn btn-red" style="padding:7px 16px; font-size:12.5px;" href="${a.playUrl}" target="_blank" rel="noopener">▶ 观看全片 ↗</a></div>` : ''}
-                    </div>
+                <div class="v12-honors-grid">
+                  ${AWARDS.map((a,index) => `
+                    <article class="v12-honors-tile">
+                      <button class="v12-honors-card" type="button" aria-label="${a.work} 原版海报" onclick="openOriginalPoster(${index}, this)">
+                        <img src="${a.card}" alt="${a.work}" width="800" height="1200" loading="lazy" decoding="async" />
+                        <span>查看原版海报</span>
+                      </button>
+                      ${a.playUrl ? `<a class="v12-honors-watch" href="${a.playUrl}" target="_blank" rel="noopener">观看全片 ↗</a>` : ''}
+                    </article>
                   `).join('')}
                 </div>
               </div>
@@ -930,7 +921,35 @@
     /* ====== 弹窗系统 ====== */
     const modalMask = document.getElementById('modalMask');
     const modalBox = document.getElementById('modalBox');
-    function closeModal() { modalMask.classList.remove('open'); modalBox.innerHTML = ''; document.body.style.overflow = ''; }
+    let originalPosterTrigger = null;
+    function closeModal() {
+      modalMask.classList.remove('open');
+      modalBox.innerHTML = '';
+      document.body.style.overflow = '';
+      if (originalPosterTrigger) {
+        originalPosterTrigger.focus({preventScroll:true});
+        originalPosterTrigger = null;
+      }
+    }
+    function openOriginalPoster(index, trigger) {
+      const award = AWARDS[index];
+      if (!award) return;
+      originalPosterTrigger = trigger;
+      document.body.style.overflow = 'hidden';
+      modalBox.innerHTML = `
+        <button class="modal-close" type="button" onclick="closeModal()" aria-label="关闭原版海报">×</button>
+        <div class="modal-pad v12-honors-original">
+          <h2>${award.work}</h2>
+          <p>${award.award}</p>
+          <figure>
+            <img src="${imageSource(award.img, 'detail')}" alt="${award.work} 原版海报" decoding="async" fetchpriority="high" />
+            <figcaption>原版海报</figcaption>
+          </figure>
+          ${award.playUrl ? `<a class="btn btn-red" href="${award.playUrl}" target="_blank" rel="noopener">观看全片 ↗</a>` : ''}
+        </div>`;
+      modalMask.classList.add('open');
+      modalBox.querySelector('.modal-close').focus();
+    }
     modalMask.addEventListener('click', e => { if (e.target === modalMask) closeModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalMask.classList.contains('open')) closeModal(); });
 
@@ -1061,6 +1080,7 @@
           <button class="modal-close" type="button" onclick="closeModal()">×</button>
           <div class="modal-pad">
             <div class="poster-stage">
+              <p class="v12-honors-original-label">原版海报</p>
               <div class="poster-frame"><img id="mImg" src="${imageSource(item.gallery[0].src, 'detail')}" alt="${item.name}" decoding="async" fetchpriority="high" /></div>
               <div id="mCap" style="text-align:center; font-size:13px; color:var(--ink-soft); margin-top:14px; font-weight:600;">${item.gallery[0].cap}</div>
             </div>
@@ -1112,13 +1132,13 @@
 
     /* ====== V10 三维空间蛛网 + 真实获奖作品 360° 环绕悬浮交互引擎 ====== */
     const BUSINESS_WINDOWS = [
-      { route:'films', title:'影视与 AIGC', img:'generated_posters/fast/home_real_film_wall.webp' },
-      { route:'platforms', title:'自研平台', img:'generated_posters/fast/home_hub_01.webp' },
-      { route:'miniapps', title:'小程序', img:'assets/v12-media/pigai-screen.webp' },
-      { route:'games', title:'互动游戏', img:'generated_posters/fast/home_chuncheng_seagull.webp' },
-      { route:'tools', title:'创作工具', img:'generated_posters/fast/home_poster_skills.webp' },
-      { route:'accounts', title:'内容账号', img:'generated_posters/fast/home_hub_25.webp' },
-      { route:'training', title:'培训课程', img:'generated_posters/fast/home_opc_hall.webp' }
+      { route:'films', title:'影视与 AIGC', img:'assets/v12-visual-preview/orbit_01_films.webp' },
+      { route:'platforms', title:'自研平台', img:'assets/v12-visual-preview/orbit_02_platforms.webp' },
+      { route:'miniapps', title:'小程序', img:'assets/v12-visual-preview/orbit_03_miniapps.webp' },
+      { route:'games', title:'互动游戏', img:'assets/v12-visual-preview/orbit_04_games.webp' },
+      { route:'accounts', title:'内容账号', img:'assets/v12-visual-preview/orbit_05_accounts.webp' },
+      { route:'training', title:'培训课程', img:'assets/v12-visual-preview/orbit_06_training.webp' },
+      { route:'about', title:'关于飞得很', img:'assets/v12-visual-preview/orbit_07_about.webp' }
     ].map((business,index) => ({
       ...business, angle:0.15 + index * Math.PI * 2 / 7,
       y:[.18,-.24,.23,-.14,.22,-.23,.14][index],
@@ -1202,12 +1222,11 @@
       const winEls = BUSINESS_WINDOWS.map(f => {
         const el = document.createElement('div');
         el.className = 'v10-film-win';
-        el.classList.toggle('v12-miniapp-window', f.route === 'miniapps');
         el.setAttribute('role', 'button');
         el.setAttribute('aria-label', f.title);
         el.tabIndex = 0;
         el.innerHTML = `
-          <div class="v10-win-screen"><img src="${f.img}" alt="${f.route === 'miniapps' ? '批改统计小助手的完整首页' : ''}" decoding="async" draggable="false" /></div>
+          <div class="v10-win-screen"><img src="${f.img}" alt="" decoding="async" draggable="false" /></div>
           <div class="v10-win-foot"><span class="v10-win-title">${f.title}</span></div>
         `;
         listen(el, 'click', e => {
