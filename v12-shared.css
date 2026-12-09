@@ -502,36 +502,6 @@
     .honors-wrap {
       margin-top: 72px; padding: 44px; border-radius: 28px; background: var(--off-white);
     }
-    .honors-wide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 24px; }
-    .honors-portrait-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
-    .honor-tile {
-      background: var(--white);
-      border-radius: 20px;
-      padding: 12px 12px 18px;
-      border: 1px solid var(--line);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.05);
-      transition: transform 0.28s var(--ease);
-      display: flex;
-      flex-direction: column;
-    }
-    .honor-tile:hover { transform: translateY(-4px); }
-    .honor-pic {
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--white);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .honor-pic.is-wide { aspect-ratio: 16 / 9; background: #faf9f6; border: 1px solid rgba(0,0,0,0.04); }
-    .honor-pic.is-portrait { aspect-ratio: 2 / 3; background: #ffffff; }
-    .honor-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .honor-pic.is-portrait img { object-fit: cover; object-position: center; }
-    .honor-pic.is-portrait.fit-contain img { object-fit: contain; background: #ffffff; }
-    .honor-tile strong { font-family: var(--serif); font-size: 18px; display: block; margin: 0 6px 5px; }
-    .honor-tile span { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; display: block; margin: 0 6px; }
-
     .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .contact-tile {
       background: var(--off-white); border-radius: 24px; padding: 30px;
@@ -727,7 +697,7 @@
     @media (max-width: 1040px) {
       .block-grid, .playable-grid, .modal-vert, .cinema-dual, .editorial-spread { grid-template-columns: 1fr; gap: 28px; }
       .sec-band.flip .block-visual { order: 0; }
-      .item-grid, .honors-portrait-grid { grid-template-columns: repeat(2, 1fr); }
+      .item-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 720px) {
       .header-inner { padding: 10px 14px; gap: 8px; }
@@ -746,7 +716,7 @@
       .trio-phone-card { width: 82%; max-width: 260px; transform: none !important; }
       .trio-shell .trio-iframe iframe { transform: scale(0.62); }
       .spread-card { padding: 24px 20px; }
-      .item-grid, .item-grid.cols-2, .honors-wide-grid, .honors-portrait-grid, .contact-grid, .manifesto-points { grid-template-columns: 1fr; }
+      .item-grid, .item-grid.cols-2, .contact-grid, .manifesto-points { grid-template-columns: 1fr; }
       .honors-wrap { padding: 24px 16px; }
       .poster-stage { min-height: 260px; padding: 16px 12px 14px; }
       .poster-frame img { max-height: 320px; }
@@ -1602,24 +1572,6 @@ body.route-home:not(.v11-mobile) .v10-space-hero {
 }
 .v11-mobile.route-home #app { flex: 1; display: grid; }
 .v11-mobile.route-home .v11-phone-hero { display: grid; align-items: center; }
-.v10-space-hero .v12-miniapp-window {
-  width: 97px;
-  margin-left: -48.5px;
-  margin-top: -69px;
-}
-.v12-phone-orbit .v12-miniapp-window {
-  width: 78px;
-  margin-left: -39px;
-  margin-top: -56px;
-}
-.v12-miniapp-window .v10-win-screen {
-  aspect-ratio: 4 / 5;
-  background: #202833;
-}
-.v12-miniapp-window .v10-win-screen img {
-  object-fit: contain;
-  padding-block: 3px;
-}
 .small-phone.app-preview img { object-fit: contain; background: #f8f9fc; }
 
 /* First paint for both entrances while the interactive scene initializes. */
@@ -1640,3 +1592,44 @@ body.route-home:not(.v11-mobile) .v10-space-hero {
   .v11-mobile .v12-opening-preview-content { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 14px; align-items: center; }
   .v11-mobile .v12-opening-preview nav { grid-column: 1 / -1; }
 }
+
+/* Equal-ratio film wall and originals in the detail view. */
+.v12-honors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2.5vw, 25px);
+  align-items: start;
+  margin-top: 24px;
+}
+.v12-honors-tile { display: grid; gap: 7px; min-width: 0; }
+.v12-honors-card {
+  display: grid;
+  border: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  padding: 0;
+  background: #14141a;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  transition: transform .28s cubic-bezier(.22,1,.36,1);
+}
+.v12-honors-card img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+.v12-honors-card span { font-size: 12px; padding: 9px 4px; }
+.v12-honors-watch { padding: 5px 3px; font-size: 12px; color: var(--ink-soft); text-underline-offset: 3px; }
+.v12-honors-card:focus-visible,
+.v12-honors-watch:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.v12-honors-original { text-align: center; }
+.v12-honors-original h2 { margin: 0 0 6px; }
+.v12-honors-original p { margin: 0 0 18px; color: var(--ink-soft); }
+.v12-honors-original figure { margin: 0 0 16px; }
+.v12-honors-original img { display: block; max-width: 100%; max-height: 61dvh; margin: auto; object-fit: contain; }
+.v12-honors-original figcaption { margin-top: 8px; font-size: 13px; color: var(--ink-soft); }
+.v11-mobile .v12-honors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .v12-honors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .v12-honors-card:hover { transform: translateY(-3px); }
+}
+.v12-honors-original-label { margin: 0 0 9px; font-size: 13px; color: var(--ink-soft); }
