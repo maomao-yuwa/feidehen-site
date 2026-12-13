@@ -77,6 +77,26 @@ img{background:#f2efe6}
 @media print{.chapter{display:block!important}.chapter details::details-content{display:block!important;content-visibility:visible!important}}
 
 #chapter-6 details p strong{display:inline;color:#874320;font-size:inherit}#chapter-6 details p b{display:block;color:#18503f;margin:12px 0 4px}#chapter-6 summary span{font-size:14px;font-weight:400;color:#52645d}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.stages input{position:absolute;width:1px;height:1px;opacity:0}
+.stages label{cursor:pointer;text-align:center;padding:10px 0;background:#f5f1ea;color:#534839;font-weight:650;font-size:16px;border-bottom:3px solid transparent}
+.stages input:focus-visible+label{outline:2px solid var(--forest)}
+.stages input:checked+label{background:#fdf1eb;color:#91370f;border-color:var(--brand)}
+.stage{display:none;grid-column:1/-1;padding:14px;border:1px solid var(--line);border-top:none}
+#early:checked~.early,#middle:checked~.middle,#large:checked~.large{display:block}
+.stage h4{font-size:17px;color:var(--forest)}
+.stage p,#returns .return-ways p{font-size:16px;line-height:1.6;margin:6px 0}
+.stage summary{cursor:pointer;padding:10px 0;color:#80421d;font-size:15px}
+.stage details{border-top:1px solid var(--line);margin-top:12px}
+#returns .return-note{font-size:14px;color:var(--muted);margin-top:12px}
+@media(max-width:620px){#returns .return-ways{gap:8px}#returns .box{padding:12px}.stage{padding:12px}}
+
+#chapter-6 .box h3{margin:0 0 6px}
+#chapter-6 .comparison-intro{margin-bottom:12px}
+#chapter-6 details{padding:6px 0;margin-bottom:0}
+#chapter-6 .return-note{margin:16px 0}
+#chapter-6 .stage h4{margin:2px 0 10px}
+.chapter header h1{font-size:clamp(19px,5vw,24px);line-height:1.5}
 
 #contents .hero{background:linear-gradient(125deg,#102f2b,#164438 78%,#255043);padding:22px 20px;border-radius:0 0 18px 18px}
 .eyebrow{font-size:15px;color:#f1cf96;font-weight:600;letter-spacing:.12em}
@@ -93,7 +113,7 @@ img{background:#f2efe6}
 #contents .company{font-size:12px;text-align:left;padding:0 6px}
 @media(max-width:360px){#contents .hero{padding:16px 13px}.hero-pill{font-size:14px;gap:6px}}
 @media(min-width:750px){#contents .hero{padding:30px 32px}.hero-pill{font-size:16px;grid-template-columns:6em 1fr}}
-</style></head><body><main><section class="chapter" id="chapter-1"><aside><a href="#contents">‹ 返回目录</a><span>望见·橙境　1 / 7</span></aside><header><small>第 01 章</small><h1>项目概况</h1></header>
+</style></head><body><main><section class="chapter" id="chapter-1"><aside><a href="#contents">‹ 返回目录</a><span>望见·橙境　1 / 7</span></aside><header><small>第 01 章</small><h1>项目命名与关系界定</h1></header>
 
 
 
@@ -116,7 +136,7 @@ img{background:#f2efe6}
 <p>承担项目的核心生产与软件变现中枢，提供无限节点画布、可视化智能自动剪辑（兼备 48 项多轨精剪）与智能体 CLI 直连能力，承接个人会员、算力加购与机构席位付费。</p>
 </div>
 </div>
-<footer><a href="#contents">目录</a><a href="#chapter-2">下一章 · 产品进展与团队 →</a></footer><small class="company">云南飞得很文化传媒有限公司</small></section><section class="chapter" id="chapter-2"><aside><a href="#contents">‹ 返回目录</a><span>望见·橙境　2 / 7</span></aside><header><small>第 02 章</small><h1>产品进展与团队</h1></header>
+<footer><a href="#contents">目录</a><a href="#chapter-2">下一章 · 产品进展与团队 →</a></footer><small class="company">云南飞得很文化传媒有限公司</small></section><section class="chapter" id="chapter-2"><aside><a href="#contents">‹ 返回目录</a><span>望见·橙境　2 / 7</span></aside><header><small>第 02 章</small><h1>项目核心内容：产品、技术壁垒与团队基础</h1></header>
 
 
 
@@ -192,7 +212,7 @@ img{background:#f2efe6}
 <li><strong>全栈自研产品技术团队：</strong>核心画布引擎、可视化智能自动剪辑工作台（WebGL / FFmpeg 渲染）及智能体 CLI 架构均由团队自主研发完成，已通过 173 项服务端单元测试。</li>
 <li><strong>已跑通的真实成果：</strong>望见云已触达五所本地高校约 <strong>8 万人</strong>群基数；首场瓦猫大赛报名超 <strong>200 人</strong>；已有学员通过自有账号独立承接 <strong>10 万元商业订单</strong>。</li>
 </ul>
-<footer><a href="#chapter-1">← 上一章</a><a href="#chapter-3">下一章 · 四项收入来源 →</a></footer><small class="company">云南飞得很文化传媒有限公司</small></section><section class="chapter" id="chapter-3"><aside><a href="#contents">‹ 返回目录</a><span>望见·橙境　3 / 7</span></aside><header><small>第 03 章</small><h1>四项收入来源</h1></header>
+<footer><a href="#chapter-1">← 上一章</a><a href="#chapter-3">下一章 · 四项收入来源 →</a></footer><small class="company">云南飞得很文化传媒有限公司</small></section><section class="chapter" id="chapter-3"><aside><a href="#contents">‹ 返回目录</a><span>望见·橙境　3 / 7</span></aside><header><small>第 03 章</small><h1>变现方式：双平台协同的四条商业收入主线</h1></header>
 
 
 
@@ -228,7 +248,7 @@ img{background:#f2efe6}
 </div>
 </div>
 </div>
-<footer><a href="#chapter-2">← 上一章</a><a href="#chapter-4">下一章 · 推广与推荐奖励 →</a></footer><small class="company">云南飞得很文化传媒有限公司</small></section><section class="chapter" id="chapter-4"><aside><a href="#contents">‹ 返回目录</a><span>望见·橙境　4 / 7</span></aside><header><small>第 04 章</small><h1>推广与推荐奖励</h1></header>
+<footer><a href="#chapter-2">← 上一章</a><a href="#chapter-4">下一章 · 推广与推荐奖励 →</a></footer><small class="company">云南飞得很文化传媒有限公司</small></section><section class="chapter" id="chapter-4"><aside><a href="#contents">‹ 返回目录</a><span>望见·橙境　4 / 7</span></aside><header><small>第 04 章</small><h1>推广方式与线上线下裂变机制</h1></header>
 
 
 
@@ -288,7 +308,7 @@ img{background:#f2efe6}
         平台会员可主动参与推广，非会员用户亦无需缴纳加盟费、<strong>不以付费或购买会员作为获取推广资格的前提</strong>；所有返现均基于真实有效付费订单（过退款期）结算，坚持单级直推实绩计酬，不设多级团队计酬结构。
       </div>
 </div>
-<footer><a href="#chapter-3">← 上一章</a><a href="#chapter-5">下一章 · 融资价值与资金用途 →</a></footer><small class="company">云南飞得很文化传媒有限公司</small></section><section class="chapter" id="chapter-5"><aside><a href="#contents">‹ 返回目录</a><span>望见·橙境　5 / 7</span></aside><header><small>第 05 章</small><h1>融资价值与资金用途</h1></header>
+<footer><a href="#chapter-3">← 上一章</a><a href="#chapter-5">下一章 · 融资价值与资金用途 →</a></footer><small class="company">云南飞得很文化传媒有限公司</small></section><section class="chapter" id="chapter-5"><aside><a href="#contents">‹ 返回目录</a><span>望见·橙境　5 / 7</span></aside><header><small>第 05 章</small><h1>融资价值：本轮早期融资的战略意义</h1></header>
 
 
 
@@ -309,22 +329,36 @@ img{background:#f2efe6}
       </div>
 </div>
 <footer><a href="#chapter-4">← 上一章</a><a href="#chapter-6">下一章 · 回报机制与同类平台参考 →</a></footer><small class="company">云南飞得很文化传媒有限公司</small></section><section class="chapter" id="chapter-6"><aside><a href="#contents">‹ 返回目录</a><span>望见·橙境　6 / 7</span></aside><header><small>第 06 章</small><h1>回报机制与同类平台参考</h1></header>
-<p class="sec-lead">遵循「按实结算、透明对账、灵活匹配」的回报原则，并附上大、中、小型同类平台的行业回报区间供客观参考。</p><h3>一、如何回报</h3><div class="dual-grid">
-<div class="box">
-<span class="tag tag-brand">经营性现金回报路径</span>
-<ul class="bullet">
-<li><strong>按实际经营回流结算：</strong>依据双方书面约定的合作范围与对账周期，按项目实际到账营收及经营净收益依约分配现金回报。</li>
-<li><strong>独立透明台账：</strong>合作涉及的订单流水、充值回款与对账凭证清晰可查，保障合作方知情权。</li>
-</ul>
+
+
+<div class="dual-grid return-ways">
+<div class="box highlight-brand">
+<h3>经营收益</h3>
+<p>按书面约定的合作范围和周期对账，以实际到账收入及经营净收益计算分配。订单、回款和凭证单独记录。</p>
 </div>
-<div class="box">
-<span class="tag tag-forest">业务联运与成长权益路径</span>
-<ul class="bullet">
-<li><strong>渠道与资源联运分账：</strong>携带高校、品牌或流量资源的合作方，可直接按联合运营项目或带单实绩即时分账。</li>
-<li><strong>进阶轮次优先权益：</strong>陪伴项目成长的早期伙伴，可在协议中约定后续进阶融资轮次的优先参与或估值优待权益。</li>
-</ul>
+<div class="box highlight-forest">
+<h3>渠道联运与后续权益</h3>
+<p>带来高校、品牌或流量资源的伙伴，可按联合项目或实际带单分账。后续轮次的优先参与或估值优待可在协议中另行约定。</p>
 </div>
-</div><h3>二、同类平台行业回报区间参考（大 / 中 / 小平台对照）</h3><details><summary><strong>大型头部平台</strong><br/><span>百万级以上付费用户</span></summary><p><b>典型业务特征与投入方式</b>重底层算力研发与全国大额广告买量，资本投入大；核心看规模壁垒与后期融资/并购估值溢价。</p><p><b>常见盈利与回流周期</b>前期投入期长，通常需 <strong>3–5 年以上</strong>，早期极少现金分红。</p><p><b>行业参考回报区间（非承诺）</b>成功跑出后股权估值弹性大（成长期可达 <strong>5–10 倍+</strong>），但早期淘汰风险与等待周期同步较高。</p></details><details><summary><strong>中型垂直平台</strong><br/><span>数万级活跃付费 + B端客户</span></summary><p><b>典型业务特征与投入方式</b>深耕短剧、漫剧、商用视觉等细分场景，软件订阅毛利约 50%–65%，叠加机构采买与培训形成稳定现金流。</p><p><b>常见盈利与回流周期</b>通常 <strong>1.5–3 年</strong>进入稳定盈利与持续现金分红阶段。</p><p><b>行业参考回报区间（非承诺）</b>年度经营性现金回报行业参考区间约 <strong>15%–35% / 年</strong>，或伴随进阶融资获得 <strong>2–4 倍</strong> 增值空间。</p></details><details open=""><summary><strong>早期小型垂直平台</strong><br/><span>本项目当前所处阶段</span></summary><p><b>典型业务特征与投入方式</b>轻资产起步、不拼高额买量，依托区域高校、主题赛事、OPC 实战课程与线上线下裂变快速启动付费转化。</p><p><b>常见盈利与回流周期</b>启动快、试错成本低，重在 <strong>6–18 个月</strong>内跑通现金回流与裂变复购。</p><p><b>行业参考回报区间（非承诺）</b>跑通后稳健期年度参考现金回报区间通常在 <strong>10%–25% / 年</strong>（视实际转化与裂变增速而定；迈入中型阶段后具备进一步放大弹性）。</p></details><p class="risk">风险提示：上表为基于行业同类 SaaS 工具及垂直内容平台公开经营特征整理的参考区间，不构成对本项目的固定收益承诺、保本保息借贷或业绩对赌。实际经营收益取决于市场推广、用户付费留存与商业转化情况。</p><footer><a href="#chapter-5">← 上一章</a><a href="#chapter-7">下一章 · 合作方式与流程 →</a></footer><small class="company">云南飞得很文化传媒有限公司</small></section><section class="chapter" id="chapter-7"><aside><a href="#contents">‹ 返回目录</a><span>望见·橙境　7 / 7</span></aside><header><small>第 07 章</small><h1>合作方式与流程</h1></header>
+</div>
+<h3>同类平台对比</h3>
+<p class="comparison-intro">本项目处于早期。选择阶段，查看收入来源、回款和风险。</p>
+<div aria-label="平台阶段" class="stages" role="group">
+<input checked="" id="early" name="phase" type="radio"/><label for="early">早期</label>
+<input id="middle" name="phase" type="radio"/><label for="middle">中型</label>
+<input id="large" name="phase" type="radio"/><label for="large">大型</label>
+<div class="stage early"><h4>早期平台 · 先看首单与复购</h4>
+<p>课程和会员能带来多少实收？扣掉招生、教学和算力成本后，每笔订单还剩多少？</p><p>判断能否持续回款，重点看首批学员是否续费，以及赛事参与者中有多少人成为付费用户。</p>
+<details><summary>查看参考区间（未经核实）</summary><p>现金回流与复购验证期 6–18 个月。稳定期年度现金回报 10%–25%。</p><p>缺少可核对的样本和计算依据，不能据此估算本项目收益或回本时间。</p></details></div>
+<div class="stage middle"><h4>中型平台 · 看续费与机构回款</h4>
+<p>个人订阅看续费率，高校和企业采购看合同金额、交付成本和到账日期。</p><p>即使签约金额增加，客户付款前，平台仍需垫付算力和交付费用。</p>
+<details><summary>查看参考区间（未经核实）</summary><p>订阅毛利率 50%–65%，稳定盈利期 1.5–3 年，年度现金回报 15%–35%，估值增值 2–4 倍。</p><p>缺少可核对的样本和计算依据，不能据此估算本项目收益或回本时间。</p></details></div>
+<div class="stage large"><h4>大型平台 · 看规模与现金流</h4>
+<p>扩大用户规模需要持续投入研发和推广。要看新增收入能否覆盖这些投入。</p><p>股权估值上升时，投资人未必收到现金。分红和股权退出需分别判断。</p>
+<details><summary>查看参考区间（未经核实）</summary><p>前期投入 3–5 年或更长，成长阶段估值增值 5–10 倍或更高。</p><p>缺少可核对的样本和计算依据，不能据此估算本项目收益或回本时间。</p></details></div>
+</div>
+<p class="return-note">项目收入到账后，还要扣除成本、核对净收益，才能按协议分配。实际回报和回本时间均有不确定性。</p>
+<footer><a href="#chapter-5">← 上一章</a><a href="#chapter-7">下一章 · 合作方式与流程 →</a></footer><small class="company">云南飞得很文化传媒有限公司</small></section><section class="chapter" id="chapter-7"><aside><a href="#contents">‹ 返回目录</a><span>望见·橙境　7 / 7</span></aside><header><small>第 07 章</small><h1>投资方式与开放合作路径</h1></header>
 
 
 
