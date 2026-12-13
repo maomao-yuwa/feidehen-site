@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>望见云 × 橙境（ÆRA）｜零垫资·抢时间作战图</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-soft: #f1f4f8;
+      --ink: #111827;
+      --ink-secondary: #4b5563;
+      --ink-muted: #6b7280;
+      --brand: #ea580c;       /* 橙境暖橙 */
+      --brand-soft: #fff3eb;
+      --brand-border: #fed7aa;
+      --blue: #0f4c81;        /* 海之诗深蓝 */
+      --blue-soft: #eef5fb;
+      --blue-border: #bfdbfe;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --border: #e5e7eb;
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 20px 16px 64px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* 顶部 Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b2545 0%, #133c68 58%, #1e293b 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 36px 32px 30px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(11, 37, 69, 0.18);
+      margin-bottom: 24px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      right: -80px;
+      top: -90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(234, 88, 12, 0.35), transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      color: #fb923c;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .kpi {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 14px 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .kpi-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .kpi-num em {
+      font-style: normal;
+      color: #fb923c;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* 通用区块 */
+    .section {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .sec-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .sec-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .sec-tag {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* 流程图：一鱼三吃 */
+    .flow-wrap {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .flow-card {
+      border-radius: 16px;
+      padding: 18px 16px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flow-card.main {
+      background: var(--brand-soft);
+      border-color: var(--brand-border);
+    }
+
+    .flow-card.mid {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+    }
+
+    .flow-card.end {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+
+    .flow-step {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      opacity: 0.75;
+    }
+
+    .flow-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .flow-list {
+      list-style: none;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      display: grid;
+      gap: 6px;
+    }
+
+    .flow-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .flow-list li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      font-weight: 900;
+      color: var(--brand);
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9ca3af;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    /* 双轨对比 */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .track-card {
+      border-radius: 16px;
+      padding: 20px;
+      border: 1.5px solid var(--border);
+      position: relative;
+    }
+
+    .track-card.a {
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 42%);
+      border-color: #bfdbfe;
+    }
+
+    .track-card.b {
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 42%);
+      border-color: #fed7aa;
+    }
+
+    .track-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .track-card.a .track-pill { background: #dbeafe; color: #1e40af; }
+    .track-card.b .track-pill { background: #ffedd5; color: #9a3412; }
+
+    .track-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .track-who {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .mini-box {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-bottom: 10px;
+    }
+
+    .mini-box strong {
+      display: block;
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .cost-zero {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 6px 12px;
+      border-radius: 10px;
+      margin-top: 4px;
+    }
+
+    /* 四大变现池 */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .money-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      background: #fafafa;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .money-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+    }
+
+    .money-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .money-icon {
+      font-size: 22px;
+    }
+
+    .money-speed {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .money-card h4 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .money-card p {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* 5 张王牌 + vs LibTV */
+    .cards-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .ace {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .ace-ico {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .ace h5 {
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .ace p {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .vs-banner {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .vs-left {
+      border-right: 1px solid rgba(255,255,255,0.16);
+      padding-right: 16px;
+    }
+
+    .vs-left .tag {
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .vs-left h4 {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .vs-right {
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .vs-right span {
+      color: #fb923c;
+      font-weight: 700;
+    }
+
+    /* 5 大疑虑 Q&A 手风琴 */
+    .qa-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-toggle-all {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .btn-toggle-all:hover {
+      background: #e5e7eb;
+    }
+
+    .qa-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .qa-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .qa-q {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 15px 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-family: inherit;
+    }
+
+    .qa-q:hover {
+      background: #f9fafb;
+    }
+
+    .qa-badge {
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .qa-q-text {
+      flex: 1;
+    }
+
+    .qa-q-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .qa-q-short {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .qa-chevron {
+      font-size: 16px;
+      color: var(--ink-muted);
+      transition: transform 0.2s ease;
+      margin-top: 2px;
+    }
+
+    .qa-item.open .qa-chevron {
+      transform: rotate(180deg);
+    }
+
+    .qa-a {
+      display: none;
+      padding: 0 18px 16px 56px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+
+    .qa-item.open .qa-a {
+      display: block;
+    }
+
+    /* 底部极简拍板卡 */
+    .decision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .dec-card {
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 2px solid;
+    }
+
+    .dec-card.fast {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+
+    .dec-card.fallback {
+      background: var(--brand-soft);
+      border-color: var(--brand-border);
+    }
+
+    .dec-label {
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .dec-card.fast .dec-label { color: var(--green); }
+    .dec-card.fallback .dec-label { color: var(--brand); }
+
+    .dec-card h4 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .dec-card p {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 24px;
+    }
+
+    /* 移动端适配 */
+    @media (max-width: 780px) {
+      .hero { padding: 26px 20px; }
+      .hero-kpis { grid-template-columns: 1fr; }
+      .flow-wrap { grid-template-columns: 1fr; }
+      .flow-arrow { transform: rotate(90deg); padding: 2px 0; }
+      .two-col, .grid-4, .decision-grid, .vs-banner { grid-template-columns: 1fr; }
+      .vs-left { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.16); padding-right: 0; padding-bottom: 12px; }
+      .cards-5 { grid-template-columns: repeat(2, 1fr); }
+      .sec-tag { display: none; }
+      .qa-a { padding-left: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 顶部 Hero -->
+    <header class="hero">
+      <div class="badge">🎯 云南飞得很 · 内部讨论备选方案（3 分钟看懂版）</div>
+      <h1>望见云 × 橙境（ÆRA）<br/><span>零垫资 · 抢时间</span> 作战图</h1>
+      <p class="hero-sub">
+        核心共识：零数据阶段不拿熟人散户股权、不烧钱跟大厂拼公海拉新。用「换维 20 万单」做引擎，用「双轨制」实现零算力垫资，用「B 端批发」30 天内把现金流转起来。
+      </p>
+      <div class="hero-kpis">
+        <div class="kpi">
+          <div class="kpi-num"><em>0 元</em> 算力垫资</div>
+          <div class="kpi-label">老手自带 API Key，小白先收钱后买算力</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num"><em>1 鱼 3 吃</em> 闭环</div>
+          <div class="kpi-label">换维 20 万单同时喂养商单、平台、培训</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num"><em>100%</em> 握紧控制权</div>
+          <div class="kpi-label">先跑出真实付费数据，远离散户扯皮</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 模块 1：一图看懂总思路 -->
+    <section class="section">
+      <div class="sec-head">
+        <div class="sec-num">1</div>
+        <h2 class="sec-title">总思路：三条线不再打架，拧成一根绳</h2>
+        <span class="sec-tag">一鱼三吃</span>
+      </div>
+
+      <div class="flow-wrap">
+        <div class="flow-card main">
+          <div>
+            <div class="flow-step">STEP 1 · 点火引擎</div>
+            <div class="flow-title">咬死换维 20 万 AI 漫剧单</div>
+            <ul class="flow-list">
+              <li>用「算力启动金」锁死 30%–50% 前置款</li>
+              <li>边做边录屏（严格脱敏）</li>
+              <li>沉淀出全网最稀缺的「20 万实战工作流案例」</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flow-arrow">➜</div>
+
+        <div class="flow-card mid">
+          <div>
+            <div class="flow-step">STEP 2 · 零成本放大</div>
+            <div class="flow-title">双轨推流 + 借渠道批发</div>
+            <ul class="flow-list">
+              <li>找 50 个垂类小博主：自带 Key 测评 + 卖货分佣</li>
+              <li>趁瓦猫大赛尾声：1 场免费拆解直播立刻收割</li>
+              <li>OPC 改卖企业内训 & 机构分成拼班</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flow-arrow">➜</div>
+
+        <div class="flow-card end">
+          <div>
+            <div class="flow-step">STEP 3 · 现金流回血</div>
+            <div class="flow-title">拿真钱 + 跑出真实数据</div>
+            <ul class="flow-list">
+              <li>30 天内冲出多笔确定性现金回款</li>
+              <li>橙境沉淀首批真实付费活跃用户</li>
+              <li>手里有数据、有现金，进可攻退可守</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 2：双轨制解决“垫不起算力” -->
+    <section class="section">
+      <div class="sec-head">
+        <div class="sec-num">2</div>
+        <h2 class="sec-title">核心破局：连免费积分都送不起，怎么推？</h2>
+        <span class="sec-tag">双轨零垫资</span>
+      </div>
+
+      <div class="two-col">
+        <div class="track-card a">
+          <span class="track-pill">轨 A · 专业创作者 / 小博主 / B 端工作室</span>
+          <h3>自带 API Key 模式（插自己的油卡）</h3>
+          <div class="track-who">把橙境当成专业跑车，用户填自己在大厂申请的 API Key，按官方原价扣费。</div>
+
+          <div class="mini-box">
+            <strong>我们给小博主的 3 样「0 成本筹码」：</strong>
+            ① 橙境免费 Pro 会员权限<br/>
+            ② 20 万级「真人转 AI 漫剧」基础模板（帮他涨粉）<br/>
+            ③ 专属邀请码：带单买课/充值分 <b>20%–30% 现金</b>
+          </div>
+
+          <div class="cost-zero">✅ 算力垫资：0 元 ｜ 广告费：0 元</div>
+        </div>
+
+        <div class="track-card b">
+          <span class="track-pill">轨 B · 纯小白 / 学生 / OPC 培训学员</span>
+          <h3>省心包油模式（先收钱，后买算力）</h3>
+          <div class="track-who">小白懒得配 Key，直接微信扫码买积分包或 999 实战课，开箱即用。</div>
+
+          <div class="mini-box">
+            <strong>铁律：免费引流绝不送积分，只送模板和教程</strong>
+            学员交完 <b>999 元</b> 学费当天，现划 <b>100–150 元</b> 充 API 给学员用 → 每招 10 人净留 <b>8,500+ 元现金</b>！
+          </div>
+
+          <div class="cost-zero">✅ 永远先收后付 ｜ 0 本金风险</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 3：四大快钱变现池 -->
+    <section class="section">
+      <div class="sec-head">
+        <div class="sec-num">3</div>
+        <h2 class="sec-title">最终怎么变现？告别慢零售，主打 4 条快钱池</h2>
+        <span class="sec-tag">30 天抢时间</span>
+      </div>
+
+      <div class="grid-4">
+        <div class="money-card">
+          <div class="money-top">
+            <span class="money-icon">🎬</span>
+            <span class="money-speed">7–14 天见钱 · 大头</span>
+          </div>
+          <h4>1. B 端商单 + 算力预存池</h4>
+          <p>死磕换维 20 万漫剧单，用「专属算力账户预存」拿 30%–50% 前置款；跑顺后复制给其他短剧/影视公司。</p>
+        </div>
+
+        <div class="money-card">
+          <div class="money-top">
+            <span class="money-icon">🏢</span>
+            <span class="money-speed">10–20 天 · 批发快钱</span>
+          </div>
+          <h4>2. 企业内训 + 渠道分成拼班</h4>
+          <p>卖 <b>1.5万–3万/场</b> 企业 AI 影视内训（谈 1 家 = 招 25 个散客）；找高校/商会/机构给 <b>30%–40% 分润</b> 拼班。</p>
+        </div>
+
+        <div class="money-card">
+          <div class="money-top">
+            <span class="money-icon">🔥</span>
+            <span class="money-speed">3–7 天 · 现成流量</span>
+          </div>
+          <h4>3. 瓦猫大赛尾声直播收割</h4>
+          <p>趁大赛热度未散，做 1 场 60 分钟漫剧拆解公开课，直接转化 199/299 会员包或 699/999 实战营。</p>
+        </div>
+
+        <div class="money-card">
+          <div class="money-top">
+            <span class="money-icon">♻️</span>
+            <span class="money-speed">长期资产 · 活循环</span>
+          </div>
+          <h4>4. 橙境会员订阅 + 赛事冠名</h4>
+          <p>老手按月付软件会员费，小白续费积分包；现有推介页改谈 <b>3万–5万/场</b> 垂直 AI 赛事品牌冠名。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 4：橙境的 5 张王牌 & 面对 LibTV 怎么打 -->
+    <section class="section">
+      <div class="sec-head">
+        <div class="sec-num">4</div>
+        <h2 class="sec-title">为什么别人要用橙境？我们和 LibTV 怎么错位？</h2>
+        <span class="sec-tag">核心护城河</span>
+      </div>
+
+      <div class="cards-5">
+        <div class="ace">
+          <div class="ace-ico">🧩</div>
+          <h5>多模型一画布</h5>
+          <p>Seedream/可灵/Seedance/Wan/音频全串联，不切网页不倒文件</p>
+        </div>
+        <div class="ace">
+          <div class="ace-ico">🎥</div>
+          <h5>真剧组审片</h5>
+          <p>图上涂鸦画运镜、三态场记（过了/保留/没过）、场组一键打包</p>
+        </div>
+        <div class="ace">
+          <div class="ace-ico">🔗</div>
+          <h5>@图稳定溯源</h5>
+          <p>改上游素材下游不乱，每一帧参数与血缘随时可倒查</p>
+        </div>
+        <div class="ace">
+          <div class="ace-ico">✂️</div>
+          <h5>生成剪辑一体</h5>
+          <p>内置横竖屏多轨剪辑 + 电影级 LUT 调色，成片一键回写画布</p>
+        </div>
+        <div class="ace">
+          <div class="ace-ico">📦</div>
+          <h5>跨集资产库</h5>
+          <p>角色/场景/道具跨项目复用，专为几十集的系列漫剧而生</p>
+        </div>
+      </div>
+
+      <div class="vs-banner">
+        <div class="vs-left">
+          <div class="tag">清醒认知 · 面对 LibTV 等大厂竞品</div>
+          <h4>绝不在公海烧钱拼通用 C 端，专吃大厂吃不到的 3 块肉！</h4>
+        </div>
+        <div class="vs-right">
+          <div><span>① 工具 + 导演交付打包：</span>LibTV 只卖空锤子，我们卖“能接 20 万商单的工作流 + 手把手带教”。</div>
+          <div><span>② B 端版权隐私与定制：</span>影视公司怕真人剧素材上传公有云泄密，我们能给独立空间 + 专属定制 + 自带 Key。</div>
+          <div><span>③ 本地与垂直生态：</span>昆明/云南本地政企、文旅、高校、瓦猫大赛及线下小班，大厂沉不下来做重服务。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 5：伙伴最担心的 5 个问题（点击展开） -->
+    <section class="section">
+      <div class="sec-head">
+        <div class="sec-num">5</div>
+        <h2 class="sec-title">伙伴们一定会问的 5 个问题（先看绿字结论）</h2>
+        <span class="sec-tag">点开看细节</span>
+      </div>
+
+      <div class="qa-toolbar">
+        <button class="btn-toggle-all" id="toggleAllBtn">展开全部细节</button>
+      </div>
+
+      <div class="qa-list">
+        <div class="qa-item">
+          <button class="qa-q" type="button">
+            <span class="qa-badge">Q1</span>
+            <div class="qa-q-text">
+              <div class="qa-q-title">用别人自己的 API Key 在我们平台上跑，人家愿意吗？</div>
+              <div class="qa-q-short">结论：小白不愿意（卖省心包），但老手、小博主、B 端公司非常愿意！</div>
+            </div>
+            <span class="qa-chevron">▾</span>
+          </button>
+          <div class="qa-a">
+            老手知道市面上很多平台卖积分是加价 2–3 倍卖的。允许填自己的 API Key 按大厂原价扣费，他们反而觉得我们实在透明、不用担心给新平台充钱打水漂；而且很多大厂新号本身送免费额度，他们零成本就能试橙境。
+          </div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-q" type="button">
+            <span class="qa-badge">Q2</span>
+            <div class="qa-q-text">
+              <div class="qa-q-title">模型和价格跟大厂一样，别人为什么要用我们的小平台？</div>
+              <div class="qa-q-short">结论：大厂卖的是“单点抽卡”，橙境卖的是“能交 20 万商单的导演流水线”。</div>
+            </div>
+            <span class="qa-chevron">▾</span>
+          </button>
+          <div class="qa-a">
+            大厂之间互相封杀，用网页抽卡一天只能磕磕绊绊出 5 个镜头，文件夹乱成一锅粥；在橙境里多模型串联 + 场记审片 + 内置专业剪辑台，一天能井井有条出 30 个镜头直接交付。省下来的时间和返工成本，就是别人用橙境的理由。
+          </div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-q" type="button">
+            <span class="qa-badge">Q3</span>
+            <div class="qa-q-text">
+              <div class="qa-q-title">接 API Key 会不会变成跟大厂正面竞争？</div>
+              <div class="qa-q-short">结论：完全不会！对大模型大厂我们是帮卖算力的盟友，对 LibTV 是错位服务 B 端和渠道。</div>
+            </div>
+            <span class="qa-chevron">▾</span>
+          </button>
+          <div class="qa-a">
+            用户刷自己的 Key，钱进了火山/可灵/阿里云的口袋，大厂巴不得越多工具接他们越好。而我们开自带 Key 不是为了去公海抢白嫖散客，是为了零成本服务 B 端大客户、合作小博主和进阶学员。
+          </div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-q" type="button">
+            <span class="qa-badge">Q4</span>
+            <div class="qa-q-text">
+              <div class="qa-q-title">现在 AI 这么强，平台推出去会不会被别人轻松逆向偷走耀辉的心血？</div>
+              <div class="qa-q-short">结论：只开云端网页账号（aereai.cn）、不发本地源码，绝对偷不走核心底座！</div>
+            </div>
+            <span class="qa-chevron">▾</span>
+          </button>
+          <div class="qa-a">
+            别人打开网页最多看到表面按钮布局（皮毛），AI 顶多仿个“看着像的假花架子”。耀辉花几个月死磕的后端多模型调度、版本血缘、防冲突机制、WebGL 与 FFmpeg 渲染管线、173 项单元测试打磨的稳定性，全跑在我们自己服务器上，外面碰都碰不到。再加上前端常规打包混淆、核心漫剧提示词做黑盒封装，非常安全。真正可惜的是捂在手里错过了窗口期。
+          </div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-q" type="button">
+            <span class="qa-badge">Q5</span>
+            <div class="qa-q-text">
+              <div class="qa-q-title">为什么现在不先找身边的熟人投资人投点钱缓解压力？</div>
+              <div class="qa-q-short">结论：零数据阶段拿熟人散户股权钱，极易变成“我们干活、人家扯皮分钱”。</div>
+            </div>
+            <span class="qa-chevron">▾</span>
+          </button>
+          <div class="qa-a">
+            真要跟身边老板合作，把推介页里的合作方式聚焦到「带项目拿返点」「预付算力」「出资冠名办一场 AI 赛」上，既能拿到真现金，又不稀释股权、不给自己埋长期内耗的雷。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 6：极简拍板行动卡 -->
+    <section class="section">
+      <div class="sec-head">
+        <div class="sec-num">6</div>
+        <h2 class="sec-title">怎么选？给耀辉和大家一个极简拍板标准</h2>
+        <span class="sec-tag">1 分钟定方向</span>
+      </div>
+
+      <div class="decision-grid">
+        <div class="dec-card fast">
+          <div class="dec-label">🟢 方案 A（如果技术改动只需 1–2 天）</div>
+          <h4>立刻加上「自带 API Key + 简单邀请码」</h4>
+          <p>双轨同步开跑：一边咬死换维 20 万首付，一边零成本找 50 个垂类小博主测评带货 + 大赛尾声直播转化 + 谈 B 端内训。</p>
+        </div>
+
+        <div class="dec-card fallback">
+          <div class="dec-label">🟠 方案 B（如果改架构要折腾一两周）</div>
+          <h4>先砍掉自带 Key，死磕最快见现金的 2 件事</h4>
+          <p>不耽误工期！全部精力先干：① 跑顺换维 20 万转绘流程拿首付款；② 培训/内训/大赛直播全部走「先收钱，当天现买小额算力」。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      云南飞得很文化传媒有限公司 · 内部策略备选图（2026-12-13）｜可直接转发微信或手机打开阅读
+    </div>
+  </div>
+
+  <script>
+    const items = document.querySelectorAll('.qa-item');
+    items.forEach(item => {
+      item.querySelector('.qa-q').addEventListener('click', () => {
+        item.classList.toggle('open');
+      });
+    });
+
+    const toggleAllBtn = document.getElementById('toggleAllBtn');
+    let allOpen = false;
+    toggleAllBtn.addEventListener('click', () => {
+      allOpen = !allOpen;
+      items.forEach(item => item.classList.toggle('open', allOpen));
+      toggleAllBtn.textContent = allOpen ? '收起全部细节' : '展开全部细节';
+    });
+  </script>
+</body>
+</html>
