@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>望见云 × 橙境（ÆRA）｜线下破局·以训带产推广方案</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --soft: #f1f5f9;
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --ink-muted: #64748b;
+      --brand: #ea580c;
+      --brand-soft: #fff3eb;
+      --brand-border: #fed7aa;
+      --blue: #0f4c81;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 20px 16px 64px;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b2545 0%, #153e75 55%, #1e293b 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 34px 30px 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(11, 37, 69, 0.18);
+      margin-bottom: 22px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 340px; height: 340px;
+      right: -90px; top: -100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(234, 88, 12, 0.34), transparent 70%);
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fde68a;
+      font-size: 13px; font-weight: 600;
+      padding: 5px 12px; border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(23px, 4vw, 33px);
+      font-weight: 800; line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .hero h1 span { color: #fb923c; }
+    .hero-sub {
+      font-size: 15px; color: rgba(255,255,255,0.84);
+      max-width: 720px; margin-bottom: 22px;
+    }
+    .hero-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .h-step {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .h-step b { display: block; font-size: 15px; color: #fb923c; margin-bottom: 2px; }
+    .h-step span { font-size: 12.5px; color: rgba(255,255,255,0.84); }
+
+    /* Section */
+    .section {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .sec-head {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 18px;
+    }
+    .sec-num {
+      width: 30px; height: 30px; border-radius: 10px;
+      background: var(--brand); color: #fff;
+      font-weight: 800; font-size: 14px;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .sec-title { font-size: 19px; font-weight: 800; }
+    .sec-tag {
+      margin-left: auto;
+      font-size: 12px; font-weight: 600;
+      color: var(--blue); background: var(--blue-soft);
+      padding: 4px 10px; border-radius: 999px;
+    }
+
+    /* 3类客户卡片 */
+    .client-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .c-card {
+      border-radius: 16px;
+      padding: 18px 16px;
+      border: 1.5px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .c-card.edu { background: linear-gradient(180deg, #eff6ff 0%, #fff 36%); border-color: var(--blue-border); }
+    .c-card.gov { background: linear-gradient(180deg, #fff3eb 0%, #fff 36%); border-color: var(--brand-border); }
+    .c-card.biz { background: linear-gradient(180deg, #ecfdf5 0%, #fff 36%); border-color: var(--green-border); }
+
+    .c-head { display: flex; align-items: center; gap: 8px; }
+    .c-ico { font-size: 24px; }
+    .c-head h3 { font-size: 16.5px; font-weight: 800; }
+    .c-sub { font-size: 12.5px; color: var(--ink-muted); }
+
+    .c-block {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .c-block strong {
+      display: block; font-size: 12.5px; color: var(--ink); margin-bottom: 3px;
+    }
+    .c-alert {
+      font-size: 12.5px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-weight: 600;
+    }
+
+    /* 四层变现漏斗 */
+    .ladder {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .l-card {
+      border-radius: 16px;
+      padding: 16px 14px;
+      border: 1.5px solid var(--border);
+      background: var(--soft);
+      display: flex; flex-direction: column;
+    }
+    .l-card.l1 { background: #f8fafc; }
+    .l-card.l2 { background: var(--blue-soft); border-color: var(--blue-border); }
+    .l-card.l3 { background: var(--purple-soft); border-color: var(--purple-border); }
+    .l-card.l4 { background: var(--brand-soft); border-color: var(--brand-border); }
+
+    .l-lv {
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em;
+      margin-bottom: 6px; opacity: 0.8;
+    }
+    .l-card h4 { font-size: 15.5px; font-weight: 800; margin-bottom: 6px; }
+    .l-card p { font-size: 13px; color: var(--ink-2); flex: 1; }
+    .l-price {
+      margin-top: 10px;
+      font-size: 12px; font-weight: 700;
+      padding: 5px 8px; border-radius: 8px;
+      background: rgba(255,255,255,0.85);
+      color: var(--ink);
+    }
+
+    /* Skill 亮点条 */
+    .skill-bar {
+      margin-top: 14px;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    }
+    .skill-bar b { color: #fb923c; font-size: 14px; }
+    .s-pill {
+      font-size: 12.5px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 4px 10px; border-radius: 999px;
+      color: #f8fafc;
+    }
+
+    /* 双向破局 4 锦囊 */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .tip {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fafafa;
+    }
+    .tip h4 {
+      font-size: 15px; font-weight: 800; margin-bottom: 6px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .tip p { font-size: 13.5px; color: var(--ink-2); }
+
+    /* 三档柔性预算 */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .tier {
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+    }
+    .tier .t-tag {
+      font-size: 12px; font-weight: 800; color: var(--brand); margin-bottom: 4px;
+    }
+    .tier h5 { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+    .tier p { font-size: 13px; color: var(--ink-2); }
+
+    /* 30 天路线图 */
+    .road {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .r-box {
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+    }
+    .r-week {
+      display: inline-block;
+      font-size: 12px; font-weight: 800;
+      background: var(--blue); color: #fff;
+      padding: 3px 10px; border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .r-box h4 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+    .r-box ul {
+      list-style: none; font-size: 13px; color: var(--ink-2);
+      display: grid; gap: 5px;
+    }
+    .r-box li { padding-left: 14px; position: relative; }
+    .r-box li::before {
+      content: "•"; position: absolute; left: 2px; color: var(--brand); font-weight: 900;
+    }
+
+    .footer {
+      text-align: center; font-size: 12.5px; color: var(--ink-muted); margin-top: 22px;
+    }
+
+    @media (max-width: 820px) {
+      .hero { padding: 26px 20px; }
+      .hero-steps, .client-grid, .ladder, .tips-grid, .tier-grid, .road {
+        grid-template-columns: 1fr;
+      }
+      .sec-tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="badge">🎯 云南飞得很文化传媒 · 线下破局方案（内部讨论版）</div>
+      <h1>暂缓线上内卷 · 聚焦本地线下<br/><span>以训带产 · 从线下到线上</span></h1>
+      <p class="hero-sub">
+        发挥飞得很 20 年本地政企与高校信任背书，以免费/低价实战培训为切入点，推橙境（ÆRA）可视化平台实现算力变现，叠加专业 CLI/Skill 与 1v1 指导做高毛利增值。
+      </p>
+      <div class="hero-steps">
+        <div class="h-step"><b>① 培训破冰</b><span>免费/微利进高校与政企，0 门槛建立信任</span></div>
+        <div class="h-step"><b>② 平台落地</b><span>现场用橙境出宣传片/VLOG，沉淀真实账号</span></div>
+        <div class="h-step"><b>③ 算力复购</b><span>订阅包/积分池持续变现，坚持先收后充</span></div>
+        <div class="h-step"><b>④ 增值拔高</b><span>CLI/Skill 套件 + 导演 1v1 作品指导</span></div>
+      </div>
+    </header>
+
+    <!-- 1. 三类目标客户 -->
+    <section class="section">
+      <div class="sec-head">
+        <div class="sec-num">1</div>
+        <h2 class="sec-title">三类核心客户怎么打？（课程差异 × 经费接口 × 合规红线）</h2>
+        <span class="sec-tag">一类一策</span>
+      </div>
+
+      <div class="client-grid">
+        <!-- 高校 -->
+        <div class="c-card edu">
+          <div class="c-head">
+            <span class="c-ico">🎓</span>
+            <div>
+              <h3>本地高校（校企合作）</h3>
+              <div class="c-sub">传媒 / 影视 / 动画 / 新媒体院系</div>
+            </div>
+          </div>
+          <div class="c-block">
+            <strong>对方要什么（政策接口）</strong>
+            产教融合、双创指标、高质量毕业设计与国赛/省赛获奖作品。
+          </div>
+          <div class="c-block">
+            <strong>定制培训内容</strong>
+            《AI 影视全流程实战工作坊》：剧本 → 橙境画布 → 可视化剪辑 → 参赛成片。
+          </div>
+          <div class="c-block">
+            <strong>钱从哪块经费出？</strong>
+            产教融合专项、实训室教学软件/年度教学算力池、双创培训费、行业导师外聘课酬。
+          </div>
+        </div>
+
+        <!-- 政企 -->
+        <div class="c-card gov">
+          <div class="c-head">
+            <span class="c-ico">🏛️</span>
+            <div>
+              <h3>政企老客户（优先切入）</h3>
+              <div class="c-sub">税务 / 公安 / 文旅 / 国企宣传口</div>
+            </div>
+          </div>
+          <div class="c-block">
+            <strong>对方要什么（痛点接口）</strong>
+            普法/反诈/税宣/汇报片任务重、预算紧、外包改稿慢；响应“新质生产力赋能宣传”。
+          </div>
+          <div class="c-block">
+            <strong>定制培训内容</strong>
+            《政务/普法宣传片 AI 极速生产》：政策转脚本 → 合规自检 → 橙境可视化快剪。
+          </div>
+          <div class="c-block">
+            <strong>钱从哪块经费出？</strong>
+            年度宣传经费、普法科普专项、工会/干部技能培训费（拆分为 1–5 万免招标小额采购）。
+          </div>
+          <div class="c-alert">
+            ⚠️ 红线：严禁涉密资料与真实案件/隐私上公网！全程只用公开政策通稿演示。
+          </div>
+        </div>
+
+        <!-- 商业企业 -->
+        <div class="c-card biz">
+          <div class="c-head">
+            <span class="c-ico">🏢</span>
+            <div>
+              <h3>本地成长型商业企业</h3>
+              <div class="c-sub">文旅 / 消费品 / 环保 / 教培 / MCN</div>
+            </div>
+          </div>
+          <div class="c-block">
+            <strong>对方要什么（痛点接口）</strong>
+            想做短视频与宣传片引流，养不起摄制团队、外包一条太贵。
+          </div>
+          <div class="c-block">
+            <strong>定制培训内容</strong>
+            《企业自媒体与品牌宣传片 AI 实战》：品牌资产库 + 橙境可视化剪辑 + 批量 VLOG。
+          </div>
+          <div class="c-block">
+            <strong>钱从哪块经费出？</strong>
+            市场营销费、企业内训经费、商协会联合补贴拼班（直接算省下多少外包费）。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 四层产品与变现阶梯 -->
+    <section class="section">
+      <div class="sec-head">
+        <div class="sec-num">2</div>
+        <h2 class="sec-title">产品与四层变现阶梯（从免费进门 → 高毛利收钱）</h2>
+        <span class="sec-tag">核心壁垒</span>
+      </div>
+
+      <div class="ladder">
+        <div class="l-card l1">
+          <div class="l-lv">L1 · 敲门砖</div>
+          <h4>线下赋能课 / 公益沙龙</h4>
+          <p>2–3 小时带现场人员亲手做出第一条宣传片或 VLOG，建立极强体感。</p>
+          <div class="l-price">💰 免费或微利（能收最好，重在圈人）</div>
+        </div>
+
+        <div class="l-card l2">
+          <div class="l-lv">L2 · 高频现金流</div>
+          <h4>橙境平台算力变现</h4>
+          <p>可视化画布 + 内置多轨剪辑台，用于单位日常宣传片、VLOG 制作。</p>
+          <div class="l-price">💰 个人积分包 / 部门算力池 / 教学年包</div>
+        </div>
+
+        <div class="l-card l3">
+          <div class="l-lv">L3 · 高毛利增值</div>
+          <h4>CLI 控制台 & 影视 Skill</h4>
+          <p>把飞得很 20 年一线经验封装成标准化专业套件，普通工具根本没有。</p>
+          <div class="l-price">💰 按模块 / 按年订阅开通</div>
+        </div>
+
+        <div class="l-card l4">
+          <div class="l-lv">L4 · 顶级高客单</div>
+          <h4>1v1 作品指导 & 监制</h4>
+          <p>单位冲省级评优、高校冲国赛金奖、企业重要大片的导演一对一陪跑。</p>
+          <div class="l-price">💰 单项 5,000–50,000+ 元</div>
+        </div>
+      </div>
+
+      <div class="skill-bar">
+        <b>🔥 我们的独家 Skill 增值武器库：</b>
+        <span class="s-pill">编剧工作台 Skill</span>
+        <span class="s-pill">导演分镜 Skill</span>
+        <span class="s-pill">美术资产交付 Skill</span>
+        <span class="s-pill">后期与音频制作 Skill</span>
+        <span class="s-pill">中文去 AI 化改写</span>
+        <span class="s-pill">政法/政务合规自检 Skill（体制内刚需）</span>
+      </div>
+    </section>
+
+    <!-- 3. 双向破局：帮对方解决怎么立项、怎么报销 -->
+    <section class="section">
+      <div class="sec-head">
+        <div class="sec-num">3</div>
+        <h2 class="sec-title">降低谈判门槛：替对方解决“怎么立项、怎么报销”</h2>
+        <span class="sec-tag">双向思考</span>
+      </div>
+
+      <div class="tips-grid">
+        <div class="tip">
+          <h4>📄 1. 替经办人写好「1 页纸立项理由」</h4>
+          <p>给高校写“产教融合与新文科 AI 实训”；给政企写“新质生产力赋能政务宣传降本增效”。对方拿去直接找领导签字，不用自己写材料。</p>
+        </div>
+        <div class="tip">
+          <h4>🧾 2. 开票类目提前精准对齐</h4>
+          <p>统一以「云南飞得很文化传媒有限公司」对接，匹配对方财务科目：<b>培训服务费 / 信息技术服务费 / 视频制作及技术咨询费 / 软件算力服务费</b>。</p>
+        </div>
+        <div class="tip">
+          <h4>🎬 3. 带一条“现做好的 60 秒样片”去拜访</h4>
+          <p>去见税务/公安/高校前，先拿对方上周公开推文，用橙境 30 分钟做好一条 60 秒成品带过去直接放——比讲 100 页 PPT 管用十倍。</p>
+        </div>
+        <div class="tip">
+          <h4>🛡️ 4. 守住“零垫资”算力铁律</h4>
+          <p>免费沙龙只演示、不滥发大额免费积分；单位/高校算力池一律<b>先签单收款、后采购 API</b>，或支持对方自带 API Key。</p>
+        </div>
+      </div>
+
+      <div class="tier-grid">
+        <div class="tier">
+          <div class="t-tag">档位 1 · 0 预算也能启动</div>
+          <h5>公益赋能课（换人头）</h5>
+          <p>免费送半天课 + 1 条示范片 → 换对方组织 30–50 人实操注册，转化后续算力包。</p>
+        </div>
+        <div class="tier">
+          <div class="t-tag">档位 2 · 1–3 万元（免招标快签）</div>
+          <h5>部门年度宣传赋能包</h5>
+          <p>2 次定制培训 + 部门年度算力池 + 政务/企宣专属 Skill 权限。</p>
+        </div>
+        <div class="tier">
+          <div class="t-tag">档位 3 · 5–20 万元（专项采购）</div>
+          <h5>实训共建 / 专属工作流</h5>
+          <p>校企实训基地共建或企业专属工作流定制 + 全年算力池 + 重大作品 1v1 指导。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 30 天执行路线 -->
+    <section class="section">
+      <div class="sec-head">
+        <div class="sec-num">4</div>
+        <h2 class="sec-title">接下来 30 天怎么动起来？</h2>
+        <span class="sec-tag">立刻落地</span>
+      </div>
+
+      <div class="road">
+        <div class="r-box">
+          <span class="r-week">第 1 周 · 备弹药</span>
+          <h4>做好 3 条样片 + 2 份敲门砖</h4>
+          <ul>
+            <li>高校 / 政企 / 商企各做 1 条 60 秒示范片</li>
+            <li>准备好 1 页纸高校建议书 & 政企邀请函</li>
+            <li>选定现场演示的 3 个杀手锏 Skill</li>
+          </ul>
+        </div>
+        <div class="r-box">
+          <span class="r-week">第 2 周 · 老客破冰</span>
+          <h4>约见最有信任的 10 家老客户</h4>
+          <ul>
+            <li>盘点税务、公安、国企、高校熟人名单</li>
+            <li>带着提前做好的样片逐一登门回访</li>
+            <li>锁定本月内落地 2–3 场首秀</li>
+          </ul>
+        </div>
+        <div class="r-box">
+          <span class="r-week">第 3–4 周 · 线下反哺线上</span>
+          <h4>打响样板场 + 沉淀线上口碑</h4>
+          <ul>
+            <li>落地首场高校班与政企沙龙，现场促活</li>
+            <li>推进部门算力包 / Skill 订阅转化</li>
+            <li>现场花絮与脱敏成片回流线上账号吸客</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      云南飞得很文化传媒有限公司 · 望见云 × 橙境（ÆRA）线下推广内部方案（2026-12-14）
+    </div>
+  </div>
+</body>
+</html>
