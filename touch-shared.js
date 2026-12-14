@@ -507,6 +507,17 @@
       "AI广告作品获“安慕希×即梦整颗蓝莓酸奶AI创作大赛”整颗蓝莓荣耀奖；AI短视频《身边的光》获云南福彩征文、短视频大赛优秀奖。"
     ],
     "portrait": "assets/v12-team/zhang.jpg"
+  },
+  "team-feng": {
+    "name": "冯筱帅",
+    "role": "企划运营",
+    "summary": "毕业于云南师范大学艺术学院、昆明理工大学设计学院，WBSA商务策划师。曾在广告、实业集团及大型房地产企业从事品牌、营销与项目策划，具备从前期定位到运营推进的完整经验。",
+    "notes": [
+      "品牌与商业项目：《嘉华饼屋》《领袖卡布里咖啡西餐厅》",
+      "大型地产策划项目：思茅半山印象、思茅中心商务区、景洪假日湾、昆明上东城、保利宁湖峰境、保利宁湖壹号、保利大家、保利六合等。",
+      "曾参与策划运营项目总投资规模超过百亿元，主要负责项目定位、品牌表达、营销策略与运营推进。"
+    ],
+    "portrait": "assets/v12-team/feng.jpg"
   }
 };
     const COMPANY_INTRO = '扎根云南昆明——既有近二十年传统影视导演、编剧与制片实战班底，又亲手把 AI 做成可用平台、实用小程序与互动游戏的跨界创作团队。';
@@ -613,6 +624,7 @@
         assets/v12-team/xu.jpg
         assets/v12-team/yang.jpg
         assets/v12-team/zhang.jpg
+        assets/v12-team/feng.jpg
         demos/chouqitai/assets/hero_idle.png
         generated_posters/award_dashan.jpg
         generated_posters/award_elephant.jpg
