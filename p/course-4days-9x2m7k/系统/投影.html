@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>望见云 · 投影</title>
+<style id="baseStyle">html,body{margin:0;height:100%;background:black;overflow:hidden}</style>
+<style id="themeStyle"></style>
+<body></body>
+<script>
+function fit(){
+ let a=document.querySelector('.stage'),p=a?.firstElementChild
+ if(!p)return
+ p.style.transform='translate(-50%,-50%) scale('+Math.min(a.clientWidth/1440,a.clientHeight/810)+')'
+ if(p.classList.contains('opening'))return
+ let c=p.querySelector('.content'),s=parseInt(getComputedStyle(p).fontSize)||35
+ while(c&&(c.offsetHeight>653||c.scrollWidth>c.clientWidth+1)&&s>18){p.style.fontSize=--s+'px'}
+}
+function toggleFull(){
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+ else document.documentElement.requestFullscreen?.().catch(()=>{})
+}
+function notifyPlaying(on){opener?.postMessage({type:'playing',on},'*')}
+window.addEventListener('message',e=>{
+ let m=e.data;if(!m||typeof m!=='object')return
+ if(m.type==='style'){document.getElementById('themeStyle').textContent=m.css;return}
+ if(m.type==='sync'){
+  document.querySelector('.cinema')?.remove();notifyPlaying(false)
+  document.body.innerHTML=m.black?'':m.html+'<button class="float" onclick="toggleFull()">全屏 F</button>'
+  document.body.style.background='black'
+  let btn=document.querySelector('.filmStart')
+  if(btn)btn.onclick=()=>opener?.postMessage({type:'playClick'},'*')
+  fit();return
+ }
+ if(m.type==='stop'){document.querySelector('.cinema')?.remove();notifyPlaying(false);return}
+ if(m.type==='play'){
+  if(document.querySelector('video'))return
+  let el=document.createElement('div');el.className='cinema'
+  el.innerHTML='<video controls playsinline></video><button>返回课件 ×</button>'
+  document.body.append(el);notifyPlaying(true)
+  let v=el.firstChild
+  v.src=m.src
+  if(m.full&&!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{})
+  el.lastChild.onclick=v.onended=()=>{v.pause();el.remove();notifyPlaying(false)}
+  v.onerror=()=>{el.lastChild.textContent='未能播放，请检查 '+(m.label||'系统/视频')+' · 返回课件'}
+  v.play().catch(()=>{})
+ }
+})
+window.onresize=()=>fit()
+window.onkeydown=e=>{
+ let c=document.querySelector('.cinema')
+ if(c){if(e.key==='Escape')c.lastChild.click();return}
+ if(e.key.toLowerCase()==='f'){toggleFull();return}
+ opener?.postMessage({type:'key',key:e.key},'*')
+}
+opener?.postMessage({type:'ready'},'*')
+</script>
+</html>
