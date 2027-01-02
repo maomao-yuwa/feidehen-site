@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>从“玩过”到“回去看看”｜云南飞得很 · 自然疗愈游戏策划提案</title>
+<meta property="og:title" content="从“玩过”到“回去看看”｜自然疗愈项目 · 虚实共生游戏策划提案" />
+<meta property="og:description" content="云南飞得很文化传媒有限公司｜轻治愈经营游戏 × 线下实景联动策划初案（含互动体验与六大画风预览）" />
+<meta property="og:image" content="https://maomao-yuwa.github.io/feidehen-site/p/healing-garden/assets/poster.jpg" />
+<link rel="preload" as="image" href="./assets/poster.jpg" />
+<style>
+  :root {
+    /* 100% sampled from the scroll film palette */
+    --paper: #F5F0E6;
+    --paper-warm: #EDE5D7;
+    --tea-dark: #25201A;
+    --ink: #2B2D2A;
+    --ink-soft: #5A5E58;
+    --ink-muted: #8A8D86;
+    --celadon: #4A6B5D;
+    --celadon-pale: rgba(74, 107, 93, 0.10);
+    --seal: #9B3D2F;
+    --hairline: rgba(43, 45, 42, 0.11);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--paper);
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 2.0;
+    letter-spacing: 0.02em;
+    -webkit-font-smoothing: antialiased;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Delicate paper grain across entire document */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.28;
+    background-image:
+      radial-gradient(rgba(120, 102, 76, 0.15) 0.7px, transparent 0.7px),
+      radial-gradient(rgba(74, 107, 93, 0.06) 0.7px, transparent 0.7px);
+    background-size: 26px 26px, 44px 44px;
+    background-position: 0 0, 13px 13px;
+  }
+
+  /* ================= FULL-BLEED CINEMA HERO ================= */
+  .hero {
+    position: relative;
+    width: 100%;
+    min-height: 92vh;
+    background: var(--tea-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+
+  .hero-video-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .hero-video-wrap video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    filter: brightness(0.92) contrast(1.02);
+  }
+
+  /* Seamless organic fade from film into Xuan paper below */
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background:
+      linear-gradient(180deg,
+        rgba(30, 26, 20, 0.34) 0%,
+        rgba(30, 26, 20, 0.04) 28%,
+        rgba(30, 26, 20, 0.08) 62%,
+        rgba(245, 240, 230, 0.88) 88%,
+        var(--paper) 100%
+      );
+    pointer-events: none;
+  }
+
+  .hero-top-meta {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    padding: 24px clamp(18px, 5vw, 56px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: rgba(250, 246, 238, 0.86);
+  }
+
+  .hero-replay {
+    background: rgba(30, 26, 20, 0.28);
+    border: 1px solid rgba(250, 246, 238, 0.36);
+    color: rgba(250, 246, 238, 0.92);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .hero-replay:hover {
+    background: rgba(250, 246, 238, 0.16);
+    border-color: rgba(250, 246, 238, 0.68);
+  }
+
+  /* Mobile: keep full 16:9 scroll panorama uncropped, seamlessly fading into paper */
+  @media (max-width: 640px) {
+    .hero {
+      min-height: auto;
+      background: var(--paper);
+      justify-content: flex-start;
+    }
+    .hero-video-wrap {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--tea-dark);
+    }
+    .hero-scrim {
+      inset: 0;
+      height: auto;
+      background: linear-gradient(180deg,
+        rgba(30, 26, 20, 0.28) 0%,
+        rgba(30, 26, 20, 0) 24%,
+        rgba(30, 26, 20, 0) 68%,
+        var(--paper) 100%
+      );
+    }
+    .hero-video-wrap::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 36%;
+      background: linear-gradient(180deg, transparent 0%, var(--paper) 100%);
+      pointer-events: none;
+    }
+    .hero-scrim { display: none; }
+    .hero-content {
+      padding: 20px 22px 36px;
+    }
+    .hero-top-meta {
+      padding: 16px 18px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+    }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 4;
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 clamp(24px, 6vw, 56px) 52px;
+    text-align: center;
+  }
+
+  .hero-kicker {
+    font-size: 11.5px;
+    letter-spacing: 0.34em;
+    color: var(--seal);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-size: clamp(30px, 5.4vw, 48px);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.32;
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(14px, 2vw, 17px);
+    font-weight: 400;
+    color: var(--celadon);
+    letter-spacing: 0.14em;
+    margin-bottom: 26px;
+  }
+
+  .scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--celadon);
+    background: rgba(255, 253, 248, 0.85);
+    border: 1px solid rgba(74, 107, 93, 0.38);
+    padding: 9px 22px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    box-shadow: 0 6px 18px rgba(43, 45, 42, 0.08);
+    transition: all 0.25s;
+  }
+
+  .scroll-cue:hover {
+    background: var(--celadon);
+    color: #FAF6EE;
+    border-color: var(--celadon);
+  }
+
+  .scroll-cue-line {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(180deg, var(--celadon) 0%, transparent 100%);
+    animation: breatheLine 2.4s ease-in-out infinite;
+  }
+
+  @keyframes breatheLine {
+    0%, 100% { opacity: 0.35; transform: scaleY(0.85); }
+    50% { opacity: 0.95; transform: scaleY(1); }
+  }
+
+  /* ================= EDITORIAL BOOK LAYOUT ================= */
+  .book {
+    position: relative;
+    z-index: 2;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 clamp(24px, 6vw, 56px);
+  }
+
+  section.chapter {
+    padding: clamp(64px, 10vw, 108px) 0;
+    border-top: 1px solid var(--hairline);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+
+  section.chapter.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  section.chapter.first {
+    border-top: none;
+    padding-top: 44px;
+  }
+
+  .ch-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11.5px;
+    letter-spacing: 0.28em;
+    color: var(--seal);
+    margin-bottom: 18px;
+  }
+
+  .ch-num::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: var(--seal);
+    opacity: 0.65;
+  }
+
+  h2.ch-title {
+    font-size: clamp(24px, 3.8vw, 32px);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.42;
+    letter-spacing: 0.04em;
+    margin-bottom: 22px;
+  }
+
+  p.lead {
+    font-size: clamp(16px, 2.1vw, 18px);
+    color: var(--celadon);
+    line-height: 1.95;
+    margin-bottom: 34px;
+    font-weight: 400;
+  }
+
+  p.prose {
+    font-size: 15.5px;
+    color: var(--ink);
+    line-height: 2.08;
+    margin-bottom: 22px;
+    text-align: justify;
+  }
+
+  p.prose strong {
+    color: #1A241E;
+    font-weight: 600;
+  }
+
+  /* Quiet poetic pull-quote */
+  .poem-quote {
+    margin: 44px 0;
+    padding: 32px clamp(20px, 5vw, 44px);
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    text-align: center;
+  }
+
+  .poem-quote p {
+    font-size: clamp(18px, 2.6vw, 22px);
+    font-weight: 500;
+    color: var(--celadon);
+    line-height: 1.9;
+    letter-spacing: 0.08em;
+  }
+
+  /* Letter from the world */
+  .letter-slip {
+    margin: 40px 0;
+    padding: 30px clamp(22px, 5vw, 40px);
+    background: rgba(255, 253, 248, 0.58);
+    border-left: 2px solid var(--seal);
+  }
+
+  .letter-slip .slip-tag {
+    font-size: 11px;
+    letter-spacing: 0.26em;
+    color: var(--seal);
+    margin-bottom: 12px;
+  }
+
+  .letter-slip .slip-body {
+    font-size: clamp(16.5px, 2.2vw, 19px);
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.95;
+  }
+
+  /* Borderless Editorial Figures */
+  figure.plate {
+    margin: 44px 0;
+  }
+
+  figure.plate img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 20px 48px rgba(37, 32, 26, 0.09);
+  }
+
+  figure.plate figcaption {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.75;
+  }
+
+  figure.plate figcaption strong {
+    color: var(--ink-soft);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  /* Clean Editorial Columns (No heavy white boxes) */
+  .tri-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin: 40px 0;
+    padding: 32px 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  @media (min-width: 680px) {
+    .tri-list {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+    }
+  }
+
+  .tri-item .kicker {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--seal);
+    margin-bottom: 8px;
+  }
+
+  .tri-item h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .tri-item p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+  }
+
+  .duo-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin: 34px 0;
+  }
+
+  @media (min-width: 680px) {
+    .duo-list {
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+    }
+  }
+
+  .duo-item {
+    padding-top: 18px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .duo-item .kicker {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--celadon);
+    margin-bottom: 8px;
+  }
+
+  .duo-item h3 {
+    font-size: 16.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .duo-item p {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.92;
+  }
+
+  /* Minimalist Ledger Rows (Stages / ROI / Capabilities) */
+  .ledger {
+    margin: 32px 0;
+  }
+
+  .ledger-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 26px 0;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .ledger-row:last-child {
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  @media (min-width: 640px) {
+    .ledger-row {
+      grid-template-columns: 180px 1fr;
+      gap: 32px;
+    }
+  }
+
+  .ledger-left .tag {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--seal);
+    margin-bottom: 4px;
+  }
+
+  .ledger-left .name {
+    font-size: 16.5px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .ledger-left .sub {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  .ledger-right p {
+    font-size: 14.8px;
+    color: var(--ink-soft);
+    line-height: 1.95;
+  }
+
+  .ledger-right .val {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--celadon);
+    font-weight: 500;
+  }
+
+  /* Clear Editorial Art Gallery Buttons */
+  .art-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 28px 0 26px;
+  }
+
+  .art-tab {
+    background: rgba(255, 253, 248, 0.86);
+    border: 1px solid rgba(43, 45, 42, 0.18);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: all 0.22s ease;
+    font-family: inherit;
+    box-shadow: 0 2px 6px rgba(37, 32, 26, 0.04);
+  }
+
+  .art-tab:hover {
+    border-color: var(--celadon);
+    color: var(--celadon);
+    background: #FFFFFF;
+  }
+
+  .art-tab.active {
+    background: var(--celadon);
+    border-color: var(--celadon);
+    color: #FAF6EE;
+    font-weight: 500;
+    box-shadow: 0 6px 16px rgba(74, 107, 93, 0.22);
+  }
+
+  .art-viewer img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+    box-shadow: 0 22px 50px rgba(37, 32, 26, 0.10);
+    transition: opacity 0.35s ease;
+  }
+
+  .art-caption {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .art-caption h4 {
+    font-size: 16.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .art-caption span {
+    font-size: 11.5px;
+    letter-spacing: 0.18em;
+    color: var(--seal);
+  }
+
+  .art-desc {
+    margin-top: 10px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.92;
+  }
+
+  /* Quiet Footnote */
+  .footnote {
+    margin-top: 28px;
+    padding-left: 16px;
+    border-left: 1.5px solid var(--celadon);
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.9;
+  }
+
+  /* ============ REAL ARTWORK CUT-AND-BASKET INTERACTION ============ */
+  .atelier-wrap {
+    margin: 44px 0;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .atelier-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 20px 48px rgba(37, 32, 26, 0.10);
+    touch-action: none;
+    cursor: pointer;
+  }
+
+  .atelier-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.48s ease;
+    pointer-events: none;
+  }
+
+  .atelier-img.after {
+    opacity: 0;
+  }
+
+  .atelier-stage.cut-done .atelier-img.after {
+    opacity: 1;
+  }
+
+  /* Invisible generous hotspot directly over the red scissors & dashed cut line */
+  .scissors-hotspot {
+    position: absolute;
+    left: 33%;
+    top: 48%;
+    width: 24%;
+    height: 22%;
+    z-index: 6;
+    cursor: pointer;
+  }
+
+  .atelier-stage.cut-done .scissors-hotspot {
+    pointer-events: none;
+  }
+
+  .atelier-petal {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 75% 25% 75% 25%;
+    pointer-events: none;
+    z-index: 11;
+    animation: atelierFall 1.3s ease-out forwards;
+  }
+
+  @keyframes atelierFall {
+    0% { opacity: 0.95; transform: translate(0, 0) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(190deg) scale(0.5); }
+  }
+
+  .atelier-bar {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .atelier-cap {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.75;
+  }
+  .atelier-cap strong {
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  .atelier-action-btn {
+    background: var(--celadon);
+    color: #FAF6EE;
+    border: 1px solid var(--celadon);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(74, 107, 93, 0.22);
+    transition: all 0.22s ease;
+  }
+  .atelier-action-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+  .atelier-action-btn.reset-mode {
+    background: rgba(255, 253, 248, 0.92);
+    color: var(--celadon);
+    box-shadow: none;
+  }
+
+  .atelier-note {
+    margin-top: 18px;
+    padding: 16px 20px;
+    background: rgba(255, 253, 248, 0.8);
+    border-left: 2px solid var(--celadon);
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+    display: none;
+    animation: noteReveal 0.55s ease;
+  }
+  .atelier-note.show { display: block; }
+
+  @keyframes noteReveal {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Compliance Highlight Band (Subtle, refined) */
+  .compliance-band {
+    margin: 36px 0;
+    padding: 28px clamp(20px, 4vw, 34px);
+    background: rgba(74, 107, 93, 0.06);
+    border-top: 1px solid rgba(74, 107, 93, 0.25);
+    border-bottom: 1px solid rgba(74, 107, 93, 0.25);
+  }
+
+  .compliance-band .tag {
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    color: var(--celadon);
+    margin-bottom: 10px;
+  }
+
+  .compliance-band h3 {
+    font-size: 17.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .compliance-band p {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.95;
+  }
+
+  /* Colophon / Closing */
+  .colophon {
+    padding: 72px 0 96px;
+    border-top: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 28px;
+  }
+
+  @media (min-width: 640px) {
+    .colophon {
+      flex-direction: row;
+      text-align: left;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  .colophon-brand {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-direction: column;
+  }
+
+  @media (min-width: 640px) {
+    .colophon-brand {
+      flex-direction: row;
+    }
+  }
+
+  .colophon-logo {
+    height: 112px;
+    width: auto;
+    mix-blend-mode: multiply;
+  }
+
+  .colophon-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+
+  .colophon-info p {
+    font-size: 13.8px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+    margin-bottom: 12px;
+  }
+
+  .colophon-link {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #FAF6EE;
+    background: var(--celadon);
+    text-decoration: none;
+    padding: 9px 20px;
+    border-radius: 999px;
+    letter-spacing: 0.06em;
+    transition: opacity 0.2s;
+    word-break: break-all;
+  }
+  .colophon-link:hover { opacity: 0.9; }
+
+  .colophon-qr {
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .colophon-qr img {
+    width: 112px;
+    height: 112px;
+    display: block;
+    padding: 6px;
+    background: #FFFFFF;
+    border: 1px solid var(--hairline);
+    image-rendering: pixelated;
+  }
+
+  .colophon-qr span {
+    display: block;
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    letter-spacing: 0.14em;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== FULL-BLEED CINEMATIC SCROLL HERO ==================== -->
+<header class="hero">
+  <div class="hero-video-wrap">
+    <video id="heroVideo" src="./assets/scroll.mp4" poster="./assets/poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+  </div>
+  <div class="hero-scrim"></div>
+
+  <div class="hero-top-meta">
+    <span>YUNNAN FEIDEHEN · 2027</span>
+    <button class="hero-replay" id="replayBtn">重播展卷</button>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-kicker">CREATIVE &amp; STRATEGY PROPOSAL</div>
+    <h1 class="hero-title">从“玩过”到“回去看看”</h1>
+    <div class="hero-subtitle">自然疗愈项目 · 虚实共生游戏策划提案</div>
+    <a class="scroll-cue" href="#prologue">
+      <span>展卷阅览</span>
+      <span>↓</span>
+    </a>
+  </div>
+</header>
+
+<!-- ==================== EDITORIAL BOOK BODY ==================== -->
+<main class="book">
+
+  <!-- 序章 -->
+  <section class="chapter first visible" id="prologue">
+    <div class="ch-num">PROLOGUE · 序章</div>
+    <h2 class="ch-title">提案核心命题</h2>
+    <p class="lead">
+      在展开产品构想与合作建议之前，我们想先邀请您一起思考一个问题：<br />
+      当您的线下项目还在选址筹备、尚未正式开门迎客的时候，它能不能就已经拥有了第一批真正惦记着它的“居民”？
+    </p>
+
+    <div class="poem-quote">
+      <p>在手机里，过上向往的生活；<br />在现实里，走进自己参与过的世界。</p>
+    </div>
+
+    <p class="prose">
+      想象这样一个再普通不过的夜晚。一位在昆明忙碌了一天的上班族，回到家窝在沙发上，花十分钟打开手机里的一款游戏。屏幕里是一片安静的林间水畔，天色刚刚暗下来，她亲手打理的小院亮起暖黄色的灯。她给前几天种下的绣球浇了水，去水边发了会儿呆，顺路到常去的那家咖啡馆坐了坐。
+    </p>
+    <p class="prose">
+      她在这个世界里，有几个从未谋面却很舒服的邻居——今天上线，院子门口多了一束陌生人顺手放下的花；前几天留在水边的明信片，收到了温和的回信；忙得没登录的那两天，有人悄悄帮她照看了一下菜园。没有强制打卡，没有社交压力，<strong>一个人玩很舒服，有人陪着玩更有意思。</strong>
+    </p>
+    <p class="prose">
+      玩着玩着，她发现了一件意想不到的事：游戏里的那家咖啡馆，现实中真的在筹备落地；游戏里的那片自然花田，正在这座城市里一点点长出来；她和几位邻居一起参与构想的那个“听雨的花园角落”，竟然真的有机会在现实空间里呈现出来。直到某一天，她收到了一封来自游戏世界的邀请函：
+    </p>
+
+    <div class="letter-slip">
+      <div class="slip-tag">FROM THE WORLD YOU BUILT</div>
+      <div class="slip-body">
+        “你和邻居们一起种下的第一片花，已经在现实里开了。<br />
+        这个周末，要不要回来看看？”
+      </div>
+    </div>
+
+    <p class="prose">
+      一个原本与她毫无关系的商业园区，因为她曾在手机里参与过它的生长，变成了一个<strong>“跟自己有关系的地方”</strong>。周末她约上朋友出发，<strong>明明是人生第一次走进这片场地，心里冒出来的那句话却是——“终于可以回去看看了。”</strong> 这份情感连接，比任何一张满减咖啡券、任何一次流量投放，都更有穿透力。
+    </p>
+  </section>
+
+  <!-- 第一章 -->
+  <section class="chapter" id="insight">
+    <div class="ch-num">CHAPTER 01 · 商业洞察</div>
+    <h2 class="ch-title">项目商业洞察：我们如何理解您的生意？</h2>
+    <p class="lead">
+      1.1 三个业态背后，其实是同一门生意——您目前围绕拟定地块（如昆明白沙河片区等意向空间）规划了三个极具潜力的业务方向。表面上看是三条线，往深处看，它们在卖的是同一种稀缺价值：一种城市人极度向往、却很难长期拥有的“另一种生活”。
+    </p>
+
+    <div class="tri-list">
+      <div class="tri-item">
+        <div class="kicker">静养 · 自然</div>
+        <h3>拾春生</h3>
+        <p>自然疗愈花园、林下私田认领、本草热汤与露营体验。</p>
+      </div>
+      <div class="tri-item">
+        <div class="kicker">情绪 · 社交</div>
+        <h3>芦窝咖啡</h3>
+        <p>情绪消费场景、湖畔特色咖啡与在地情绪文创体系。</p>
+      </div>
+      <div class="tri-item">
+        <div class="kicker">活力 · 户外</div>
+        <h3>云津核</h3>
+        <p>水上运动体验、滨湖休闲与自然户外社群活动。</p>
+      </div>
+    </div>
+
+    <p class="prose">
+      我们完全尊重并沿用您现有的线下商业逻辑。线上游戏要做的，不是去改变您的线下生意，而是成为把这三项业务自然编织在一起的<strong>情感容器</strong>，并为未来全新命名的统一母品牌提前沉淀下最具辨识度的世界观与用户记忆。
+    </p>
+
+    <div class="duo-list">
+      <div class="duo-item">
+        <div class="kicker">1.2 补位线下低频 · 现实痛点</div>
+        <h3>线下空间的经营现实</h3>
+        <p>受限于通勤与天气，顾客一个月可能只去一两次，离店后联结自然变淡；选址与筹建周期长，开业前难以提前蓄客；纯靠流量发券获客成本高，复购缺少情感理由。</p>
+      </div>
+      <div class="duo-item">
+        <div class="kicker">1.2 补位线下低频 · 频次重构</div>
+        <h3>从“每月两次”到“每天十分钟”</h3>
+        <p>现实中一个月去两次，但手机里可以<strong>每天晚上花十分钟回到这个世界</strong>。品牌与顾客的关系，由此从“每月两次的偶发到访”，延展为“几乎每天一次的高频情感陪伴”。</p>
+      </div>
+      <div class="duo-item">
+        <div class="kicker">1.3 行业避坑一 · 拒绝伪游戏</div>
+        <h3>绝不做“套了游戏皮的发券工具”</h3>
+        <p>很多商业配套小游戏做成“天天签到—攒积分—换抵扣券”，把疗愈做成了打工。发券只在核销那一刻有效，领完就走，既留不住人，也损耗品牌调性。</p>
+      </div>
+      <div class="duo-item">
+        <div class="kicker">1.3 行业避坑二 · 拒绝重氪内卷</div>
+        <h3>绝不盲目对标大厂重度数值手游</h3>
+        <p>传统重度手游研发买量动辄数千万，高度依赖体力限制与限时逼氪，既超出单项目合理投入回报比，更会彻底破坏“自然疗愈”的精神内核。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第二章 -->
+  <section class="chapter" id="product">
+    <div class="ch-num">CHAPTER 02 · 产品构想</div>
+    <h2 class="ch-title">一座值得每天回去十分钟的治愈世界</h2>
+    <p class="lead">
+      我们的产品定位非常清晰：打造一款审美独立、低压力、好玩耐看，同时以“轻社群文化”为纽带、能灵活适配线下实景节奏的轻经营治愈游戏。
+    </p>
+
+    <div class="compliance-band" style="margin-top:0;">
+      <div class="tag">2.1 第一原则 · 线上游戏本身必须独立成立</div>
+      <p style="color:var(--ink);">
+        无论线下拟定地块处于选址、筹建还是正式运营阶段，也无论未来最终落定在白沙河还是其他更理想的空间——<strong>这款线上游戏本身都必须具备独立的可玩性与生命力。</strong>哪怕一位玩家身在外地、暂时来不了昆明，他也应该觉得画面治愈、节奏舒服、值得在睡前打开玩一会儿。只有游戏先立得住，它才拥有在小红书等平台自然传播的底气；而当您的线下空间开放迎客时，现实场地就会成为所有纯线上游戏永远无法提供的<strong>终极惊喜</strong>。
+      </p>
+    </div>
+
+    <p class="prose" style="margin-top:28px;">
+      <strong>2.2 核心魅力：把“玩游戏”变成“参与一种轻邻里社群文化”</strong>——疗愈类用户内心渴望被温柔地陪伴和看见，却又非常抗拒有负担的强社交。因此，我们不设计逼迫加好友、组队刷榜的重社交，而是围绕自然小院构建<strong>“有陪伴感、零社交义务”的轻邻里文化</strong>：
+    </p>
+
+    <div class="duo-list">
+      <div class="duo-item">
+        <div class="kicker">独处也自在</div>
+        <h3>无体力焦虑，不设打卡欠账</h3>
+        <p>种花、理地、布置小院、听风看雨，完全按自己的节奏生活，一个人玩就足够松弛治愈。</p>
+      </div>
+      <div class="duo-item">
+        <div class="kicker">温柔的善意</div>
+        <h3>不经意发生的邻里小交集</h3>
+        <p>门前多出的一束邻里回礼、水边明信片的陌生回音、离席两天时邻居顺手照看的花草。</p>
+      </div>
+      <div class="duo-item">
+        <div class="kicker">共同的记忆</div>
+        <h3>一起把一片荒地变成花园</h3>
+        <p>几位审美同频的邻居默契协作，共同打理出一个角落；可以永远只做线上邻居，也可以周末自然相聚。</p>
+      </div>
+      <div class="duo-item">
+        <div class="kicker">分层适配架构</div>
+        <h3>同城邻里优先 × 外地独立可玩</h3>
+        <p>本地玩家优先匹配同城邻居，线下顺势长出花友会、咖啡搭子与户外同好；外地玩家亦可独立完整体验。</p>
+      </div>
+    </div>
+
+    <figure class="plate">
+      <img loading="lazy" decoding="async" src="./assets/panorama.jpg" alt="三大业务同框湖畔全景初期概念示意图" />
+      <figcaption>
+        <strong>全景视野 · 三大业务自然同框（初期概念示意图）</strong>
+        <span>云南白墙小院与林下花圃（拾春生）、湖畔草编咖啡屋（芦窝咖啡）、远岸水域桨板（云津核）共生于同一片湖岸；本图为前期界面概念示意，正式版画面将在立项后按最终选定画风统一制作。</span>
+      </figcaption>
+    </figure>
+
+    <div class="atelier-wrap" id="atelierWrap">
+      <div class="atelier-stage" id="atelierStage">
+        <img loading="lazy" decoding="async" class="atelier-img before" src="./assets/cut_before.jpg" alt="剪花前实机概念示意图" />
+        <img loading="lazy" decoding="async" class="atelier-img after" src="./assets/cut_after.jpg" alt="剪花后满篮实机概念示意图" />
+        <div class="scissors-hotspot" id="scissorsHotspot" title="点击或划过剪下绣球"></div>
+      </div>
+
+      <div class="atelier-bar">
+        <div class="atelier-cap" id="atelierCap">
+          <strong>微交互手感示意 · 轻治愈情绪反馈（可亲手试玩）</strong><br />
+          告别枯燥的数值点击，点击或划过图中红剪刀虚线，亲手把绣球剪进右侧竹篮送往芦窝咖啡。
+        </div>
+        <button class="atelier-action-btn" id="atelierBtn">✂ 剪下绣球送往芦窝</button>
+      </div>
+
+      <div class="atelier-note" id="atelierNote">
+        “刚把你剪来的蓝绣球插进窗边陶瓶，今天的芦窝咖啡正好缺一抹蓝。这周末来坐坐，第一杯手冲算小院请客。”
+      </div>
+    </div>
+
+    <p class="prose" style="margin-top:34px;">
+      <strong>2.3 与您三大规划业务的线上线下交互参考</strong>（以下为我们设想的交互映射，线下承接方式与先后节奏完全以您实际落地规划为准）：
+    </p>
+
+    <div class="ledger">
+      <div class="ledger-row">
+        <div class="ledger-left">
+          <div class="tag">静养 · 自然</div>
+          <div class="name">拾春生</div>
+          <div class="sub">自然疗愈 / 私田 / 热汤露营</div>
+        </div>
+        <div class="ledger-right">
+          <p><strong>线上游戏体验（我方设计制作）：</strong>专属林间小院打理、四季花木培育、营地灯火与本草热汤的日常治愈体验，让玩家在手机里提前拥有一方精神自留地。</p>
+          <div class="val">线下空间交互参考（按需结合）：可顺势衔接林下私田认领意向登记、周末种植与手作课程、本草热汤露营预约，以及当季花期的重返体验。</div>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-left">
+          <div class="tag">情绪 · 社交</div>
+          <div class="name">芦窝咖啡</div>
+          <div class="sub">情绪消费 / 咖啡 / 在地文创</div>
+        </div>
+        <div class="ledger-right">
+          <p><strong>线上游戏体验（我方设计制作）：</strong>治愈咖啡馆日常经营、轻度小委托、空间软装一角共创互动、情绪手账记录与限定文创器物收藏。</p>
+          <div class="val">线下空间交互参考（按需结合）：可衔接主题饮品与下午茶打卡、亲身体验“参与设计的角落”、实体情绪文创周边销售与轻邻里线下沙龙。</div>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-left">
+          <div class="tag">活力 · 户外</div>
+          <div class="name">云津核</div>
+          <div class="sub">水上运动 / 滨湖户外社群</div>
+        </div>
+        <div class="ledger-right">
+          <p><strong>线上游戏体验（我方设计制作）：</strong>沿湖水域探索、四季岸线风景图鉴收集、轻度趣味水域互动与季节限定户外事件。</p>
+          <div class="val">线下空间交互参考（按需结合）：待拟定空间具备水上落地与合规运营条件后，自然承接水上运动体验预约、环湖户外社群与俱乐部会员招募。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footnote">
+      关于产品深度的说明：本初案聚焦顶层商业逻辑与体验方向；具体的核心经营循环、轻邻里匹配与关系进阶规则、二十四节气内容体系及收藏机制，属于立项后的核心产品架构，将在双方确立合作意向后的《核心玩法与系统设计方案》中完整展开。
+    </div>
+  </section>
+
+  <!-- 第三章 -->
+  <section class="chapter" id="rhythm">
+    <div class="ch-num">CHAPTER 03 · 虚实联动参考</div>
+    <h2 class="ch-title">让线上游戏随您的项目节奏灵活生长</h2>
+    <p class="lead">
+      我们深知线下地块的选址、洽谈与筹建存在诸多现实变量。因此，这套游戏架构在设计之初就强调“线上独立可跑、线下按需接入、随实际进度灵活生长”，绝不倒逼线下节奏：
+    </p>
+
+    <div class="ledger">
+      <div class="ledger-row">
+        <div class="ledger-left">
+          <div class="tag">STAGE 01</div>
+          <div class="name">选址与筹备期</div>
+          <div class="sub">地块尚未最终落定</div>
+        </div>
+        <div class="ledger-right">
+          <p>开放独立小院试玩与轻社群体验，在小红书等渠道积累首批“数字居民”，发起理想花园与生活偏好轻互动。</p>
+          <div class="val">核心价值｜未开园先蓄水：不依赖具体地块即可启动养客，并提前帮您验证客群更偏爱种植、露营、咖啡还是水上体验。</div>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-left">
+          <div class="tag">STAGE 02</div>
+          <div class="name">场地建设期</div>
+          <div class="sub">地块与业态落定后</div>
+        </div>
+        <div class="ledger-right">
+          <p>随拟定空间的真实规划逐步解锁对应地图区域；在场地方划定的可落地微场景与软装范围内，发起主题共创。</p>
+          <div class="val">核心价值｜把建设期变成传播期：让“玩家共创的微场景/软装角落逐步在现实呈现”成为高好感度的品牌连载事件。</div>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-left">
+          <div class="tag">STAGE 03</div>
+          <div class="name">试营业期</div>
+          <div class="sub">首批实景开放阶段</div>
+        </div>
+        <div class="ledger-right">
+          <p>向早期陪伴与参与共创的玩家发出“现实邀请函”，解锁首批实景到访专属线上纪念，承接首批口碑体验。</p>
+          <div class="val">核心价值｜高信任冷启动：第一批到店的是带着情感来的“自己人”，口碑与自然晒图率远高于普通路人。</div>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-left">
+          <div class="tag">STAGE 04</div>
+          <div class="name">正式运营期</div>
+          <div class="sub">长线双轮驱动</div>
+        </div>
+        <div class="ledger-right">
+          <p>日常小院经营、轻邻里互动与二十四节气主题内容持续更新，线下消费与活动记忆反向沉淀回线上小院。</p>
+          <div class="val">核心价值｜高频留存反哺复购：线上负责平时每天十分钟的惦记，线下负责周末体验兑现与客单变现。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footnote">
+      关于“玩家共创”的可控边界：实操中绝不是让玩家漫无边际地影响您的土建规划，而是完全在<strong>项目方划定的预算可控、合规可落地的微场景或软装范围内</strong>（如咖啡馆一角的座椅灯光、当季花境品种、周末活动主题等）开展互动，既给足玩家向往感，又把落地成本与主动权 100% 留在项目方手中。
+    </div>
+  </section>
+
+  <!-- 第四章：商业价值模型 -->
+  <section class="chapter" id="roi">
+    <div class="ch-num">CHAPTER 04 · 商业价值模型</div>
+    <h2 class="ch-title">三笔账，看懂线上游戏的长期回报</h2>
+    <p class="lead">
+      我们始终认为，一款好的商业游戏不应只是“一次性营销消耗品”，而应从三个维度为您持续沉淀可复利的品牌与商业资产：
+    </p>
+
+    <div class="ledger">
+      <div class="ledger-row">
+        <div class="ledger-left">
+          <div class="tag">ACCOUNT 01</div>
+          <div class="name">第一笔账</div>
+          <div class="sub">游戏自身独立商业化</div>
+        </div>
+        <div class="ledger-right">
+          <p>基础的小院种植、经营与轻邻里陪伴保持免费、零门槛，确保自然获客与高留存；在此之上，可通过<strong>品牌会员权益联动、实体文创周边附赠限定装扮，以及严格遵循平台发行规范的轻量化数字内容增值</strong>，探索线上游戏自身的商业化空间，且不受单一城市地域限制。</p>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-left">
+          <div class="tag">ACCOUNT 02</div>
+          <div class="name">第二笔账</div>
+          <div class="sub">线下低成本蓄水复购</div>
+        </div>
+        <div class="ledger-right">
+          <p>用高审美治愈画风与“参与一座花园诞生”的故事感，在小红书与朋友圈引发自发分享，减少对高价硬广的依赖；把线上沉淀出的高同频社群，自然承接到拾春生、芦窝咖啡、云津核的真实消费与节气活动中；日常十分钟的线上陪伴，让一次性打卡游客变成反复回来的熟客与会员。</p>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-left">
+          <div class="tag">ACCOUNT 03</div>
+          <div class="name">第三笔账</div>
+          <div class="sub">现实反向赋予壁垒</div>
+        </div>
+        <div class="ledger-right">
+          <p>普通纯线上经营游戏里的道具与故事，永远只能停留在屏幕里；而一旦与您的线下空间形成交互，游戏里的一杯特调在现实中喝得到、偏爱的一角花园周末走得进、现实中参加过的聚会又会变成专属纪念留回手机小院——这是纯游戏大厂很难复制的<strong>真实温度与差异化护城河</strong>。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="compliance-band">
+      <div class="tag">FUTURE SCALABILITY · 面向未来的双轨延展视野</div>
+      <h3>单点务实起步，架构预留延展</h3>
+      <p>
+        若聚焦线下联动，可围绕您最终落定的首处拟定地块做深做透，直接服务本地客群培育与消费转化；若独立发展线上或未来多地拓展，这套治愈世界观与产品底座本身不与单一地块死绑，既可独立面向全国玩家长线运营，未来也具备接入更多城市空间与业态的延展可能。
+      </p>
+    </div>
+  </section>
+
+  <!-- 第五章：为什么选择云南飞得很 + 多元美术风格 -->
+  <section class="chapter" id="team">
+    <div class="ch-num">CHAPTER 05 · 为什么选择云南飞得很</div>
+    <h2 class="ch-title">核心优势、合规资质与务实推进路径</h2>
+    <p class="lead">
+      您是因为看到我们的昆明在地互动游戏《春城搭子》而联系到我们。我们非常珍惜这次交流机会，也希望坦诚展示云南飞得很文化传媒有限公司最能帮到您的五项核心能力与合规保障：
+    </p>
+
+    <div class="duo-list">
+      <div class="duo-item">
+        <div class="kicker">01 · 叙事力</div>
+        <h3>编剧与世界观构建能力</h3>
+        <p>用影视编剧功底为品牌与游戏赋予有温度的人物、记忆与情感线，真正打动人心，而非冰冷的功能拼盘。</p>
+      </div>
+      <div class="duo-item">
+        <div class="kicker">02 · 审美力</div>
+        <h3>影视级美术与风格把控</h3>
+        <p>以导演与《美术圣经》的标准统领全案，打造极具辨识度、天然适合小红书与朋友圈自发分享的治愈视觉。</p>
+      </div>
+      <div class="duo-item">
+        <div class="kicker">03 · 制造力</div>
+        <h3>AI 驱动的敏捷游戏制作</h3>
+        <p>已有《春城搭子》《念想春城》等互动游戏原型经验；成熟运用 AI 辅助美术生产与敏捷开发，大幅压缩周期与试错成本。</p>
+      </div>
+      <div class="duo-item">
+        <div class="kicker">04 · 传播力</div>
+        <h3>全周期内容传播基因</h3>
+        <p>作为扎根云南的影视与 AIGC 团队，擅长将游戏世界观与共创故事拍成高传播短视频，让产品自带宣发引擎。</p>
+      </div>
+    </div>
+
+    <div class="compliance-band">
+      <div class="tag">05 · 合规力 · INDEPENDENT COMPLIANCE</div>
+      <h3>完备经营范围 × 独立自有网页域名 × 持有 ICP 经营许可证</h3>
+      <p>
+        公司<strong>经营范围合规允许相关线上开发与互动业务</strong>，已具备<strong>独立自有网页域名</strong>并<strong>持有 ICP 经营许可证</strong>——无需临时挂靠第三方主体，即可合规支撑线上互动平台与游戏的独立部署、上线及长线商业化运营，大幅降低项目推进的合规门槛。
+      </p>
+    </div>
+
+    <p class="prose" style="margin-top:34px;">
+      <strong>5.2 务实稳健的三阶段合作路径（参考）</strong>——我们不主张一开始就让客户投入高昂预算去赌一个庞大的重度系统，更推荐<strong>“小步快跑、先验手感、再定投入”</strong>的务实节奏：
+    </p>
+
+    <div class="ledger">
+      <div class="ledger-row">
+        <div class="ledger-left">
+          <div class="tag">PHASE 01</div>
+          <div class="name">核心体验与风格验证期</div>
+        </div>
+        <div class="ledger-right">
+          <p>锁定世界观、美术圣经与核心玩法手感，交付可上手体验的手机端原型，先确认“美不美、好不好玩”。</p>
+        </div>
+      </div>
+      <div class="ledger-row">
+        <div class="ledger-left">
+          <div class="tag">PHASE 02</div>
+          <div class="name">首期上线与联动验证期</div>
+        </div>
+        <div class="ledger-right">
+          <p>结合您彼时的真实进度（独立线上运营，或接入首处已落定空间），上线正式可玩初版，按需接入轻量互动与线下联动入口，以真实留存与转化数据说话。</p>
+        </div>
+      </div>
+      <div class="ledger-row">
+        <div class="ledger-left">
+          <div class="tag">PHASE 03</div>
+          <div class="name">内容扩容与长线运营期</div>
+        </div>
+        <div class="ledger-right">
+          <p>基于真实玩家反馈与商业表现，稳步扩充场景、深化轻邻里社群与二十四节气内容持续更新迭代。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footnote">
+      合作边界说明：我方专注于线上游戏的创意策划、美术制作、原型与产品开发及相关内容传播；线下场地的规划、经营与承接完全由项目方自主主导。具体平台形态、技术架构、功能范围及分阶段投入预算，均建议在双方对齐首期目标后再做精细化评估。
+    </div>
+  </section>
+
+  <!-- 多元美术风格探索 -->
+  <section class="chapter" id="art">
+    <div class="ch-num">CHAPTER 05 · VISUAL EXPLORATION</div>
+    <h2 class="ch-title">多元美术风格探索｜六大视觉方向示意</h2>
+    <p class="lead">
+      好游戏的第一眼，决定了它能否在社交平台自发破圈。依托影视级审美把控与 AI 敏捷视觉管线，我们围绕同一组核心意象（湖畔小院、绣球花圃、芦窝咖啡、水上小舟）为您预先探索了六种截然不同的艺术语言（点击下方按钮切换预览）：
+    </p>
+
+    <div class="art-nav" id="artNav">
+      <button class="art-tab active" data-idx="0">01 手绘水彩</button>
+      <button class="art-tab" data-idx="1">02 清透光影</button>
+      <button class="art-tab" data-idx="2">03 定格黏土 · 全景</button>
+      <button class="art-tab" data-idx="3">03 定格黏土 · 雨云邮筒</button>
+      <button class="art-tab" data-idx="4">04 云南非遗扎染刺绣</button>
+      <button class="art-tab" data-idx="5">05 新中式写意水墨</button>
+      <button class="art-tab" data-idx="6">06 元气潮玩绘本</button>
+    </div>
+
+    <div class="art-viewer">
+      <img loading="lazy" decoding="async" id="artImg" src="./assets/art_01_watercolor.jpg" alt="美术风格概念示意图" />
+      <div class="art-caption">
+        <h4 id="artTitle">温润手绘水彩 · 烟火庭院风</h4>
+        <span id="artTag">DIRECTION 01 · 经典治愈</span>
+      </div>
+      <p class="art-desc" id="artDesc">
+        经典高亲和力手绘勾线与暖色水彩，睡猫、菜畦与湖畔咖啡栈道相映，最稳妥、受众面最广的治愈经营基准风。
+      </p>
+    </div>
+
+    <div class="footnote">
+      美术定调原则：以上六种方向均为前期风格探索示意，旨在直观呈现团队对不同艺术语言的驾驭力。正式立项后，我们将结合您的品牌定位与目标客群，<strong>从中锁定唯一主风格并建立《美术圣经》</strong>，确保全产品视觉高度统一、绝不割裂。
+    </div>
+  </section>
+
+  <!-- 第六章：期待与您当面交流 -->
+  <section class="chapter" id="next">
+    <div class="ch-num">CHAPTER 06 · NEXT STEPS</div>
+    <h2 class="ch-title">期待与您当面交流</h2>
+    <p class="lead">
+      这份初案是我们基于目前了解到的信息，为您勾勒的一份方向性思考，希望能为您打开一些新的想象空间。如果您对这个方向感兴趣，我们非常期待能与您当面深聊，重点听听您的想法：
+    </p>
+
+    <div class="ledger">
+      <div class="ledger-row">
+        <div class="ledger-left">
+          <div class="tag">TOPIC 01</div>
+          <div class="name">产品侧重与美学方向</div>
+        </div>
+        <div class="ledger-right">
+          <p>结合您当前的筹备进展，现阶段更倾向于把这款游戏做成“服务拟定线下空间的专属社群引擎”，还是希望同步保留“独立面向全国玩家的线上治愈产品”路线？在前面展示的六种美术方向里，哪一种最贴近您心中的气质？</p>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-left">
+          <div class="tag">TOPIC 02</div>
+          <div class="name">线上线下的结合节奏</div>
+        </div>
+        <div class="ledger-right">
+          <p>如果未来落地线下，您最希望游戏优先与哪一项业务（拾春生 / 芦窝咖啡 / 云津核）产生第一波交互？</p>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-left">
+          <div class="tag">TOPIC 03</div>
+          <div class="name">首期投入与验证预期</div>
+        </div>
+        <div class="ledger-right">
+          <p>您希望第一阶段优先看到什么样的可验证成果（如核心可玩原型、小范围种子玩家测试或配套宣发样片），以便我们为您匹配最务实的制作清单与方案？</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="poem-quote" style="margin-bottom:0;">
+      <p style="font-size:16.5px;">期待与您携手，先在手机里，为您的理想生活种下第一颗让人们念念不忘的种子。</p>
+    </div>
+  </section>
+
+  <!-- 尾声 / 官网入口 -->
+  <footer class="colophon">
+    <div class="colophon-brand">
+      <img loading="lazy" decoding="async" class="colophon-logo" src="./assets/logo.png" alt="云南飞得很文化传媒有限公司" />
+      <div class="colophon-info">
+        <h3>云南飞得很文化传媒有限公司</h3>
+        <p>先在手机里，为您的理想生活种下第一颗让人们念念不忘的种子。<br />欢迎扫码浏览过往影视作品、试玩互动游戏原型、认识主创团队。</p>
+        <a class="colophon-link" href="https://maomao-yuwa.github.io/feidehen-site/v12.html" target="_blank" rel="noopener">
+          进入云南飞得很官方网站 ↗
+        </a>
+      </div>
+    </div>
+    <div class="colophon-qr">
+      <img loading="lazy" decoding="async" src="./assets/qr.png" alt="云南飞得很文化传媒官网二维码" />
+      <span>微信扫码进入官网</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('section.chapter').forEach(s => observer.observe(s));
+
+  // Replay hero video gently
+  const heroVideo = document.getElementById('heroVideo');
+  const replayBtn = document.getElementById('replayBtn');
+  if (replayBtn && heroVideo) {
+    replayBtn.addEventListener('click', () => {
+      heroVideo.currentTime = 0;
+      heroVideo.play().catch(() => {});
+    });
+  }
+
+  // Real Artwork Cut-and-Basket Interaction
+  const atelierStage = document.getElementById('atelierStage');
+  const atelierBtn = document.getElementById('atelierBtn');
+  const atelierNote = document.getElementById('atelierNote');
+  let isCutDone = false;
+
+  function spawnCutPetals() {
+    const rect = atelierStage.getBoundingClientRect();
+    const colors = ['#9FBCE3', '#B4A9DB', '#CFE0F5', '#8DA7D8'];
+    for (let i = 0; i < 16; i++) {
+      const p = document.createElement('div');
+      p.className = 'atelier-petal';
+      p.style.left = (rect.width * (0.36 + Math.random() * 0.16)) + 'px';
+      p.style.top = (rect.height * (0.48 + Math.random() * 0.16)) + 'px';
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty('--dx', (30 + Math.random() * 140) + 'px');
+      p.style.setProperty('--dy', (-35 + Math.random() * 90) + 'px');
+      atelierStage.appendChild(p);
+      setTimeout(() => p.remove(), 1350);
+    }
+  }
+
+  function setCutState(done) {
+    isCutDone = done;
+    if (done) {
+      atelierStage.classList.add('cut-done');
+      spawnCutPetals();
+      atelierBtn.textContent = '↻ 重新再剪一次';
+      atelierBtn.classList.add('reset-mode');
+      atelierNote.classList.add('show');
+    } else {
+      atelierStage.classList.remove('cut-done');
+      atelierBtn.textContent = '✂ 剪下绣球送往芦窝';
+      atelierBtn.classList.remove('reset-mode');
+      atelierNote.classList.remove('show');
+    }
+  }
+
+  atelierStage.addEventListener('click', () => {
+    if (!isCutDone) setCutState(true);
+  });
+
+  let swipeStartX = null;
+  atelierStage.addEventListener('pointerdown', (e) => { swipeStartX = e.clientX; });
+  atelierStage.addEventListener('pointermove', (e) => {
+    if (swipeStartX !== null && !isCutDone && Math.abs(e.clientX - swipeStartX) > 22) {
+      swipeStartX = null;
+      setCutState(true);
+    }
+  });
+  window.addEventListener('pointerup', () => { swipeStartX = null; });
+
+  atelierBtn.addEventListener('click', () => {
+    setCutState(!isCutDone);
+  });
+
+  // Quiet Art Gallery Switcher
+  const arts = [
+    {
+      src: './assets/art_01_watercolor.jpg',
+      tag: 'DIRECTION 01 · 经典治愈',
+      title: '温润手绘水彩 · 烟火庭院风',
+      desc: '经典高亲和力手绘勾线与暖色水彩，睡猫、菜畦与湖畔咖啡栈道相映，最稳妥、受众面最广的治愈经营基准风。'
+    },
+    {
+      src: './assets/art_02_light.jpg',
+      tag: 'DIRECTION 02 · 电影写意',
+      title: '清透光影绘本 · 实景入画风',
+      desc: '斑驳树影、波光湖面与远方城市天际线，将现实公园氛围直接照进画卷，极具真实向往感与高端情绪调性。'
+    },
+    {
+      src: './assets/art_03_clay.jpg',
+      tag: 'DIRECTION 03 · 奇幻手作（全景）',
+      title: '微缩定格黏土 · 童话箱庭风',
+      desc: '茶壶小屋、羊毛云朵雨与鸟巢咖啡馆，辨识度极高，天然具备小红书爆款基因与实体盲盒/文创衍生潜力。'
+    },
+    {
+      src: './assets/art_03_mailbox.jpg',
+      tag: 'DIRECTION 03 · 情绪特写（细节）',
+      title: '会下雨的红邮筒 · 角色叙事张力',
+      desc: '用极具温度的手工质感承接“收信与等雨”的情感母题，哪怕是一帧游戏截图，都能讲出一个完整的治愈故事。'
+    },
+    {
+      src: './assets/art_04_tie_dye.jpg',
+      tag: 'DIRECTION 04 · 在地文化',
+      title: '云南非遗扎染 × 手工刺绣风',
+      desc: '以大理靛蓝扎染化作湖水、立体刺绣织就民居与山茶，一针红线缝合两岸小院——独一无二的云南文化标签。'
+    },
+    {
+      src: './assets/art_05_ink.jpg',
+      tag: 'DIRECTION 05 · 东方意境',
+      title: '新中式写意水墨 · 诗意留白风',
+      desc: '白鹭化山衔壶浇花，极富高级感与疗愈静气，适合主打高格调禅意美学或二十四节气限定篇章。'
+    },
+    {
+      src: './assets/art_06_pop.jpg',
+      tag: 'DIRECTION 06 · 年轻破圈',
+      title: '元气潮玩绘本 · 轻喜剧活力风',
+      desc: '明快色彩与生动夸张的情绪表达，偏年轻化、强解压与短视频传播张力，易出圈、易做 IP 联名。'
+    }
+  ];
+
+  const artImg = document.getElementById('artImg');
+  const artTitle = document.getElementById('artTitle');
+  const artTag = document.getElementById('artTag');
+  const artDesc = document.getElementById('artDesc');
+
+  document.querySelectorAll('.art-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.art-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const item = arts[Number(btn.dataset.idx)];
+      artImg.style.opacity = '0.3';
+      setTimeout(() => {
+        artImg.src = item.src;
+        artTitle.textContent = item.title;
+        artTag.textContent = item.tag;
+        artDesc.textContent = item.desc;
+        artImg.style.opacity = '1';
+      }, 160);
+    });
+  });
+</script>
+</body>
+</html>
